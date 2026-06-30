@@ -11,8 +11,25 @@ from dependencies import get_current_user, require_hr_or_admin
 router = APIRouter(prefix="/payroll", tags=["Payroll"])
 
 
+def _is_hr_or_admin(user: User) -> bool:
+    return getattr(user, "role", None) in ("hr", "admin")
+
+
+def _owns_employee_id(user: User, employee_id: Optional[int]) -> bool:
+    """True if `employee_id` belongs to the requesting user's own employee record."""
+    own_emp = getattr(user, "employee", None)
+    return bool(own_emp and employee_id is not None and own_emp.id == employee_id)
+
+
 @router.get("/salary", response_model=list[SalaryResponse])
-def list_salaries(employee_id: Optional[int] = None, db: Session = Depends(get_db), _: User = Depends(require_hr_or_admin)):
+def list_salaries(employee_id: Optional[int] = None, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    # HR/Admin can list any employee's salary (or all, if employee_id omitted).
+    # A regular employee may only fetch their OWN salary record, and must
+    # supply their own employee_id explicitly (no employee_id => no access,
+    # to avoid accidentally leaking every salary to a non-HR caller).
+    if not _is_hr_or_admin(user):
+        if not _owns_employee_id(user, employee_id):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="HR or Admin access required")
     query = db.query(Salary)
     if employee_id:
         query = query.filter(Salary.employee_id == employee_id)
@@ -85,7 +102,12 @@ def run_payroll(payload: PayrollRunRequest, db: Session = Depends(get_db), _: Us
 
 
 @router.get("/records", response_model=list[PayrollRecordResponse])
-def list_payroll_records(employee_id: Optional[int] = None, month: Optional[int] = None, year: Optional[int] = None, db: Session = Depends(get_db), _: User = Depends(require_hr_or_admin)):
+def list_payroll_records(employee_id: Optional[int] = None, month: Optional[int] = None, year: Optional[int] = None, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    # Same self-service rule as /salary: HR/Admin see anything, employees may
+    # only pull their own records (must pass their own employee_id).
+    if not _is_hr_or_admin(user):
+        if not _owns_employee_id(user, employee_id):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="HR or Admin access required")
     query = db.query(PayrollRecord)
     if employee_id:
         query = query.filter(PayrollRecord.employee_id == employee_id)

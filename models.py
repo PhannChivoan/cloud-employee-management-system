@@ -302,10 +302,11 @@ class Certification(Base):
 class Document(Base):
     __tablename__ = "documents"
     id = Column(Integer, primary_key=True, index=True)
-    employee_id = Column(Integer, ForeignKey("employees.id"), nullable=False)
+    employee_id = Column(Integer, ForeignKey("employees.id"), nullable=True)
     name = Column(String(255), nullable=False)
     document_type = Column(String(100))
     file_url = Column(String(500))
+    file_size = Column(Integer, nullable=True)
     version = Column(Integer, default=1)
     uploaded_by = Column(Integer, ForeignKey("employees.id"), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

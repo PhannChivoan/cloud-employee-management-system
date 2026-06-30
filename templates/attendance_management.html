@@ -1,204 +1,133 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CloudHRM – Attendance</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script>
-tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "outline-variant": "#c5c5d3", "surface-dim": "#d8dadc", "on-primary": "#ffffff",
-        "surface-container-low": "#f2f4f6", "on-surface-variant": "#444651", "surface": "#f7f9fb",
-        "on-background": "#191c1e", "surface-container-lowest": "#ffffff", "secondary-container": "#d0e1fb",
-        "on-surface": "#191c1e", "primary": "#00236f", "background": "#f7f9fb",
-        "primary-container": "#1e3a8a", "secondary": "#505f76", "surface-container-high": "#e6e8ea",
-        "on-secondary": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#54647a",
-        "on-error": "#ffffff", "surface-container": "#eceef0", "error": "#ba1a1a",
-        "on-primary-container": "#90a8ff", "outline": "#757682", "inverse-on-surface": "#eff1f3",
-        "surface-container-highest": "#e0e3e5", "inverse-surface": "#2d3133",
-      },
-      spacing: { "header-height": "64px", "sidebar-width": "240px", "gutter": "24px", "cell-padding-x": "16px", "cell-padding-y": "12px" },
-      fontFamily: { body: ["Inter"] },
-    }
-  }
-}
-</script>
-<style>
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-  body { font-family: 'Inter', sans-serif; background: #f7f9fb; }
-  ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-</style>
-</head>
-<body class="bg-surface text-on-surface">
+{% extends "base.html" %}
+{% block title %}Attendance Management - CloudHRM{% endblock %}
+{% block page_heading %}Attendance Management{% endblock %}
 
-<!-- Sidebar -->
-<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface border-r border-outline-variant flex flex-col py-gutter z-50">
-  <div class="px-6 mb-8">
-    <h1 class="text-xl font-extrabold text-primary">CloudHRM</h1>
-    <p class="text-secondary text-xs opacity-70 uppercase tracking-widest">Enterprise Suite</p>
-  </div>
-  <nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
+{% block header_actions %}
+<div class="flex gap-2">
+  <button id="clock-in-btn" class="flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
+    <span class="material-symbols-outlined text-base">login</span> Clock In
+  </button>
+  <button id="clock-out-btn" class="flex items-center gap-1.5 px-4 py-2 bg-orange-500 text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
+    <span class="material-symbols-outlined text-base">logout</span> Clock Out
+  </button>
+  <button onclick="openModal('modal-add-attendance')" class="flex items-center gap-1.5 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
+    <span class="material-symbols-outlined text-base">add</span> Log
+  </button>
 </div>
-</aside>
+{% endblock %}
 
-<!-- Top bar -->
-<header class="fixed top-0 right-0 h-header-height z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-gutter w-[calc(100%-240px)]">
-  <div class="relative w-full max-w-md">
-    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
-    <input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Search attendance…" type="text" id="search-input"/>
+{% block content %}
+<div class="p-6 space-y-5">
+
+<!-- KPI Cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Present Today</p>
+    <p id="kpi-present" class="text-2xl font-bold text-on-surface">—</p>
   </div>
-  <div class="flex items-center gap-4 ml-4">
-    <button class="p-2 text-secondary hover:bg-surface-container-high rounded-full relative">
-      <span class="material-symbols-outlined">notifications</span>
-    </button>
-    <div class="h-8 w-px bg-outline-variant"></div>
-    <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-sm font-bold" id="user-avatar">?</div>
-      <div>
-        <p class="text-sm font-semibold text-on-surface" id="user-name-display">Loading…</p>
-        <p class="text-[10px] text-secondary" id="user-role-display"></p>
-      </div>
-    </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Absent Today</p>
+    <p id="kpi-absent" class="text-2xl font-bold text-error">—</p>
   </div>
-</header>
-
-<!-- Main -->
-<main class="ml-sidebar-width pt-header-height min-h-screen">
-  <div class="max-w-[1440px] mx-auto p-gutter space-y-6">
-
-    <!-- Page header -->
-    <div class="flex items-end justify-between">
-      <div>
-        <h2 class="text-2xl font-bold text-primary">Attendance Management</h2>
-        <p class="text-secondary text-sm mt-1">Track daily check-ins, work hours, and attendance trends.</p>
-      </div>
-      <div class="flex gap-3">
-        <button id="clock-in-btn" class="flex items-center gap-2 px-5 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
-          <span class="material-symbols-outlined text-[18px]">login</span> Clock In
-        </button>
-        <button id="clock-out-btn" class="flex items-center gap-2 px-5 py-2 bg-orange-500 text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
-          <span class="material-symbols-outlined text-[18px]">logout</span> Clock Out
-        </button>
-        <button onclick="openModal('modal-add-attendance')" class="flex items-center gap-2 px-5 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
-          <span class="material-symbols-outlined text-[18px]">add</span> Log Attendance
-        </button>
-      </div>
-    </div>
-
-    <!-- KPI cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="bg-white border border-outline-variant rounded-xl p-5">
-        <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Present Today</p>
-        <p id="kpi-present" class="text-2xl font-bold text-on-surface">—</p>
-      </div>
-      <div class="bg-white border border-outline-variant rounded-xl p-5">
-        <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Absent Today</p>
-        <p id="kpi-absent" class="text-2xl font-bold text-error">—</p>
-      </div>
-      <div class="bg-white border border-outline-variant rounded-xl p-5">
-        <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Remote</p>
-        <p id="kpi-remote" class="text-2xl font-bold text-on-surface">—</p>
-      </div>
-      <div class="bg-white border border-outline-variant rounded-xl p-5">
-        <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Avg Hours</p>
-        <p id="kpi-hours" class="text-2xl font-bold text-on-surface">—</p>
-      </div>
-    </div>
-
-    <!-- Filters -->
-    <div class="bg-white border border-outline-variant rounded-t-xl px-4 py-3 flex items-center gap-4 flex-wrap">
-      <input type="date" id="filter-date" class="border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-1 focus:ring-primary outline-none"/>
-      <select id="filter-status" class="border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-1 focus:ring-primary outline-none">
-        <option value="">All Statuses</option>
-        <option value="present">Present</option>
-        <option value="absent">Absent</option>
-        <option value="late">Late</option>
-      </select>
-      <button onclick="loadAttendance()" class="px-4 py-1.5 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">Filter</button>
-      <button onclick="document.getElementById('filter-date').value=''; document.getElementById('filter-status').value=''; loadAttendance();" class="px-4 py-1.5 border border-outline-variant text-secondary text-sm rounded-lg hover:bg-surface-container-low">Reset</button>
-    </div>
-
-    <!-- Table -->
-    <div class="bg-white border-x border-b border-outline-variant overflow-x-auto">
-      <table class="w-full text-left">
-        <thead class="bg-surface-container text-secondary border-b border-outline-variant">
-          <tr>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Employee</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Date</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Clock In</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Clock Out</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Hours</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Overtime</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Type</th>
-            <th class="px-cell-padding-x py-cell-padding-y text-xs font-semibold uppercase tracking-wider">Status</th>
-          </tr>
-        </thead>
-        <tbody id="attendance-tbody" class="divide-y divide-outline-variant/50">
-          <tr><td colspan="8" class="px-6 py-8 text-center text-secondary text-sm">Loading…</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Pagination info -->
-    <div class="bg-white border-x border-b border-outline-variant rounded-b-xl px-4 py-3 flex items-center justify-between">
-      <p class="text-secondary text-xs" id="pagination-info">—</p>
-    </div>
-
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Remote</p>
+    <p id="kpi-remote" class="text-2xl font-bold text-on-surface">—</p>
   </div>
-</main>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-secondary text-xs font-semibold uppercase tracking-wider mb-2">Avg Hours</p>
+    <p id="kpi-hours" class="text-2xl font-bold text-on-surface">—</p>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="bg-white border border-outline-variant rounded-t-xl px-4 py-3 flex flex-wrap items-center gap-3">
+  <div class="relative">
+    <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-secondary text-[16px]">search</span>
+    <input id="search-input" placeholder="Search employee…" class="pl-8 pr-3 py-1.5 border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary outline-none w-48"/>
+  </div>
+  <input type="date" id="filter-date" class="border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+  <select id="filter-status" class="border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-1 focus:ring-primary outline-none">
+    <option value="">All Statuses</option>
+    <option value="present">Present</option>
+    <option value="absent">Absent</option>
+    <option value="late">Late</option>
+    <option value="remote">Remote</option>
+  </select>
+  <button onclick="loadAttendance()" class="px-4 py-1.5 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">Filter</button>
+  <button onclick="document.getElementById('filter-date').value=''; document.getElementById('filter-status').value=''; loadAttendance();" class="px-4 py-1.5 border border-outline-variant text-secondary text-sm rounded-lg hover:bg-surface-container-low">Reset</button>
+</div>
+
+<!-- Table -->
+<div class="bg-white border-x border-b border-outline-variant overflow-x-auto">
+  <table class="w-full text-left">
+    <thead class="bg-surface-container text-secondary border-b border-outline-variant">
+      <tr>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Employee</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Date</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Clock In</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Clock Out</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Hours</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Overtime</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Type</th>
+        <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider">Status</th>
+      </tr>
+    </thead>
+    <tbody id="attendance-tbody" class="divide-y divide-outline-variant/50">
+      <tr><td colspan="8" class="px-4 py-8 text-center text-secondary text-sm">Loading…</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="bg-white border-x border-b border-outline-variant rounded-b-xl px-4 py-3">
+  <p class="text-secondary text-xs" id="pagination-info">—</p>
+</div>
+</div>
 
 <!-- Log Attendance Modal -->
-<div id="modal-add-attendance" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+<div id="modal-add-attendance" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-add-attendance')">
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between mb-5">
       <h3 class="text-lg font-bold text-on-surface">Log Attendance</h3>
       <button onclick="closeModal('modal-add-attendance')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
     </div>
     <form id="attendance-form" class="space-y-4">
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-emp-id">Employee ID</label>
-        <input id="att-emp-id" name="employee_id" type="number" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-date">Date *</label>
-        <input id="att-date" name="date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-in">Clock In</label>
-          <input id="att-in" name="clock_in" type="time" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-        <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-out">Clock Out</label>
-          <input id="att-out" name="clock_out" type="time" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+      <div>
+        <label for="att-emp-sel" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+        <select id="att-emp-sel" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">Select employee…</option>
+        </select>
+      </div>
+      <div>
+        <label for="att-date" class="block text-xs font-semibold text-secondary mb-1">Date *</label>
+        <input id="att-date" name="date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
       </div>
       <div class="grid grid-cols-2 gap-3">
-        <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-type">Work Type</label>
+        <div>
+          <label for="att-in" class="block text-xs font-semibold text-secondary mb-1">Clock In</label>
+          <input id="att-in" name="clock_in" type="time" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="att-out" class="block text-xs font-semibold text-secondary mb-1">Clock Out</label>
+          <input id="att-out" name="clock_out" type="time" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="att-type" class="block text-xs font-semibold text-secondary mb-1">Work Type</label>
           <select id="att-type" name="work_type" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
             <option value="onsite">Onsite</option><option value="remote">Remote</option>
-          </select></div>
-        <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-status">Status</label>
+          </select>
+        </div>
+        <div>
+          <label for="att-status" class="block text-xs font-semibold text-secondary mb-1">Status</label>
           <select id="att-status" name="status" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
             <option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option>
-          </select></div>
+          </select>
+        </div>
       </div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="att-note">Note</label>
-        <input id="att-note" name="note" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+      <div>
+        <label for="att-note" class="block text-xs font-semibold text-secondary mb-1">Note</label>
+        <input id="att-note" name="note" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      </div>
       <div class="flex gap-3 pt-1">
         <button type="button" onclick="closeModal('modal-add-attendance')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
         <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save</button>
@@ -206,99 +135,21 @@ tailwind.config = {
     </form>
   </div>
 </div>
+{% endblock %}
 
-<script src="/static/js/app.js"></script>
+{% block scripts %}
 <script>
 let currentUser = null;
-
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
-    document.getElementById('logout-btn')?.addEventListener('click', e => { e.preventDefault(); logout(); });
-
-    const meRes = await apiFetch('/auth/me');
-    if (meRes && meRes.ok) {
-        currentUser = await meRes.json();
-        const name = currentUser.email.split('@')[0];
-        document.getElementById('user-name-display').textContent = name;
-        document.getElementById('user-role-display').textContent = currentUser.role;
-        document.getElementById('user-avatar').textContent = name.slice(0, 2).toUpperCase();
-    }
-
-    // Set default date to today
-    document.getElementById('filter-date').value = new Date().toISOString().split('T')[0];
-    document.getElementById('att-date').value = new Date().toISOString().split('T')[0];
-
-    loadAttendance();
-    loadKPIs();
-
-    // Clock in/out for current user
-    document.getElementById('clock-in-btn').addEventListener('click', async () => {
-        if (!currentUser?.employee) { showToast('No employee profile linked.', 'error'); return; }
-        const res = await apiFetch('/attendance/clock-in', {
-            method: 'POST',
-            body: JSON.stringify({ employee_id: currentUser.employee.id, work_type: 'onsite' }),
-        });
-        if (res && res.ok) { showToast('Clocked in!'); loadAttendance(); loadKPIs(); }
-        else { const e = await res?.json(); showToast(e?.detail || 'Clock-in failed.', 'error'); }
-    });
-
-    document.getElementById('clock-out-btn').addEventListener('click', async () => {
-        if (!currentUser?.employee) { showToast('No employee profile linked.', 'error'); return; }
-        const res = await apiFetch('/attendance/clock-out', {
-            method: 'POST',
-            body: JSON.stringify({ employee_id: currentUser.employee.id }),
-        });
-        if (res && res.ok) { showToast('Clocked out!'); loadAttendance(); loadKPIs(); }
-        else { const e = await res?.json(); showToast(e?.detail || 'Clock-out failed.', 'error'); }
-    });
-
-    document.getElementById('attendance-form').addEventListener('submit', async e => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const empId = Number.parseInt(fd.get('employee_id'));
-        const workType = fd.get('work_type');
-        const note = fd.get('note') || null;
-        // Clock in first
-        const inRes = await apiFetch('/attendance/clock-in', {
-            method: 'POST',
-            body: JSON.stringify({ employee_id: empId, work_type: workType, note }),
-        });
-        if (!inRes || !inRes.ok) {
-            const err = await inRes?.json();
-            showToast(err?.detail || 'Clock-in failed.', 'error');
-            return;
-        }
-        // If clock-out time provided, immediately clock out
-        if (fd.get('clock_out')) {
-            await apiFetch('/attendance/clock-out', {
-                method: 'POST',
-                body: JSON.stringify({ employee_id: empId }),
-            });
-        }
-        showToast('Attendance logged!');
-        closeModal('modal-add-attendance');
-        loadAttendance();
-        loadKPIs();
-    });
-
-    document.getElementById('search-input').addEventListener('input', e => {
-        const q = e.target.value.toLowerCase();
-        document.querySelectorAll('#attendance-tbody tr').forEach(row => {
-            row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-    });
-});
+let empMap = {};
 
 async function loadKPIs() {
     const now = new Date();
     const res = await apiFetch(`/reports/attendance-summary?year=${now.getFullYear()}&month=${now.getMonth()+1}`);
     if (!res || !res.ok) return;
     const s = await res.json();
-    document.getElementById('kpi-present').textContent = fmtNum(s.present_count);
-    document.getElementById('kpi-absent').textContent = fmtNum(s.absent_count);
-    document.getElementById('kpi-remote').textContent = fmtNum(s.remote_days);
+    document.getElementById('kpi-present').textContent = fmtNum(s.present_count ?? '—');
+    document.getElementById('kpi-absent').textContent = fmtNum(s.absent_count ?? '—');
+    document.getElementById('kpi-remote').textContent = fmtNum(s.remote_days ?? '—');
     const avgHrs = s.total_records > 0 ? (s.total_hours_worked / s.total_records).toFixed(1) : '0.0';
     document.getElementById('kpi-hours').textContent = avgHrs + 'h';
 }
@@ -306,40 +157,98 @@ async function loadKPIs() {
 async function loadAttendance() {
     const date = document.getElementById('filter-date').value;
     const statusFilter = document.getElementById('filter-status').value;
-    let url = '/attendance/?limit=100';
-    if (date) { url += `&start_date=${date}&end_date=${date}`; }
+    let url = '/attendance/?limit=200';
+    if (date) url += `&start_date=${date}&end_date=${date}`;
 
     const res = await apiFetch(url);
     const tbody = document.getElementById('attendance-tbody');
     if (!res || !res.ok) {
-        tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-8 text-center text-secondary text-sm">Failed to load attendance.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-secondary text-sm">Failed to load.</td></tr>';
         return;
     }
     let records = await res.json();
     if (statusFilter) records = records.filter(r => r.status === statusFilter);
-    document.getElementById('pagination-info').textContent = `${records.length} record(s)`;
+    document.getElementById('pagination-info').textContent = `${records.length} record${records.length !== 1 ? 's' : ''}`;
 
     if (!records.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-8 text-center text-secondary text-sm">No attendance records found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-secondary text-sm">No records found.</td></tr>';
         return;
     }
 
-    tbody.innerHTML = records.map(r => {
-        const clockIn = r.clock_in ? new Date(r.clock_in).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '—';
-        const clockOut = r.clock_out ? new Date(r.clock_out).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '—';
-        return `<tr class="hover:bg-surface-container-low transition-colors">
-            <td class="px-cell-padding-x py-cell-padding-y text-sm font-medium text-on-surface">EMP-${String(r.employee_id).padStart(4,'0')}</td>
-            <td class="px-cell-padding-x py-cell-padding-y text-sm text-secondary">${fmtDate(r.date)}</td>
-            <td class="px-cell-padding-x py-cell-padding-y text-sm text-secondary">${clockIn}</td>
-            <td class="px-cell-padding-x py-cell-padding-y text-sm text-secondary">${clockOut}</td>
-            <td class="px-cell-padding-x py-cell-padding-y text-sm text-on-surface">${r.hours_worked?.toFixed(1) || '0.0'}h</td>
-            <td class="px-cell-padding-x py-cell-padding-y text-sm ${r.overtime_hours > 0 ? 'text-orange-600 font-semibold' : 'text-secondary'}">${r.overtime_hours?.toFixed(1) || '0.0'}h</td>
-            <td class="px-cell-padding-x py-cell-padding-y text-sm text-secondary capitalize">${r.work_type || 'onsite'}</td>
-            <td class="px-cell-padding-x py-cell-padding-y">${statusBadge(r.status)}</td>
-        </tr>`;
-    }).join('');
+    const q = document.getElementById('search-input').value.toLowerCase();
+    tbody.innerHTML = records
+        .filter(r => !q || (empMap[r.employee_id] || '').toLowerCase().includes(q) || String(r.employee_id).includes(q))
+        .map(r => {
+            const name = empMap[r.employee_id] || `EMP-${String(r.employee_id).padStart(4,'0')}`;
+            const clockIn = r.clock_in ? new Date(r.clock_in).toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' }) : '—';
+            const clockOut = r.clock_out ? new Date(r.clock_out).toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' }) : '—';
+            return `<tr class="hover:bg-surface-container-low transition-colors">
+                <td class="px-4 py-3 text-sm font-medium text-on-surface">${name}</td>
+                <td class="px-4 py-3 text-sm text-secondary">${fmtDate(r.date)}</td>
+                <td class="px-4 py-3 text-sm text-secondary">${clockIn}</td>
+                <td class="px-4 py-3 text-sm text-secondary">${clockOut}</td>
+                <td class="px-4 py-3 text-sm text-on-surface">${(r.hours_worked ?? r.total_hours)?.toFixed(1) ?? '—'}h</td>
+                <td class="px-4 py-3 text-sm ${(r.overtime_hours||0)>0 ? 'text-orange-600 font-semibold' : 'text-secondary'}">${(r.overtime_hours||0).toFixed(1)}h</td>
+                <td class="px-4 py-3 text-sm text-secondary capitalize">${r.work_type || 'onsite'}</td>
+                <td class="px-4 py-3">${statusBadge(r.status)}</td>
+            </tr>`;
+        }).join('');
+}
+
+async function pageInit(user) {
+    currentUser = user;
+    document.getElementById('filter-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('att-date').value = new Date().toISOString().split('T')[0];
+
+    // Load employees for dropdown and name lookup
+    const empRes = await apiFetch('/employees/?limit=500');
+    if (empRes && empRes.ok) {
+        const emps = await empRes.json();
+        const sel = document.getElementById('att-emp-sel');
+        emps.forEach(e => {
+            empMap[e.id] = `${e.first_name} ${e.last_name}`;
+            const o = document.createElement('option');
+            o.value = e.id;
+            o.textContent = `${e.first_name} ${e.last_name}`;
+            sel.appendChild(o);
+        });
+    }
+
+    loadAttendance();
+    loadKPIs();
+
+    document.getElementById('search-input').addEventListener('input', loadAttendance);
+
+    document.getElementById('clock-in-btn').addEventListener('click', async () => {
+        if (!currentUser?.employee) { showToast('No employee profile linked.', 'error'); return; }
+        const res = await apiFetch('/attendance/clock-in', { method: 'POST', body: JSON.stringify({ employee_id: currentUser.employee.id, work_type: 'onsite' }) });
+        if (res && res.ok) { showToast('Clocked in!'); loadAttendance(); loadKPIs(); }
+        else { const e = await res?.json(); showToast(e?.detail || 'Already clocked in or failed.', 'error'); }
+    });
+
+    document.getElementById('clock-out-btn').addEventListener('click', async () => {
+        if (!currentUser?.employee) { showToast('No employee profile linked.', 'error'); return; }
+        const res = await apiFetch('/attendance/clock-out', { method: 'POST', body: JSON.stringify({ employee_id: currentUser.employee.id }) });
+        if (res && res.ok) { showToast('Clocked out!'); loadAttendance(); loadKPIs(); }
+        else { const e = await res?.json(); showToast(e?.detail || 'Not clocked in or failed.', 'error'); }
+    });
+
+    document.getElementById('attendance-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const empId = Number.parseInt(fd.get('employee_id'), 10);
+        const workType = fd.get('work_type');
+        const note = fd.get('note') || null;
+        const inRes = await apiFetch('/attendance/clock-in', { method: 'POST', body: JSON.stringify({ employee_id: empId, work_type: workType, note }) });
+        if (!inRes || !inRes.ok) { const err = await inRes?.json(); showToast(err?.detail || 'Clock-in failed.', 'error'); return; }
+        if (fd.get('clock_out')) {
+            await apiFetch('/attendance/clock-out', { method: 'POST', body: JSON.stringify({ employee_id: empId }) });
+        }
+        showToast('Attendance logged!');
+        closeModal('modal-add-attendance');
+        loadAttendance();
+        loadKPIs();
+    });
 }
 </script>
-</body>
-</html>
-
+{% endblock %}

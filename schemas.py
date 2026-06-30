@@ -17,6 +17,7 @@ class EmployeeBasic(BaseModel):
     last_name: str
     job_title: Optional[str] = None
     department_id: Optional[int] = None
+    photo_url: Optional[str] = None
 
 
 class UserResponse(BaseModel):
@@ -33,6 +34,7 @@ class UserUpdate(BaseModel):
     email: Optional[EmailStr] = None
     role: Optional[str] = None
     is_active: Optional[bool] = None
+    password: Optional[str] = None
 
 
 class Token(BaseModel):
@@ -571,7 +573,7 @@ class CertificationResponse(BaseModel):
 
 
 class DocumentCreate(BaseModel):
-    employee_id: int
+    employee_id: Optional[int] = None
     name: str
     document_type: Optional[str] = None
     file_url: Optional[str] = None
@@ -588,10 +590,11 @@ class DocumentUpdate(BaseModel):
 class DocumentResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
-    employee_id: int
+    employee_id: Optional[int] = None
     name: str
     document_type: Optional[str] = None
     file_url: Optional[str] = None
+    file_size: Optional[int] = None
     version: int
     uploaded_by: Optional[int] = None
     created_at: datetime

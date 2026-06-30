@@ -1,458 +1,279 @@
-﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% block title %}Performance Reviews - CloudHRM{% endblock %}
+{% block page_heading %}Performance Reviews{% endblock %}
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Annual Performance Review 2023 - CloudHRM</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "secondary": "#505f76",
-                    "on-surface-variant": "#444651",
-                    "on-primary-fixed": "#00164e",
-                    "primary-container": "#1e3a8a",
-                    "outline-variant": "#c5c5d3",
-                    "error-container": "#ffdad6",
-                    "outline": "#757682",
-                    "on-background": "#191c1e",
-                    "surface-variant": "#e0e3e5",
-                    "tertiary": "#4b1c00",
-                    "on-error": "#ffffff",
-                    "surface-bright": "#f7f9fb",
-                    "on-primary-container": "#90a8ff",
-                    "on-tertiary-fixed": "#341100",
-                    "on-tertiary": "#ffffff",
-                    "surface-tint": "#4059aa",
-                    "surface-container": "#eceef0",
-                    "surface": "#f7f9fb",
-                    "surface-container-high": "#e6e8ea",
-                    "inverse-on-surface": "#eff1f3",
-                    "on-surface": "#191c1e",
-                    "secondary-fixed-dim": "#b7c8e1",
-                    "on-tertiary-fixed-variant": "#773205",
-                    "primary-fixed-dim": "#b6c4ff",
-                    "on-primary-fixed-variant": "#264191",
-                    "secondary-fixed": "#d3e4fe",
-                    "on-tertiary-container": "#f39461",
-                    "surface-dim": "#d8dadc",
-                    "inverse-primary": "#b6c4ff",
-                    "tertiary-fixed": "#ffdbcb",
-                    "on-secondary-container": "#54647a",
-                    "background": "#f7f9fb",
-                    "on-secondary-fixed": "#0b1c30",
-                    "primary": "#00236f",
-                    "tertiary-container": "#6e2c00",
-                    "on-primary": "#ffffff",
-                    "primary-fixed": "#dce1ff",
-                    "tertiary-fixed-dim": "#ffb691",
-                    "inverse-surface": "#2d3133",
-                    "surface-container-lowest": "#ffffff",
-                    "on-error-container": "#93000a",
-                    "surface-container-low": "#f2f4f6",
-                    "on-secondary-fixed-variant": "#38485d",
-                    "on-secondary": "#ffffff",
-                    "secondary-container": "#d0e1fb",
-                    "surface-container-highest": "#e0e3e5",
-                    "error": "#ba1a1a"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.125rem",
-                    "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
-            },
-            "spacing": {
-                    "header-height": "64px",
-                    "gutter": "24px",
-                    "cell-padding-y": "12px",
-                    "sidebar-width": "240px",
-                    "container-max": "1440px",
-                    "cell-padding-x": "16px"
-            },
-            "fontFamily": {
-                    "label-sm": ["Inter"],
-                    "headline-lg": ["Inter"],
-                    "headline-md": ["Inter"],
-                    "label-md": ["Inter"],
-                    "headline-sm": ["Inter"],
-                    "body-sm": ["Inter"],
-                    "body-lg": ["Inter"],
-                    "body-md": ["Inter"]
-            },
-            "fontSize": {
-                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
-                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
-                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
-                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
-            }
-          }
-        }
-      }
-    </script>
+{% block content %}
+<div class="p-6 space-y-6">
 <style>
-        body { font-family: 'Inter', sans-serif; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .active-rating {
-            background-color: #1e3a8a !important;
-            color: #ffffff !important;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
-</head>
-<body class="bg-background text-on-surface overflow-x-hidden">
-<!-- SideNavBar (Shared Component) -->
-<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col py-gutter z-50">
-<div class="px-6 mb-8">
-<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">CloudHRM</h1>
-<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Suite</p>
-</div>
-<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
-</div>
-</aside>
-<!-- TopNavBar (Shared Component) -->
-<header class="fixed top-0 right-0 h-header-height z-40 flex items-center justify-between px-gutter w-[calc(100%-240px)] ml-sidebar-width bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
-<div class="flex items-center gap-4">
-<div class="relative">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:ring-1 focus:ring-primary focus:border-primary w-64 transition-all" placeholder="Search employee or records..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-6">
-<button class="relative text-secondary hover:text-primary transition-all duration-200">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
-</button>
-<button class="text-secondary hover:text-primary transition-all duration-200">
-<span class="material-symbols-outlined">help</span>
-</button>
-<div class="h-8 w-[1px] bg-outline-variant"></div>
-<div class="flex items-center gap-3 cursor-pointer group">
-<div class="text-right">
-<p data-user-name class="font-label-md text-label-md text-on-surface">John Doe</p>
-<p class="text-[10px] text-secondary font-medium uppercase tracking-tight">Manager</p>
-</div>
-<img class="w-10 h-10 rounded-full border-2 border-surface-container-highest object-cover shadow-sm" data-alt="A professional headshot of a corporate manager in a clean, modern studio setting with soft directional lighting. The person is wearing a sharp, dark blue blazer over a crisp white shirt, exuding confidence and professionalism. The background is a soft, out-of-focus office environment in neutral grays and whites, maintaining the enterprise UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXHDmt7j0Zl44izzO666LfMJD5InoGVK9zeqN5Ls4DKeQojyTY4jRRoXWs3jSjs_cwmHVgY2uNTjq4TksVLY6hj9f0F1tbUHYxUPt-CXJlA9NfDFPLF_ua9uG4ZzYV4wi8x-l297hqbpVHCAI_CNcQHyAnd6zxCmkbxxTKkjAE90ZNk65avhdShqaG_lffjwaskkpFfJ1qkC77XDPDQ2oyBXuHpSSo5Y-pHcKuHxnEvnQC8xVN0MYjrPRNzGe83v_efCZre1kvmXU"/>
-</div>
-</div>
-</header>
-<!-- Main Content Area -->
-<main class="ml-sidebar-width mt-header-height p-gutter min-h-screen">
+    .active-rating {
+        background-color: #1e3a8a !important;
+        color: #ffffff !important;
+    }
+</style>
 <div class="max-w-container-max mx-auto">
-<!-- Breadcrumbs & Header -->
-<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-<div>
-<nav class="flex items-center gap-2 text-secondary mb-2">
-<a class="font-label-md text-label-md hover:text-primary" href="#">Performance</a>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
-<span class="font-label-md text-label-md text-primary font-bold">Review Form</span>
-</nav>
-<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Annual Performance Review 2023</h2>
-</div>
-<div class="flex gap-3">
-<button class="px-4 py-2 border border-outline text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container transition-colors flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">save</span> Save Draft
-                    </button>
-<button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">send</span> Submit Review
-                    </button>
-</div>
-</div>
-<!-- Bento Grid Layout for Sections -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<!-- Employee Info Card (Span 8) -->
-<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex items-center gap-8 relative overflow-hidden">
-<div class="absolute top-0 right-0 p-4">
-<span class="px-3 py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm rounded-full">DRAFT STATUS</span>
-</div>
-<img class="w-24 h-24 rounded-full object-cover border-4 border-surface-container ring-1 ring-outline-variant" data-alt="A studio portrait of a female senior product designer with a friendly and professional expression. She is wearing modern, minimalist business casual attire. The lighting is bright and clean with soft shadows, reflecting a professional high-density enterprise environment. The background is a neutral light gray to match the corporate UI movement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7xWxPhpLIsPWfyIShcZwtj1l_DKFw7PlOhfWNygoMo-SqtDhCraStWSq_5zZl2yV9tY5lJW9B_91MXPS_XRbRC7-lCzwWFjSR4_Xcszsl2dQA0kPxy7z_KaFXwTj5Urge2iv8cLXwtgM9bML8-j1i5rhl7gqUkfIHtLGbnQ8e6BdRzPYro-oryIJNduiXuuuH8aj9ws3-uk71LiVVKs7LgPOI2wF2D_du56mQJiN4W-iLwo6nHkVc6ABERJ7zhivH-A5BxM--4o8"/>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6 flex-1">
-<div>
-<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Employee Name</p>
-<p data-user-name class="font-body-lg text-body-lg font-bold">Alice Smith</p>
-</div>
-<div>
-<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Role</p>
-<p class="font-body-md text-body-md">Senior Product Designer</p>
-</div>
-<div>
-<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Department</p>
-<p class="font-body-md text-body-md">Design Ops</p>
-</div>
-<div>
-<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Review Period</p>
-<p class="font-body-md text-body-md">Jan 2023 - Dec 2023</p>
-</div>
-</div>
-</div>
-<!-- Reviewer Info (Span 4) -->
-<div class="lg:col-span-4 bg-primary text-on-primary p-6 rounded-lg shadow-sm flex flex-col justify-center">
-<p class="text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest mb-4">Assigned Reviewer</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-bold">JD</div>
-<div>
-<p data-user-name class="font-body-lg text-body-lg font-bold">John Doe</p>
-<p class="text-primary-fixed-dim font-body-sm text-body-sm">Manager, Product Design</p>
-</div>
-</div>
-</div>
-<!-- Section 1: Goals & OKRs (Span 12) -->
-<div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
-<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
-<h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
-<span class="material-symbols-outlined text-primary">target</span> Section 1: Goals &amp; OKRs
-                        </h3>
-<span class="font-label-md text-label-md text-secondary">3/3 Goals Tracked</span>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-left">
-<thead class="bg-surface-container-low border-b border-outline-variant">
-<tr>
-<th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase">Goal Description</th>
-<th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase w-48">Status</th>
-<th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase">Manager's Feedback</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-outline-variant">
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="px-6 py-gutter">
-<p class="font-body-md text-body-md font-bold mb-1">Design System Adoption</p>
-<p class="text-secondary text-body-sm">Increase component library usage across engineering teams by 20% compared to Q4 2022.</p>
-</td>
-<td class="px-6 py-gutter">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-green-500"></span>
-<span class="px-2 py-0.5 bg-green-100 text-green-800 text-[11px] font-bold rounded">COMPLETED</span>
-</div>
-</td>
-<td class="px-6 py-gutter">
-<textarea class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm focus:ring-1 focus:ring-primary h-20" placeholder="Enter comments...">Alice demonstrated exceptional cross-functional leadership here. The adoption actually hit 28%.</textarea>
-</td>
-</tr>
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="px-6 py-gutter">
-<p class="font-body-md text-body-md font-bold mb-1">Product Accessibility Audit</p>
-<p class="text-secondary text-body-sm">Perform a full audit of the CloudHRM core modules for WCAG 2.1 compliance.</p>
-</td>
-<td class="px-6 py-gutter">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-<span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded">ON TRACK</span>
-</div>
-</td>
-<td class="px-6 py-gutter">
-<textarea class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm focus:ring-1 focus:ring-primary h-20" placeholder="Enter comments...">Audit for 3/4 modules finished. On track to complete by month end.</textarea>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<!-- Section 2: Core Competencies (Span 7) -->
-<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
-<h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-6">
-<span class="material-symbols-outlined text-primary">verified</span> Section 2: Core Competencies
-                    </h3>
-<div class="space-y-8">
-<!-- Competency Item -->
-<div>
-<div class="flex justify-between items-end mb-3">
-<div>
-<p class="font-body-md text-body-md font-bold">Leadership</p>
-<p class="text-secondary text-body-sm">Ability to guide, inspire, and develop team members.</p>
-</div>
-<span class="text-primary font-bold text-headline-sm" id="rating-val-1">4.0</span>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 1)">1</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 2)">2</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 3)">3</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold" onclick="setRating(1, 4)">4</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 5)">5</button>
-</div>
-</div>
-<!-- Competency Item -->
-<div>
-<div class="flex justify-between items-end mb-3">
-<div>
-<p class="font-body-md text-body-md font-bold">Technical Skills</p>
-<p class="text-secondary text-body-sm">Mastery of design tools and frontend implementation knowledge.</p>
-</div>
-<span class="text-primary font-bold text-headline-sm" id="rating-val-2">5.0</span>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">1</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">2</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">3</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">4</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold">5</button>
-</div>
-</div>
-<!-- Competency Item -->
-<div>
-<div class="flex justify-between items-end mb-3">
-<div>
-<p class="font-body-md text-body-md font-bold">Communication</p>
-<p class="text-secondary text-body-sm">Clarity of ideas and effectiveness in stakeholder presentations.</p>
-</div>
-<span class="text-primary font-bold text-headline-sm" id="rating-val-3">3.0</span>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">1</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">2</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold">3</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">4</button>
-<button class="flex-1 py-3 border border-outline-variant rounded text-label-md">5</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Section 3: 360-Degree Feedback (Span 5) -->
-<div class="lg:col-span-5 flex flex-col gap-6">
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex-1">
-<h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-4">
-<span class="material-symbols-outlined text-primary">diversity_3</span> Section 3: 360 Feedback
-                        </h3>
-<div class="space-y-4">
-<div class="p-4 bg-secondary-container/20 border-l-4 border-secondary rounded">
-<p class="text-body-sm italic text-on-surface-variant">"Alice has an incredible eye for detail. Her work on the layout system saved our dev team weeks of rework. She could improve on proactive communication during tight deadlines."</p>
-<p class="text-right text-[11px] font-bold mt-2">— Anonymous Peer (Engineering)</p>
-</div>
-<div class="p-4 bg-primary-container/10 border-l-4 border-primary rounded">
-<p class="text-body-sm italic text-on-surface-variant">"I felt I grew significantly in technical mentoring this year, although I acknowledge I need to step up more in high-level strategic planning."</p>
-<p class="text-right text-[11px] font-bold mt-2">— Self-Evaluation Snippet</p>
-</div>
-</div>
-</div>
-<!-- Overall Summary Card (Part of Section 4) -->
-<div class="bg-surface-container-highest border border-outline-variant rounded-lg p-6">
-<div class="flex items-center justify-between mb-4">
-<p class="font-label-md text-label-md text-secondary uppercase tracking-widest">Calculated Performance Index</p>
-<span class="material-symbols-outlined text-primary">analytics</span>
-</div>
-<div class="flex items-baseline gap-2">
-<h4 class="text-[48px] font-extrabold text-primary leading-none">4.2</h4>
-<span class="text-secondary font-bold">/ 5.0</span>
-</div>
-<p class="mt-2 px-3 py-1 bg-green-200 text-green-900 inline-block rounded font-bold text-[12px]">EXCEEDS EXPECTATIONS</p>
-</div>
-</div>
-<!-- Section 4: Manager's Summary (Span 12) -->
-<div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
-<h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-4">
-<span class="material-symbols-outlined text-primary">rate_review</span> Section 4: Overall Summary &amp; Recommendations
-                    </h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-<div>
-<label class="block font-label-md text-label-md text-secondary uppercase mb-2">Manager's Recommendations</label>
-<textarea class="w-full h-40 bg-surface-container-low border border-outline-variant rounded-lg p-4 text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Enter formal performance summary and future growth recommendations..."></textarea>
-</div>
-<div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant flex flex-col justify-center">
-<div class="flex items-center gap-3 mb-4">
-<span class="material-symbols-outlined text-tertiary-container">info</span>
-<p class="font-label-md text-label-md font-bold uppercase text-tertiary-container">Promotion Eligibility</p>
-</div>
-<p class="text-body-sm text-on-surface-variant mb-4">Based on this review, Alice Smith is considered for a 'Staff Designer' role in the next promotion cycle (Q1 2024).</p>
-<label class="flex items-center gap-3 cursor-pointer">
-<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
-<span class="font-body-md text-body-md font-medium">Recommend for Promotion</span>
-</label>
-</div>
-</div>
-</div>
-</div>
-<!-- Section 5: Reviews from API -->
-<div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
-  <div class="flex items-center justify-between mb-4">
-    <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
-      <span class="material-symbols-outlined text-primary">history</span> Past Performance Reviews
-    </h3>
-    <button onclick="openModal('modal-new-review')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">
-      <span class="material-symbols-outlined text-[16px]">add</span> New Review
-    </button>
+  <!-- Breadcrumbs & Header -->
+  <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <nav class="flex items-center gap-2 text-secondary mb-2">
+        <a class="font-label-md text-label-md hover:text-primary" href="#">Performance</a>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+        <span class="font-label-md text-label-md text-primary font-bold">Review Form</span>
+      </nav>
+      <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Annual Performance Review 2023</h2>
+    </div>
+    <div class="flex gap-3">
+      <button class="px-4 py-2 border border-outline text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container transition-colors flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">save</span> Save Draft
+      </button>
+      <button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">send</span> Submit Review
+      </button>
+    </div>
   </div>
-  <div id="reviews-list" class="space-y-3">
-    <p class="text-secondary text-sm text-center py-6">Loading reviews…</p>
+  <!-- Bento Grid Layout for Sections -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Employee Info Card (Span 8) -->
+    <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex items-center gap-8 relative overflow-hidden">
+      <div class="absolute top-0 right-0 p-4">
+        <span class="px-3 py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm rounded-full">DRAFT STATUS</span>
+      </div>
+      <div id="perf-subject-avatar" class="w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-3xl font-bold border-4 border-surface-container ring-1 ring-outline-variant">?</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 flex-1">
+        <div>
+          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Employee Name</p>
+          <p data-user-name class="font-body-lg text-body-lg font-bold">Alice Smith</p>
+        </div>
+        <div>
+          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Role</p>
+          <p class="font-body-md text-body-md">Senior Product Designer</p>
+        </div>
+        <div>
+          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Department</p>
+          <p class="font-body-md text-body-md">Design Ops</p>
+        </div>
+        <div>
+          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Review Period</p>
+          <p class="font-body-md text-body-md">Jan 2023 - Dec 2023</p>
+        </div>
+      </div>
+    </div>
+    <!-- Reviewer Info (Span 4) -->
+    <div class="lg:col-span-4 bg-primary text-on-primary p-6 rounded-lg shadow-sm flex flex-col justify-center">
+      <p class="text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest mb-4">Assigned Reviewer</p>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-bold">JD</div>
+        <div>
+          <p data-user-name class="font-body-lg text-body-lg font-bold">John Doe</p>
+          <p class="text-primary-fixed-dim font-body-sm text-body-sm">Manager, Product Design</p>
+        </div>
+      </div>
+    </div>
+    <!-- Section 1: Goals & OKRs (Span 12) -->
+    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">target</span> Section 1: Goals &amp; OKRs
+        </h3>
+        <span class="font-label-md text-label-md text-secondary">3/3 Goals Tracked</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase">Goal Description</th>
+              <th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase w-48">Status</th>
+              <th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase">Manager's Feedback</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low transition-colors group">
+              <td class="px-6 py-gutter">
+                <p class="font-body-md text-body-md font-bold mb-1">Design System Adoption</p>
+                <p class="text-secondary text-body-sm">Increase component library usage across engineering teams by 20% compared to Q4 2022.</p>
+              </td>
+              <td class="px-6 py-gutter">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                  <span class="px-2 py-0.5 bg-green-100 text-green-800 text-[11px] font-bold rounded">COMPLETED</span>
+                </div>
+              </td>
+              <td class="px-6 py-gutter">
+                <textarea class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm focus:ring-1 focus:ring-primary h-20" placeholder="Enter comments...">Alice demonstrated exceptional cross-functional leadership here. The adoption actually hit 28%.</textarea>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-container-low transition-colors group">
+              <td class="px-6 py-gutter">
+                <p class="font-body-md text-body-md font-bold mb-1">Product Accessibility Audit</p>
+                <p class="text-secondary text-body-sm">Perform a full audit of the CloudHRM core modules for WCAG 2.1 compliance.</p>
+              </td>
+              <td class="px-6 py-gutter">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded">ON TRACK</span>
+                </div>
+              </td>
+              <td class="px-6 py-gutter">
+                <textarea class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm focus:ring-1 focus:ring-primary h-20" placeholder="Enter comments...">Audit for 3/4 modules finished. On track to complete by month end.</textarea>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Section 2: Core Competencies (Span 7) -->
+    <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+      <h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-6">
+        <span class="material-symbols-outlined text-primary">verified</span> Section 2: Core Competencies
+      </h3>
+      <div class="space-y-8">
+        <!-- Competency Item -->
+        <div>
+          <div class="flex justify-between items-end mb-3">
+            <div>
+              <p class="font-body-md text-body-md font-bold">Leadership</p>
+              <p class="text-secondary text-body-sm">Ability to guide, inspire, and develop team members.</p>
+            </div>
+            <span class="text-primary font-bold text-headline-sm" id="rating-val-1">4.0</span>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 1)">1</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 2)">2</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 3)">3</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold" onclick="setRating(1, 4)">4</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 5)">5</button>
+          </div>
+        </div>
+        <!-- Competency Item -->
+        <div>
+          <div class="flex justify-between items-end mb-3">
+            <div>
+              <p class="font-body-md text-body-md font-bold">Technical Skills</p>
+              <p class="text-secondary text-body-sm">Mastery of design tools and frontend implementation knowledge.</p>
+            </div>
+            <span class="text-primary font-bold text-headline-sm" id="rating-val-2">5.0</span>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">1</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">2</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">3</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">4</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold">5</button>
+          </div>
+        </div>
+        <!-- Competency Item -->
+        <div>
+          <div class="flex justify-between items-end mb-3">
+            <div>
+              <p class="font-body-md text-body-md font-bold">Communication</p>
+              <p class="text-secondary text-body-sm">Clarity of ideas and effectiveness in stakeholder presentations.</p>
+            </div>
+            <span class="text-primary font-bold text-headline-sm" id="rating-val-3">3.0</span>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">1</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">2</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold">3</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">4</button>
+            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">5</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Section 3: 360-Degree Feedback (Span 5) -->
+    <div class="lg:col-span-5 flex flex-col gap-6">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex-1">
+        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">diversity_3</span> Section 3: 360 Feedback
+        </h3>
+        <div class="space-y-4">
+          <div class="p-4 bg-secondary-container/20 border-l-4 border-secondary rounded">
+            <p class="text-body-sm italic text-on-surface-variant">"Alice has an incredible eye for detail. Her work on the layout system saved our dev team weeks of rework. She could improve on proactive communication during tight deadlines."</p>
+            <p class="text-right text-[11px] font-bold mt-2">— Anonymous Peer (Engineering)</p>
+          </div>
+          <div class="p-4 bg-primary-container/10 border-l-4 border-primary rounded">
+            <p class="text-body-sm italic text-on-surface-variant">"I felt I grew significantly in technical mentoring this year, although I acknowledge I need to step up more in high-level strategic planning."</p>
+            <p class="text-right text-[11px] font-bold mt-2">— Self-Evaluation Snippet</p>
+          </div>
+        </div>
+      </div>
+      <!-- Overall Summary Card (Part of Section 4) -->
+      <div class="bg-surface-container-highest border border-outline-variant rounded-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-label-md text-label-md text-secondary uppercase tracking-widest">Calculated Performance Index</p>
+          <span class="material-symbols-outlined text-primary">analytics</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <h4 class="text-[48px] font-extrabold text-primary leading-none">4.2</h4>
+          <span class="text-secondary font-bold">/ 5.0</span>
+        </div>
+        <p class="mt-2 px-3 py-1 bg-green-200 text-green-900 inline-block rounded font-bold text-[12px]">EXCEEDS EXPECTATIONS</p>
+      </div>
+    </div>
+    <!-- Section 4: Manager's Summary (Span 12) -->
+    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+      <h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-primary">rate_review</span> Section 4: Overall Summary &amp; Recommendations
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <label class="block font-label-md text-label-md text-secondary uppercase mb-2">Manager's Recommendations</label>
+          <textarea class="w-full h-40 bg-surface-container-low border border-outline-variant rounded-lg p-4 text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Enter formal performance summary and future growth recommendations..."></textarea>
+        </div>
+        <div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant flex flex-col justify-center">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="material-symbols-outlined text-tertiary-container">info</span>
+            <p class="font-label-md text-label-md font-bold uppercase text-tertiary-container">Promotion Eligibility</p>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-4">Promotion recommendations are reviewed each quarter by HR and the direct supervisor.</p>
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+            <span class="font-body-md text-body-md font-medium">Recommend for Promotion</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <!-- Section 5: Reviews from API -->
+    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">history</span> Past Performance Reviews
+        </h3>
+        <button onclick="openModal('modal-new-review')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-[16px]">add</span> New Review
+        </button>
+      </div>
+      <div id="reviews-list" class="space-y-3">
+        <p class="text-secondary text-sm text-center py-6">Loading reviews…</p>
+      </div>
+    </div>
+
+    <!-- Section 6: Goals from API -->
+    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">target</span> Performance Goals
+        </h3>
+      </div>
+      <div id="goals-list" class="space-y-3">
+        <p class="text-secondary text-sm text-center py-6">Loading goals…</p>
+      </div>
+    </div>
+
+    <!-- Bottom Action Footer -->
+    <div class="mt-10 mb-20 flex items-center justify-between border-t border-outline-variant pt-6 lg:col-span-12">
+      <p class="text-secondary text-body-sm max-w-md">Last autosaved: Oct 24, 2023 at 14:32 PM. Reviews are visible to HR and Direct Supervisor only.</p>
+      <div class="flex gap-4">
+        <button class="px-8 py-3 border-2 border-outline-variant text-on-surface font-bold text-label-md rounded-lg hover:bg-surface-container-high transition-all">
+          Discard Draft
+        </button>
+        <button class="px-10 py-3 bg-primary text-on-primary font-bold text-label-md rounded-lg shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all">
+          Submit Final Review
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- Section 6: Goals from API -->
-<div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
-  <div class="flex items-center justify-between mb-4">
-    <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
-      <span class="material-symbols-outlined text-primary">target</span> Performance Goals
-    </h3>
-  </div>
-  <div id="goals-list" class="space-y-3">
-    <p class="text-secondary text-sm text-center py-6">Loading goals…</p>
-  </div>
-</div>
-
-<!-- Bottom Action Footer -->
-<div class="mt-10 mb-20 flex items-center justify-between border-t border-outline-variant pt-6">
-<p class="text-secondary text-body-sm max-w-md">Last autosaved: Oct 24, 2023 at 14:32 PM. Reviews are visible to HR and Direct Supervisor only.</p>
-<div class="flex gap-4">
-<button class="px-8 py-3 border-2 border-outline-variant text-on-surface font-bold text-label-md rounded-lg hover:bg-surface-container-high transition-all">
-                        Discard Draft
-                    </button>
-<button class="px-10 py-3 bg-primary text-on-primary font-bold text-label-md rounded-lg shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all">
-                        Submit Final Review
-                    </button>
-</div>
-</div>
-</div>
-</main>
-<script>
-        // Micro-interaction for rating buttons (mock)
-        function setRating(compId, value) {
-            // This is a visual-only demo function
-            console.log(`Component ${compId} rated: ${value}`);
-            const display = document.getElementById(`rating-val-${compId}`);
-            if(display) display.innerText = value.toFixed(1);
-        }
-
-        // Page Fade In
-        document.addEventListener('DOMContentLoaded', () => {
-            document.body.classList.add('opacity-0');
-            setTimeout(() => {
-                document.body.classList.replace('opacity-0', 'transition-opacity');
-                document.body.classList.add('duration-700', 'opacity-100');
-            }, 10);
-        });
-    </script>
 <!-- New Review Modal -->
 <div id="modal-new-review" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6" onclick="event.stopPropagation()">
@@ -463,12 +284,12 @@
     <form id="review-form" class="space-y-4">
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label for="rev-employee-id" class="block text-xs font-semibold text-secondary mb-1">Employee ID *</label>
-          <input id="rev-employee-id" name="employee_id" type="number" min="1" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+          <label for="rev-employee-id" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+          <select id="rev-employee-id" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
         </div>
         <div>
-          <label for="rev-reviewer-id" class="block text-xs font-semibold text-secondary mb-1">Reviewer ID *</label>
-          <input id="rev-reviewer-id" name="reviewer_id" type="number" min="1" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+          <label for="rev-reviewer-id" class="block text-xs font-semibold text-secondary mb-1">Reviewer *</label>
+          <select id="rev-reviewer-id" name="reviewer_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">
@@ -501,80 +322,110 @@
     </form>
   </div>
 </div>
+</div>
+{% endblock %}
 
-<script src="/static/js/app.js"></script>
+{% block scripts %}
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
+// Micro-interaction for rating buttons
+function setRating(compId, value) {
+    console.log(`Component ${compId} rated: ${value}`);
+    const display = document.getElementById(`rating-val-${compId}`);
+    if (display) display.innerText = value.toFixed(1);
+}
 
-    // Load goals
-    const goalRes = await apiFetch('/performance/goals');
-    if (goalRes && goalRes.ok) {
-        const goals = await goalRes.json();
-        const goalContainer = document.getElementById('goals-list');
-        if (goalContainer && goals.length) {
-            goalContainer.innerHTML = goals.map(g => `
-                <div class="flex items-start gap-3 p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
-                    <div class="flex-1">
-                        <p class="font-semibold text-sm text-on-surface">${g.title}</p>
-                        <p class="text-xs text-secondary mt-0.5">${g.description || ''}</p>
-                        <div class="mt-2 flex items-center gap-3">
-                            <div class="flex-1 bg-surface-container h-1.5 rounded-full">
-                                <div class="bg-primary h-full rounded-full" style="width:${g.progress || 0}%"></div>
-                            </div>
-                            <span class="text-xs text-secondary">${g.progress || 0}%</span>
-                        </div>
-                    </div>
-                    <span class="text-xs">${statusBadge(g.status)}</span>
-                </div>`).join('');
+function pageInit(user) {
+    if (user?.employee) {
+        const name = `${user.employee.first_name} ${user.employee.last_name}`;
+        const ini = name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+        const av = document.getElementById('perf-subject-avatar');
+        if (av) {
+            if (user.employee.photo_url) {
+                const p = user.employee.photo_url.replace(/^uploads\//, '');
+                av.innerHTML = `<img src="/uploads/${p}" class="w-full h-full rounded-full object-cover" alt="${name}"/>`;
+            } else {
+                av.textContent = ini;
+            }
         }
     }
 
-    // Load reviews
-    const revRes = await apiFetch('/performance/reviews');
-    if (revRes && revRes.ok) {
-        const reviews = await revRes.json();
-        const revContainer = document.getElementById('reviews-list');
-        if (revContainer) {
-            revContainer.innerHTML = reviews.length
-                ? reviews.map(r => `
-                    <div class="p-3 border border-outline-variant rounded-lg">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-sm font-semibold text-on-surface">Review #${r.id}</p>
-                                <p class="text-xs text-secondary">${r.review_period || ''} · ${r.review_type}</p>
-                            </div>
-                            <div class="flex items-center gap-1 text-yellow-500">
-                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
-                                <span class="text-sm font-bold text-on-surface">${r.rating || '—'}</span>
+    (async () => {
+        // Populate employee dropdowns in review modal
+        const empRes = await apiFetch('/employees/?limit=500');
+        if (empRes && empRes.ok) {
+            const emps = await empRes.json();
+            const opts = emps.map(e => `<option value="${e.id}">${e.first_name} ${e.last_name}</option>`).join('');
+            document.getElementById('rev-employee-id').insertAdjacentHTML('beforeend', opts);
+            document.getElementById('rev-reviewer-id').insertAdjacentHTML('beforeend', opts);
+        }
+
+        // Load goals
+        const goalRes = await apiFetch('/performance/goals');
+        if (goalRes && goalRes.ok) {
+            const goals = await goalRes.json();
+            const goalContainer = document.getElementById('goals-list');
+            if (goalContainer && goals.length) {
+                goalContainer.innerHTML = goals.map(g => `
+                    <div class="flex items-start gap-3 p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+                        <div class="flex-1">
+                            <p class="font-semibold text-sm text-on-surface">${g.title}</p>
+                            <p class="text-xs text-secondary mt-0.5">${g.description || ''}</p>
+                            <div class="mt-2 flex items-center gap-3">
+                                <div class="flex-1 bg-surface-container h-1.5 rounded-full">
+                                    <div class="bg-primary h-full rounded-full" style="width:${g.progress || 0}%"></div>
+                                </div>
+                                <span class="text-xs text-secondary">${g.progress || 0}%</span>
                             </div>
                         </div>
-                        <p class="text-xs text-secondary mt-2">${r.feedback || 'No feedback yet.'}</p>
-                    </div>`).join('')
-                : '<p class="text-secondary text-sm text-center py-6">No reviews yet.</p>';
+                        <span class="text-xs">${statusBadge(g.status)}</span>
+                    </div>`).join('');
+            }
         }
-    }
 
-    // Submit review form
-    document.getElementById('review-form')?.addEventListener('submit', async e => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await apiFetch('/performance/reviews', {
-            method: 'POST',
-            body: JSON.stringify({
-                employee_id: Number.parseInt(fd.get('employee_id')),
-                reviewer_id: Number.parseInt(fd.get('reviewer_id')),
-                review_period: fd.get('review_period'),
-                rating: parseFloat(fd.get('rating')),
-                feedback: fd.get('feedback'),
-                review_type: fd.get('review_type') || 'manager',
-            }),
+        // Load reviews
+        const revRes = await apiFetch('/performance/reviews');
+        if (revRes && revRes.ok) {
+            const reviews = await revRes.json();
+            const revContainer = document.getElementById('reviews-list');
+            if (revContainer) {
+                revContainer.innerHTML = reviews.length
+                    ? reviews.map(r => `
+                        <div class="p-3 border border-outline-variant rounded-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm font-semibold text-on-surface">Review #${r.id}</p>
+                                    <p class="text-xs text-secondary">${r.review_period || ''} · ${r.review_type}</p>
+                                </div>
+                                <div class="flex items-center gap-1 text-yellow-500">
+                                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+                                    <span class="text-sm font-bold text-on-surface">${r.rating || '—'}</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-secondary mt-2">${r.feedback || 'No feedback yet.'}</p>
+                        </div>`).join('')
+                    : '<p class="text-secondary text-sm text-center py-6">No reviews yet.</p>';
+            }
+        }
+
+        // Submit review form
+        document.getElementById('review-form')?.addEventListener('submit', async e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const res = await apiFetch('/performance/reviews', {
+                method: 'POST',
+                body: JSON.stringify({
+                    employee_id: Number.parseInt(fd.get('employee_id')),
+                    reviewer_id: Number.parseInt(fd.get('reviewer_id')),
+                    review_period: fd.get('review_period'),
+                    rating: Number.parseFloat(fd.get('rating')),
+                    feedback: fd.get('feedback'),
+                    review_type: fd.get('review_type') || 'manager',
+                }),
+            });
+            if (res && res.ok) { showToast('Review submitted!'); e.target.reset(); }
+            else showToast('Submit failed.', 'error');
         });
-        if (res && res.ok) { showToast('Review submitted!'); e.target.reset(); }
-        else showToast('Submit failed.', 'error');
-    });
-});
+    })();
+}
 </script>
-</body></html>
+{% endblock %}

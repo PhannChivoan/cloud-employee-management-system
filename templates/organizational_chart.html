@@ -1,191 +1,27 @@
-﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% block title %}Org Chart - CloudHRM{% endblock %}
+{% block page_heading %}Org Chart{% endblock %}
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudHRM - Visual Org Chart</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                "on-secondary": "#ffffff",
-                "secondary-fixed-dim": "#b7c8e1",
-                "surface-dim": "#d8dadc",
-                "secondary": "#505f76",
-                "surface-tint": "#4059aa",
-                "on-tertiary-container": "#f39461",
-                "surface-variant": "#e0e3e5",
-                "inverse-primary": "#b6c4ff",
-                "background": "#f7f9fb",
-                "tertiary-fixed-dim": "#ffb691",
-                "on-tertiary-fixed": "#341100",
-                "error": "#ba1a1a",
-                "on-error": "#ffffff",
-                "on-primary": "#ffffff",
-                "secondary-container": "#d0e1fb",
-                "on-secondary-fixed-variant": "#38485d",
-                "on-error-container": "#93000a",
-                "outline-variant": "#c5c5d3",
-                "surface-container-low": "#f2f4f6",
-                "surface-bright": "#f7f9fb",
-                "secondary-fixed": "#d3e4fe",
-                "on-tertiary": "#ffffff",
-                "on-background": "#191c1e",
-                "primary": "#00236f",
-                "outline": "#757682",
-                "inverse-on-surface": "#eff1f3",
-                "surface-container-high": "#e6e8ea",
-                "primary-container": "#1e3a8a",
-                "tertiary-container": "#6e2c00",
-                "surface": "#f7f9fb",
-                "on-primary-fixed-variant": "#264191",
-                "surface-container-lowest": "#ffffff",
-                "primary-fixed-dim": "#b6c4ff",
-                "primary-fixed": "#dce1ff",
-                "tertiary": "#4b1c00",
-                "error-container": "#ffdad6",
-                "on-secondary-fixed": "#0b1c30",
-                "on-surface": "#191c1e",
-                "on-primary-fixed": "#00164e",
-                "tertiary-fixed": "#ffdbcb",
-                "surface-container-highest": "#e0e3e5",
-                "surface-container": "#eceef0",
-                "inverse-surface": "#2d3133",
-                "on-surface-variant": "#444651",
-                "on-primary-container": "#90a8ff",
-                "on-secondary-container": "#54647a",
-                "on-tertiary-fixed-variant": "#773205"
-            },
-            "borderRadius": {
-                "DEFAULT": "0.125rem",
-                "lg": "0.25rem",
-                "xl": "0.5rem",
-                "full": "0.75rem"
-            },
-            "spacing": {
-                "header-height": "64px",
-                "gutter": "24px",
-                "cell-padding-y": "12px",
-                "sidebar-width": "240px",
-                "container-max": "1440px",
-                "cell-padding-x": "16px"
-            },
-            "fontFamily": {
-                "headline-sm": ["Inter"],
-                "headline-lg": ["Inter"],
-                "body-sm": ["Inter"],
-                "headline-md": ["Inter"],
-                "body-md": ["Inter"],
-                "label-sm": ["Inter"],
-                "body-lg": ["Inter"],
-                "label-md": ["Inter"]
-            },
-            "fontSize": {
-                "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
-                "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
-                "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
-                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
-            }
-          },
-        },
-      }
-    </script>
+{% block content %}
+<div class="p-6 space-y-6">
 <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        
-        .org-canvas {
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 32px 32px;
-            cursor: grab;
-        }
-        .org-canvas:active { cursor: grabbing; }
+    .org-canvas {
+        background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+        background-size: 32px 32px;
+        cursor: grab;
+    }
+    .org-canvas:active { cursor: grabbing; }
 
-        .connector-v { width: 1px; background-color: #cbd5e1; height: 24px; margin: 0 auto; }
-        .connector-h-wrapper { display: flex; width: 100%; position: relative; }
-        .connector-h-line { height: 1px; background-color: #cbd5e1; flex-grow: 1; }
-        
-        .tree-node { transition: all 0.3s ease-in-out; }
-        .node-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .node-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,35,111,0.08); }
+    .connector-v { width: 1px; background-color: #cbd5e1; height: 24px; margin: 0 auto; }
+    .connector-h-wrapper { display: flex; width: 100%; position: relative; }
+    .connector-h-line { height: 1px; background-color: #cbd5e1; flex-grow: 1; }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
-</head>
-<body class="overflow-hidden">
-<!-- SideNavBar (Mandatory Shell) -->
-<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface border-r border-outline-variant flex flex-col h-full py-gutter z-50">
-<div class="px-6 mb-8">
-<h1 class="font-headline-sm text-headline-sm font-bold text-primary">CloudHRM</h1>
-<p class="text-xs text-secondary opacity-70">Enterprise Suite</p>
-</div>
-<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
-</div>
-</aside>
-<!-- TopNavBar (Mandatory Shell) -->
-<header class="fixed top-0 right-0 h-header-height bg-surface border-b border-outline-variant flex items-center justify-between px-gutter w-[calc(100%-240px)] ml-sidebar-width z-40">
-<div class="flex items-center space-x-4">
-<nav class="flex items-center text-xs space-x-2 text-secondary">
-<span class="hover:text-primary cursor-pointer">Org Chart</span>
-<span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-primary font-bold">Visual Map</span>
-</nav>
-</div>
-<div class="flex-1 max-w-xl mx-8">
-<div class="relative group">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
-<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Search employees in chart..." type="text"/>
-</div>
-</div>
-<div class="flex items-center space-x-6">
-<div class="flex space-x-3 text-secondary">
-<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
-<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">help</span></button>
-</div>
-<div class="flex items-center space-x-3 border-l border-outline-variant pl-6">
-<div class="text-right">
-<p data-user-name class="text-xs font-bold text-on-surface">John Doe</p>
-<p class="text-[10px] text-secondary">Admin Access</p>
-</div>
-<img class="w-9 h-9 rounded-full border border-outline-variant object-cover" data-alt="A professional high-resolution headshot of a middle-aged corporate executive with a friendly expression. The person has short, neat hair and is wearing a crisp white dress shirt and a dark blue blazer. The background is a softly blurred modern office environment with neutral tones and cool morning lighting, reflecting a corporate professional aesthetic in line with a high-end enterprise software platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJGwOSdxGb6cFu1r5tWbW5S_ZVD5uuzPsmedZjP-BTOpE7hk62n9uvUdJsp_zqJXT65JpdGg3L_v0lG5H8DxYn63Zgep8NQv2dz70SF4O1fYShc48PU9k-5pCJOLFdYQoJ2HooeE4018rMFzT1zREobvW5G_HFsIh3FEgBZMijoIEiP-oUN9XZjabbSiygbtugCklm-2vBVsL7sQaP27N2rBHciJjQ7v8nO3TXFrP39w1zNIEt6BN3rHcLvJqAU7L8C_VRlX2IzpU"/>
-</div>
-</div>
-</header>
-<!-- Main Content: Org Chart Canvas -->
-<main class="pt-header-height ml-sidebar-width h-screen relative overflow-hidden bg-background">
+    .tree-node { transition: all 0.3s ease-in-out; }
+    .node-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .node-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,35,111,0.08); }
+</style>
 <!-- Controls Overlay -->
-<div class="absolute bottom-8 right-8 flex flex-col space-y-3 z-30">
+<div class="fixed bottom-8 right-8 flex flex-col space-y-3 z-30">
 <div class="bg-white rounded-xl shadow-lg border border-outline-variant p-1.5 flex flex-col space-y-1">
 <button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-secondary hover:text-primary transition-all" title="Zoom In">
 <span class="material-symbols-outlined">add</span>
@@ -205,13 +41,13 @@
 </button>
 </div>
 <!-- Scrollable Canvas Area -->
-<div class="w-full h-full overflow-auto org-canvas flex items-start justify-center p-20" id="canvas-container">
+<div class="w-full overflow-auto org-canvas flex items-start justify-center p-20" id="canvas-container" style="height: calc(100vh - 160px);">
 <div class="inline-flex flex-col items-center" id="org-tree">
 <!-- LEVEL 1: CEO -->
 <div class="tree-node flex flex-col items-center">
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A high-quality, professional corporate portrait of an African American woman in her late 40s serving as CEO. She has a confident, warm smile and is wearing a tailored grey suit. The lighting is soft and cinematic against a minimalist studio background with cool blue undertones. This image represents leadership, vision, and executive authority within a modern corporate hierarchy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDenLZBD5-oRSUC6_VS2ZLNYMyL1f1ySDrwHugmV6vxLwymDIwxcSzZXi7cFMlgp276tuoKGn0G-kT1MDtMC04wgm9DjwSX_7lb6frB8hkbby0U2S2uVm0WxVw-Nii3cuPpuWGxVCv-7VK2sf0sAwZrGoxi-c5IVqZBzqzcHsniOtnQMjxbQV7jRKVLxHGkMCpXx8khirVkhS6lD_7xNgtkEmzSts1MIftno3hi1ENpbTOIghS3PfTJys54TDA2YM3UdASJq1BDY9Y"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-primary text-body-md">Sarah Jenkins</h3>
 <p class="text-xs text-secondary font-medium">Chief Executive Officer</p>
@@ -232,7 +68,7 @@
 <div class="connector-v"></div>
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A professional headshot of a Hispanic male in his late 30s, VP of Operations. He has a focused and approachable expression, wearing a navy blue polo shirt. The lighting is bright and natural, coming from large office windows. The atmosphere is clean, efficient, and corporate, characteristic of an high-end HR software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvApz7cA6q9dN6magYFbdpla1iz4n1KL3E7UxZ-yTuGDiggzoN_W1T1FZ-3rcNkpskWd7YHpbouw8ZfC4WuK5rZLcqC_NoBO-XIARHDnzyIkSDMPYOyNLfakn9t80ZJfyLJGoljHOWQa1HKh-SObGOqjyDfXQsovQdI4FxSSoyOJIixFxUWw-qDEX49GHg76EgmlYFort-HFVv62pDU3cXVxSWeAG0vRYGdVcOi8rCRzHR54FLgMsIjtERvi60ccO8eWQEcTgNlbc"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-on-surface text-body-md">Marcus Rivera</h3>
 <p class="text-xs text-secondary font-medium">VP, Operations</p>
@@ -252,7 +88,7 @@
 <div class="connector-v"></div>
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm ring-2 ring-primary/10">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A professional studio portrait of a woman in her early 30s with glasses, serving as VP of Engineering. She has a knowledgeable and friendly demeanor, wearing a simple black sweater. The style is modern corporate, with a clean white background and soft, even lighting to match a professional light-mode UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBznsUr-t-2EXagM95AFNN7hgisTwL44bEA7q7vkaRUd7e4eiZai_2GyNbX9ptjV77xTAPgUrTE7tWArmSLtvgdK-Khe9AghmrfYbeko51rD3KBr0w8GN7D6HnESUbwlAH-1Xi6KC7-ZMTNb2NGu0I28h7k_xs4-CgoFbBvoXXKeaKVvAEiYrVH0_VzfsKY5H61OoqLqcAX82qb6oQ6rSOSc6tRgm3O1KrufB3fRNnLCJU9O4lrxL9OsqKeHjSWU0y3R_1QKrauQ3o"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-on-surface text-body-md">Elena Chen</h3>
 <p class="text-xs text-secondary font-medium">VP, Engineering</p>
@@ -275,7 +111,7 @@
 <div class="connector-v"></div>
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A professional headshot of a middle-aged man with salt-and-pepper hair, Director of Cloud Operations. He is wearing a grey button-down shirt and looking directly at the camera with a calm, capable expression. The photo is taken in a brightly lit modern office hallway with glass walls and professional corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEE7loIdcz4Vbt9qbhP9-ZXgZP182wMztbY-LfZtpUGjMXHWRP5geBYsBwSTkCpCakMlySapAnw0OGFJiBk6bmLZHs5x3UfMX_mrau-zBsqlJqOwz6tfnRO8x4K7l0rmqyGVqa_YypssACtA0-dzuboeXfYHwuyEFIfHTJOgI-OSHFVR-ubKYma7SLwggz7jispvM2X4nMEB29FT5IEN4_V7isDiBwz0a_AHCxIQQL9y9X5ITa-EhWwO--R99nJk6R9-2n4IH9yLc"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-on-surface text-body-md">David Miller</h3>
 <p class="text-xs text-secondary font-medium">Director, Cloud Ops</p>
@@ -295,7 +131,7 @@
 <div class="connector-v"></div>
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm border-l-4 border-l-primary">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A professional portrait of a young Caucasian woman in her late 20s, Director of Product. She has long brown hair and is wearing a stylish navy blue dress. Her expression is energetic and creative. The setting is a minimalist office lounge with soft, diffuse lighting and a palette of whites and deep blues, reflecting the Kinetic Enterprise brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmBJGKH_t8VSD7PoRkOQmzwVQnE9QoAHJNG9CLWIi_qCwt8f0Ll6yFqKKnu26lv9I7_SErsUfBRfNznPXcBwfIN6CZHMqIrsdfvU_UaoqhrpToRkbD7h5Ec5sKoR_jkFwYuz_lZQfmRAnB0mZsDiSe8RhWUxntMoHijzgnDEdLyiuUovgshFBIV5nIBhwomDa3EIKgU5fMOpw-deTAL7VJl7hLdGO4Xpb0vMAYTaJ20FLzhoc0d8LQ-jbWvV-Oc_N-QYiIMAj-r8o"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-on-surface text-body-md">Aria Sterling</h3>
 <p class="text-xs text-secondary font-medium">Director, Product</p>
@@ -314,7 +150,7 @@
 <div class="tree-node flex flex-col items-center">
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A corporate headshot of a South Asian male in his early 30s, Product Manager. He is wearing a light blue dress shirt, no tie, with a friendly and professional look. High-key lighting highlights his features against a clean, modern workspace background with neutral tones, perfectly suited for an enterprise HR platform's organizational chart." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAks_EDnbwZyCJCQIC5Zx0e9Qk7LL3K9eoP1tXNTM2RmOdOd3B7N-2ecUotLkm4296HWqoMvAjXkmmGEwU8F7V-mCBqT8PGz_CFAd_26tNQfveTSKU5vCUDvY9QTa7vWPhCrsYJLIXGyjrIbGi8aUQo63v6bftZ3Px6N-dDbPT7CO_ARlCa_cdnfXVqqYP7MGcwLl6ojmSyub7hS6iJyKfOhWls4DI6Sxa7wnrBZmWgDVOoIwEK36fAQ2PhnPnR5aenJX-giv_Sux4"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-on-surface text-body-md">Rahul Gupta</h3>
 <p class="text-xs text-secondary font-medium">Sr. Product Manager</p>
@@ -337,7 +173,7 @@
 <div class="connector-v"></div>
 <div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
 <div class="flex items-center space-x-4">
-<img class="w-12 h-12 rounded-lg object-cover bg-surface-variant" data-alt="A professional headshot of a middle-aged male with a charismatic smile, VP of Sales. He is wearing a dark charcoal suit with a white shirt. The lighting is sophisticated and professional, creating subtle shadows that suggest depth and leadership. The background is a high-end corporate office with soft lighting, reflecting the professional standards of CloudHRM." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiEkLAo1FcIx5aGeylari63DDp1A4OnuqUnh0WFe5_Fy1gpcPlZyoFd5wcPTGpZu1KcPwSUdC38M8qJAy7dvAJWci8bHwjK1MKuO90GjHm5pfUPLPYcePmjOmEP67z4C5EaxPxD-3Y8VLbQdYM-3bpUg3jvYditYpU-8bjqckZ1qwHQCFpgmIGpHGaLgfkpPYSnUANsDqueuqmbXOGclK5krkvOx4lvHd-u_XrwoBXLkn61mObhgjpgUBTg9_13bxoHgbeLX8_3qo"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <h3 class="font-bold text-on-surface text-body-md">Jameson Wolfe</h3>
 <p class="text-xs text-secondary font-medium">VP, Global Sales</p>
@@ -357,7 +193,7 @@
 </div>
 </div>
 <!-- Mini-Map (Atmospheric Effect) -->
-<div class="absolute bottom-8 left-8 w-48 h-32 bg-white/80 backdrop-blur-md rounded-xl border border-outline-variant shadow-lg p-2 z-30 pointer-events-none">
+<div class="fixed bottom-8 left-72 w-48 h-32 bg-white/80 backdrop-blur-md rounded-xl border border-outline-variant shadow-lg p-2 z-30 pointer-events-none">
 <p class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1.5">Navigator</p>
 <div class="w-full h-20 bg-surface-container rounded border border-outline-variant/30 relative overflow-hidden">
 <div class="absolute top-4 left-1/2 -translate-x-1/2 w-4 h-2 bg-primary/20 rounded-sm"></div>
@@ -367,49 +203,46 @@
 <div class="absolute top-0 left-0 w-full h-full border-2 border-primary/30 ring-inset ring-2 ring-primary/10"></div>
 </div>
 </div>
-</main>
+</div>
+{% endblock %}
+
+{% block scripts %}
 <script>
-        // Simple Canvas Interaction Logic
-        const container = document.getElementById('canvas-container');
-        let isDragging = false;
-        let startX, startY, scrollLeft, scrollTop;
+// Simple Canvas Interaction Logic
+const container = document.getElementById('canvas-container');
+let isDragging = false;
+let startX, startY, scrollLeft, scrollTop;
 
-        container.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            container.classList.add('cursor-grabbing');
-            startX = e.pageX - container.offsetLeft;
-            startY = e.pageY - container.offsetTop;
-            scrollLeft = container.scrollLeft;
-            scrollTop = container.scrollTop;
-        });
+container.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    container.classList.add('cursor-grabbing');
+    startX = e.pageX - container.offsetLeft;
+    startY = e.pageY - container.offsetTop;
+    scrollLeft = container.scrollLeft;
+    scrollTop = container.scrollTop;
+});
 
-        container.addEventListener('mouseleave', () => {
-            isDragging = false;
-            container.classList.remove('cursor-grabbing');
-        });
+container.addEventListener('mouseleave', () => {
+    isDragging = false;
+    container.classList.remove('cursor-grabbing');
+});
 
-        container.addEventListener('mouseup', () => {
-            isDragging = false;
-            container.classList.remove('cursor-grabbing');
-        });
+container.addEventListener('mouseup', () => {
+    isDragging = false;
+    container.classList.remove('cursor-grabbing');
+});
 
-        container.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-            const x = e.pageX - container.offsetLeft;
-            const y = e.pageY - container.offsetTop;
-            const walkX = (x - startX) * 1.5;
-            const walkY = (y - startY) * 1.5;
-            container.scrollLeft = scrollLeft - walkX;
-        });
-    </script>
-<script src="/static/js/app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
+container.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - container.offsetLeft;
+    const y = e.pageY - container.offsetTop;
+    const walkX = (x - startX) * 1.5;
+    const walkY = (y - startY) * 1.5;
+    container.scrollLeft = scrollLeft - walkX;
+});
 
+async function pageInit(user) {
     const [deptRes, empRes] = await Promise.all([
         apiFetch('/departments/'),
         apiFetch('/employees/?limit=200'),
@@ -453,6 +286,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }).join('');
 
     chartContainer.innerHTML = `<div class="flex gap-6 p-6 min-w-max">${deptCards}</div>`;
-});
+}
 </script>
-</body></html>
+{% endblock %}

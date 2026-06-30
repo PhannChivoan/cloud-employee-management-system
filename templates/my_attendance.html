@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}My Attendance - CloudHRM{% endblock %}
+{% block page_heading %}My Attendance{% endblock %}
+
+{% block header_actions %}
+<button id="clock-btn" onclick="clockAction()" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">
+  <span class="material-symbols-outlined text-base">login</span>
+  <span id="clock-btn-label">Clock In</span>
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-6">
+
+<!-- Stats Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">Present Days</p>
+    <p id="stat-present" class="text-3xl font-bold text-green-600">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">Absent Days</p>
+    <p id="stat-absent" class="text-3xl font-bold text-red-600">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">Late Arrivals</p>
+    <p id="stat-late" class="text-3xl font-bold text-orange-500">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">Total Hours</p>
+    <p id="stat-hours" class="text-3xl font-bold text-primary">—</p>
+  </div>
+</div>
+
+<!-- Month Filter -->
+<div class="flex items-center gap-3">
+  <label for="month-sel" class="text-sm font-semibold text-secondary">Month:</label>
+  <select id="month-sel" class="border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none bg-white">
+  </select>
+  <span id="today-status" class="ml-4 text-sm text-secondary"></span>
+</div>
+
+<!-- Attendance Table -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Attendance Log</h3>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="px-5 py-3">Date</th>
+          <th class="px-5 py-3">Clock In</th>
+          <th class="px-5 py-3">Clock Out</th>
+          <th class="px-5 py-3">Hours</th>
+          <th class="px-5 py-3">Status</th>
+          <th class="px-5 py-3">Notes</th>
+        </tr>
+      </thead>
+      <tbody id="att-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="6" class="px-5 py-8 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let myEmpId = null;
+let todayAttendanceId = null;
+let isClockedIn = false;
+
+// ── UTC-safe timestamp parsing ─────────────────────────────
+// Backend stores timestamps with datetime.utcnow() (naive UTC). If the JSON
+// string doesn't carry a 'Z'/offset, the JS Date constructor wrongly treats
+// it as LOCAL time, shifting every displayed hour by your UTC offset.
+function parseServerUTC(str) {
+    if (!str) return null;
+    const s = String(str).trim();
+    if (/[Zz]|[+-]\d{2}:?\d{2}$/.test(s)) return new Date(s); // already has a zone
+    return new Date(s.replace(' ', 'T') + 'Z');
+}
+
+function fmtTime(d) {
+    return d ? `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}` : '—';
+}
+
+// Local YYYY-MM-DD for a Date (NOT toISOString, which is UTC and can land
+// on the wrong day depending on your timezone offset)
+function localDateStr(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// Last calendar day of a local year/month (1-indexed month) as YYYY-MM-DD.
+// Plain local Date arithmetic — day 0 of next month = last day of this one —
+// so it can't be thrown off by UTC conversion the way the global
+// lastDayOfMonth() elsewhere in the app apparently is.
+function localLastDayOfMonth(yr, mo) {
+    return localDateStr(new Date(yr, mo, 0));
+}
+
+async function clockAction() {
+    if (!myEmpId) return;
+    if (isClockedIn) {
+        const res = await apiFetch('/attendance/clock-out', {
+            method: 'POST',
+            body: JSON.stringify({ employee_id: myEmpId }),
+        });
+        if (res && res.ok) { showToast('Clocked out!'); loadAttendance(); }
+        else { const e = await res?.json(); showToast(e?.detail || 'Clock-out failed.', 'error'); }
+    } else {
+        const res = await apiFetch('/attendance/clock-in', {
+            method: 'POST',
+            body: JSON.stringify({ employee_id: myEmpId }),
+        });
+        if (res && res.ok) { showToast('Clocked in!'); loadAttendance(); }
+        else { const e = await res?.json(); showToast(e?.detail || 'Clock-in failed.', 'error'); }
+    }
+}
+
+async function loadAttendance() {
+    if (!myEmpId) return;
+    const sel = document.getElementById('month-sel');
+    const [yr, mo] = sel.value.split('-').map(Number);
+    const todayStr = localDateStr();
+
+    const res = await apiFetch(`/attendance/?employee_id=${myEmpId}&start_date=${yr}-${String(mo).padStart(2,'0')}-01&end_date=${localLastDayOfMonth(yr, mo)}`);
+    if (!res || !res.ok) return;
+    const att = await res.json();
+
+    const present = att.filter(a => a.status === 'present' || (a.clock_in && a.status !== 'absent')).length;
+    const absent = att.filter(a => a.status === 'absent').length;
+    const late = att.filter(a => a.status === 'late').length;
+    const hours = att.reduce((s, a) => s + (a.hours_worked ?? a.total_hours ?? 0), 0);
+    document.getElementById('stat-present').textContent = present;
+    document.getElementById('stat-absent').textContent = absent;
+    document.getElementById('stat-late').textContent = late;
+    document.getElementById('stat-hours').textContent = hours.toFixed(1) + 'h';
+
+    const today = att.find(a => a.date?.slice(0,10) === todayStr);
+    if (today) {
+        todayAttendanceId = today.id;
+        isClockedIn = !!today.clock_in && !today.clock_out;
+        let todayStatus = 'Not clocked in today';
+        if (today.clock_out) todayStatus = `Today: clocked out at ${fmtTime(parseServerUTC(today.clock_out))}`;
+        else if (today.clock_in) todayStatus = `Today: clocked in at ${fmtTime(parseServerUTC(today.clock_in))}`;
+        document.getElementById('today-status').textContent = todayStatus;
+    } else {
+        todayAttendanceId = null;
+        isClockedIn = false;
+        document.getElementById('today-status').textContent = 'Not clocked in today';
+    }
+    document.getElementById('clock-btn-label').textContent = isClockedIn ? 'Clock Out' : 'Clock In';
+    document.getElementById('clock-btn').className = isClockedIn
+        ? 'flex items-center gap-2 px-4 py-2 bg-error text-white rounded-lg text-sm font-semibold hover:opacity-90'
+        : 'flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90';
+
+    const tbody = document.getElementById('att-tbody');
+    tbody.innerHTML = att.length ? att.sort((a,b) => b.date > a.date ? 1 : -1).map(a => {
+        const inT = parseServerUTC(a.clock_in);
+        const outT = parseServerUTC(a.clock_out);
+        const hrs = a.hours_worked ?? a.total_hours;
+        return `
+        <tr class="hover:bg-surface-container-low/30">
+            <td class="px-5 py-3 text-secondary">${fmtDate(a.date)}</td>
+            <td class="px-5 py-3">${fmtTime(inT)}</td>
+            <td class="px-5 py-3">${fmtTime(outT)}</td>
+            <td class="px-5 py-3">${hrs ? hrs.toFixed(1)+'h' : '—'}</td>
+            <td class="px-5 py-3">${statusBadge(a.status || 'present')}</td>
+            <td class="px-5 py-3 text-secondary text-xs">${a.notes || '—'}</td>
+        </tr>`;
+    }).join('')
+        : '<tr><td colspan="6" class="px-5 py-8 text-center text-secondary">No records for this month.</td></tr>';
+}
+
+async function pageInit(user) {
+    if (!user?.employee) return;
+    myEmpId = user.employee.id;
+
+    const sel = document.getElementById('month-sel');
+    const now = new Date();
+    const months = [];
+    for (let i = 0; i < 6; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const val = `${d.getFullYear()}-${d.getMonth()+1}`;
+        const label = d.toLocaleDateString('en-US', { month:'long', year:'numeric' });
+        months.push(`<option value="${val}"${i===0?' selected':''}>${label}</option>`);
+    }
+    sel.innerHTML = months.join('');
+    sel.addEventListener('change', loadAttendance);
+    loadAttendance();
+}
+</script>
+{% endblock %}

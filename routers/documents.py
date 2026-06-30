@@ -1,10 +1,11 @@
 # Document management routes with file upload and digital signature requests
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from typing import Optional
 from datetime import datetime
 from database import get_db
-from models import User, Document, SignatureRequest
+from models import User, Document, SignatureRequest, Employee
 from schemas import DocumentCreate, DocumentUpdate, DocumentResponse, SignatureRequestCreate, SignatureRequestResponse
 from dependencies import get_current_user, require_hr_or_admin
 import os, shutil, uuid
@@ -24,23 +25,36 @@ def list_documents(employee_id: Optional[int] = None, document_type: Optional[st
 
 
 @router.post("/", response_model=DocumentResponse, status_code=status.HTTP_201_CREATED)
-def create_document(payload: DocumentCreate, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
-    document = Document(**payload.model_dump())
-    db.add(document)
-    db.commit()
-    db.refresh(document)
-    return document
+def upload_document(
+    title: str = Form(...),
+    document_type: str = Form(...),
+    employee_id: Optional[int] = Form(None),
+    file: Optional[UploadFile] = File(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    file_url = None
+    file_size = None
+    if file and file.filename:
+        os.makedirs(f"{UPLOAD_DIR}/documents", exist_ok=True)
+        ext = file.filename.rsplit(".", 1)[-1]
+        filename = f"{uuid.uuid4()}.{ext}"
+        path = f"{UPLOAD_DIR}/documents/{filename}"
+        content = file.file.read()
+        file_size = len(content)
+        with open(path, "wb") as buf:
+            buf.write(content)
+        file_url = path
 
-
-@router.post("/upload")
-def upload_document(employee_id: int, document_type: str, name: str, uploaded_by: int, file: UploadFile = File(...), db: Session = Depends(get_db), _: User = Depends(get_current_user)):
-    os.makedirs(f"{UPLOAD_DIR}/documents", exist_ok=True)
-    ext = file.filename.split(".")[-1]
-    filename = f"{uuid.uuid4()}.{ext}"
-    path = f"{UPLOAD_DIR}/documents/{filename}"
-    with open(path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
-    document = Document(employee_id=employee_id, name=name, document_type=document_type, file_url=path, uploaded_by=uploaded_by)
+    uploader_emp = db.query(Employee).filter(Employee.user_id == current_user.id).first()
+    document = Document(
+        employee_id=employee_id,
+        name=title,
+        document_type=document_type,
+        file_url=file_url,
+        file_size=file_size,
+        uploaded_by=uploader_emp.id if uploader_emp else None,
+    )
     db.add(document)
     db.commit()
     db.refresh(document)
@@ -65,6 +79,16 @@ def update_document(document_id: int, payload: DocumentUpdate, db: Session = Dep
     db.commit()
     db.refresh(document)
     return document
+
+
+@router.get("/{document_id}/download")
+def download_document(document_id: int, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+    document = db.query(Document).filter(Document.id == document_id).first()
+    if not document:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found")
+    if not document.file_url or not os.path.exists(document.file_url):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="File not found on disk")
+    return FileResponse(document.file_url, filename=os.path.basename(document.file_url))
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)

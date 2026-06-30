@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}My Leave - CloudHRM{% endblock %}
+{% block page_heading %}My Leave{% endblock %}
+
+{% block header_actions %}
+<button onclick="openModal('modal-request-leave')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">
+  <span class="material-symbols-outlined text-base">add</span> Request Leave
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-6">
+
+<!-- Leave Balance Cards -->
+<div id="balance-cards" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <p class="text-sm text-secondary col-span-4 text-center py-4">Loading leave balances…</p>
+</div>
+
+<!-- Leave History -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">My Leave Requests</h3>
+    <div class="flex gap-2">
+      <select id="status-filter" class="border border-outline-variant rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none bg-white">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="px-5 py-3">Type</th>
+          <th class="px-5 py-3">From</th>
+          <th class="px-5 py-3">To</th>
+          <th class="px-5 py-3">Days</th>
+          <th class="px-5 py-3">Reason</th>
+          <th class="px-5 py-3">Status</th>
+        </tr>
+      </thead>
+      <tbody id="leave-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="6" class="px-5 py-8 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- Request Leave Modal -->
+<div id="modal-request-leave" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-request-leave')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Request Leave</h3>
+      <button onclick="closeModal('modal-request-leave')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="leave-form" class="space-y-4">
+      <div>
+        <label for="lf-type" class="block text-xs font-semibold text-secondary mb-1">Leave Type *</label>
+        <select id="lf-type" name="leave_type_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">Select type…</option>
+          <option value="sick-leave">Sick Leave</option>
+          <option value="anual-leave">Anual Leave</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="lf-start" class="block text-xs font-semibold text-secondary mb-1">Start Date *</label>
+          <input id="lf-start" name="start_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="lf-end" class="block text-xs font-semibold text-secondary mb-1">End Date *</label>
+          <input id="lf-end" name="end_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label for="lf-reason" class="block text-xs font-semibold text-secondary mb-1">Reason</label>
+        <textarea id="lf-reason" name="reason" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="Optional reason…"></textarea>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-request-leave')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary hover:bg-surface-container-low">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let myEmpId = null;
+let allLeaves = [];
+const COLORS = ['blue','green','purple','orange','pink'];
+
+async function loadLeaves() {
+    if (!myEmpId) return;
+    const [leaveRes, typeRes] = await Promise.all([
+        apiFetch(`/leave/requests?employee_id=${myEmpId}`),
+        apiFetch('/leave/types'),
+    ]);
+
+    if (typeRes && typeRes.ok) {
+        const types = await typeRes.json();
+        const sel = document.getElementById('lf-type');
+        if (sel) sel.innerHTML = '<option value="">Select type…</option>' +
+            types.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+
+        // Balance cards
+        const cards = document.getElementById('balance-cards');
+        cards.innerHTML = types.map((t, i) => {
+            const color = COLORS[i % COLORS.length];
+            return `<div class="bg-white border border-outline-variant rounded-xl p-5">
+                <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">${t.name}</p>
+                <p class="text-3xl font-bold text-${color}-600">${t.max_days_per_year || '∞'}</p>
+                <p class="text-xs text-secondary mt-1">days/year allowed</p>
+            </div>`;
+        }).join('') || '<p class="text-sm text-secondary col-span-4 text-center py-4">No leave types configured.</p>';
+    }
+
+    if (leaveRes && leaveRes.ok) {
+        allLeaves = await leaveRes.json();
+        renderLeaves(allLeaves);
+    }
+}
+
+function renderLeaves(list) {
+    const tbody = document.getElementById('leave-tbody');
+    tbody.innerHTML = list.length ? list.map(l => `
+        <tr class="hover:bg-surface-container-low/30">
+            <td class="px-5 py-3 font-medium text-on-surface">${l.leave_type?.name || '—'}</td>
+            <td class="px-5 py-3 text-secondary">${fmtDate(l.start_date)}</td>
+            <td class="px-5 py-3 text-secondary">${fmtDate(l.end_date)}</td>
+            <td class="px-5 py-3">${l.days_count || '—'}</td>
+            <td class="px-5 py-3 text-secondary text-xs max-w-[200px] truncate">${l.reason || '—'}</td>
+            <td class="px-5 py-3">${statusBadge(l.status)}</td>
+        </tr>`).join('')
+        : '<tr><td colspan="6" class="px-5 py-8 text-center text-secondary">No leave requests yet.</td></tr>';
+}
+
+document.getElementById('status-filter')?.addEventListener('change', e => {
+    const v = e.target.value;
+    renderLeaves(v ? allLeaves.filter(l => l.status === v) : allLeaves);
+});
+
+document.getElementById('leave-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!myEmpId) return;
+    const fd = new FormData(e.target);
+    const res = await apiFetch('/leave/requests', {
+        method: 'POST',
+        body: JSON.stringify({
+            employee_id: myEmpId,
+            leave_type_id: parseInt(fd.get('leave_type_id')),
+            start_date: fd.get('start_date'),
+            end_date: fd.get('end_date'),
+            reason: fd.get('reason'),
+        }),
+    });
+    if (res && res.ok) {
+        showToast('Leave request submitted!');
+        closeModal('modal-request-leave');
+        e.target.reset();
+        loadLeaves();
+    } else {
+        const err = await res?.json();
+        showToast(err?.detail || 'Request failed.', 'error');
+    }
+});
+
+async function pageInit(user) {
+    if (!user?.employee) return;
+    myEmpId = user.employee.id;
+    loadLeaves();
+}
+</script>
+{% endblock %}

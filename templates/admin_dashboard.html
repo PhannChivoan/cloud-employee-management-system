@@ -1,315 +1,140 @@
-﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard - CloudHRM{% endblock %}
+{% block page_heading %}Analytics Dashboard{% endblock %}
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudHRM Admin Analytics</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "outline-variant": "#c5c5d3",
-                        "tertiary-fixed-dim": "#ffb691",
-                        "surface-dim": "#d8dadc",
-                        "on-primary": "#ffffff",
-                        "on-tertiary-fixed": "#341100",
-                        "surface-container-low": "#f2f4f6",
-                        "tertiary-container": "#6e2c00",
-                        "on-surface-variant": "#444651",
-                        "surface": "#f7f9fb",
-                        "on-tertiary-fixed-variant": "#773205",
-                        "on-background": "#191c1e",
-                        "on-primary-fixed": "#00164e",
-                        "tertiary": "#4b1c00",
-                        "surface-container-lowest": "#ffffff",
-                        "secondary-container": "#d0e1fb",
-                        "on-surface": "#191c1e",
-                        "surface-tint": "#4059aa",
-                        "on-secondary-fixed-variant": "#38485d",
-                        "primary": "#00236f",
-                        "background": "#f7f9fb",
-                        "primary-container": "#1e3a8a",
-                        "secondary": "#505f76",
-                        "on-primary-fixed-variant": "#264191",
-                        "surface-container-high": "#e6e8ea",
-                        "on-secondary": "#ffffff",
-                        "inverse-primary": "#b6c4ff",
-                        "error-container": "#ffdad6",
-                        "on-secondary-container": "#54647a",
-                        "on-error": "#ffffff",
-                        "primary-fixed-dim": "#b6c4ff",
-                        "surface-container": "#eceef0",
-                        "error": "#ba1a1a",
-                        "tertiary-fixed": "#ffdbcb",
-                        "on-secondary-fixed": "#0b1c30",
-                        "on-tertiary-container": "#f39461",
-                        "surface-variant": "#e0e3e5",
-                        "primary-fixed": "#dce1ff",
-                        "surface-bright": "#f7f9fb",
-                        "secondary-fixed": "#d3e4fe",
-                        "on-primary-container": "#90a8ff",
-                        "outline": "#757682",
-                        "inverse-on-surface": "#eff1f3",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-tertiary": "#ffffff",
-                        "inverse-surface": "#2d3133",
-                        "on-error-container": "#93000a",
-                        "secondary-fixed-dim": "#b7c8e1"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "header-height": "64px",
-                        "container-max": "1440px",
-                        "gutter": "24px",
-                        "sidebar-width": "240px",
-                        "cell-padding-x": "16px",
-                        "cell-padding-y": "12px"
-                    },
-                    "fontFamily": {
-                        "body-lg": ["Inter"],
-                        "label-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "body-md": ["Inter"]
-                    },
-                    "fontSize": {
-                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
-                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
-                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
-                    }
-                },
-            },
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        body {
-            background-color: #f7f9fb;
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-    </style>
-</head>
-<body class="bg-surface text-on-surface">
-<!-- SideNavBar Shell -->
-<aside class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-outline-variant bg-surface dark:bg-inverse-surface flex flex-col py-gutter z-50">
-<div class="px-6 mb-8">
-<h1 class="font-headline-sm text-headline-sm font-bold text-primary">CloudHRM</h1>
-<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Suite</p>
-</div>
-<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
-</div>
-</aside>
-<!-- TopNavBar Shell -->
-<header class="fixed top-0 right-0 h-header-height z-40 bg-surface border-b border-outline-variant w-[calc(100%-240px)] ml-sidebar-width flex items-center justify-between px-gutter">
-<div class="flex items-center flex-1 max-w-xl">
-<div class="relative w-full">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
-<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-md focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Search employees, reports, or tasks..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full relative transition-colors">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
-</button>
-<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors">
-<span class="material-symbols-outlined">help</span>
-</button>
-<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
-<div class="flex items-center gap-3 cursor-pointer hover:bg-surface-container-high p-1 pr-3 rounded-full transition-colors">
-<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot of a corporate executive male in his 40s, wearing a tailored navy suit and white shirt. He has a friendly but authoritative expression. The portrait is set against a clean, soft-focus office background with professional high-key lighting, maintaining a sleek and modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP-NOjwH4dtA2Yw7av9ikJr2p_izXmgQl8LgtHyDrpyo_gFke3jVGOU-40WLHj137mluv7ubYCQVQqvnpeLUc2DshqRo9Keo-k18saK9HxNGO-q5h_NWdwl9KUXLQwb_RTElKfHxVunqIInZP2644DyHDhDiLYSd55SSiaF-MtKPN9qlN2fbn4nOp-Ih8bP2z4N5J9iR1Kv1MpNS-X8poiCU3nuB_AbBNw33u30EjakCLAfblU_dL97ZtHdiGHcSrdSFiHghNELf0"/>
-<div class="hidden lg:block text-left">
-<p data-user-name class="font-label-md text-label-md text-on-surface">John Doe</p>
-<p class="text-[10px] text-secondary leading-none">System Admin</p>
-</div>
-</div>
-</div>
-</header>
-<!-- Main Content Canvas -->
-<main class="ml-sidebar-width pt-header-height min-h-screen">
-<div class="max-w-container-max mx-auto p-gutter space-y-8">
+{% block content %}
+<div class="p-6 space-y-6">
 <!-- Page Header -->
 <div class="flex items-end justify-between">
-<div>
-<h2 class="font-headline-lg text-headline-lg text-primary">Analytics Dashboard</h2>
-<p class="text-secondary font-body-md">Real-time overview of your enterprise workforce metrics.</p>
-</div>
-<div class="flex gap-3">
-<button class="bg-surface border border-outline-variant text-secondary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-all">
-<span class="material-symbols-outlined text-[18px]">calendar_month</span>
-                        Last 30 Days
-                    </button>
-<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 shadow-md hover:opacity-90 transition-all">
-<span class="material-symbols-outlined text-[18px]">download</span>
-                        Export Report
-                    </button>
-</div>
+  <div>
+    <h2 class="font-headline-lg text-headline-lg text-primary">Analytics Dashboard</h2>
+    <p class="text-secondary font-body-md">Real-time overview of your enterprise workforce metrics.</p>
+  </div>
+  <div class="flex gap-3">
+    <button class="bg-surface border border-outline-variant text-secondary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-all">
+      <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+      Last 30 Days
+    </button>
+    <button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 shadow-md hover:opacity-90 transition-all">
+      <span class="material-symbols-outlined text-[18px]">download</span>
+      Export Report
+    </button>
+  </div>
 </div>
 <!-- KPI Bento Grid -->
 <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- KPI Card 1 -->
-<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-<div class="flex justify-between items-start mb-4">
-<div class="p-3 bg-primary-container/10 rounded-lg text-primary">
-<span class="material-symbols-outlined">groups</span>
-</div>
-<span class="text-success text-[12px] font-bold text-emerald-600 flex items-center">
-<span class="material-symbols-outlined text-[16px]">trending_up</span> +2.4%
-                        </span>
-</div>
-<div>
-<p class="text-secondary font-label-sm uppercase tracking-wider">Total Headcount</p>
-<h3 id="kpi-headcount" class="font-headline-md text-headline-md text-on-surface">—</h3>
-</div>
-<div class="mt-4 pt-4 border-t border-outline-variant/50">
-<p class="text-[11px] text-secondary">Active employees across 12 departments</p>
-</div>
-</div>
-<!-- KPI Card 2 -->
-<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-<div class="flex justify-between items-start mb-4">
-<div class="p-3 bg-error-container/10 rounded-lg text-error">
-<span class="material-symbols-outlined">cycle</span>
-</div>
-<span class="text-error text-[12px] font-bold flex items-center">
-<span class="material-symbols-outlined text-[16px]">trending_down</span> -0.8%
-                        </span>
-</div>
-<div>
-<p class="text-secondary font-label-sm uppercase tracking-wider">Turnover Rate</p>
-<h3 id="kpi-turnover" class="font-headline-md text-headline-md text-on-surface">—</h3>
-</div>
-<div class="mt-4 pt-4 border-t border-outline-variant/50">
-<p class="text-[11px] text-secondary">Averaging 1.2% lower than industry bench</p>
-</div>
-</div>
-<!-- KPI Card 3 -->
-<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-<div class="flex justify-between items-start mb-4">
-<div class="p-3 bg-secondary-container/30 rounded-lg text-primary">
-<span class="material-symbols-outlined">payments</span>
-</div>
-<span class="text-emerald-600 text-[12px] font-bold flex items-center">
-<span class="material-symbols-outlined text-[16px]">trending_up</span> +5.1%
-                        </span>
-</div>
-<div>
-<p class="text-secondary font-label-sm uppercase tracking-wider">Monthly Payroll</p>
-<h3 id="kpi-payroll" class="font-headline-md text-headline-md text-on-surface">—</h3>
-</div>
-<div class="mt-4 pt-4 border-t border-outline-variant/50">
-<p class="text-[11px] text-secondary">Projected for June cycle disbursement</p>
-</div>
-</div>
-<!-- KPI Card 4 -->
-<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-<div class="flex justify-between items-start mb-4">
-<div class="p-3 bg-tertiary-fixed-dim/20 rounded-lg text-tertiary-container">
-<span class="material-symbols-outlined">check_circle</span>
-</div>
-<span class="text-secondary text-[12px] font-bold flex items-center">
-                            Stable
-                        </span>
-</div>
-<div>
-<p class="text-secondary font-label-sm uppercase tracking-wider">Attendance Rate</p>
-<h3 id="kpi-attendance" class="font-headline-md text-headline-md text-on-surface">—</h3>
-</div>
-<div class="mt-4 pt-4 border-t border-outline-variant/50">
-<p class="text-[11px] text-secondary">Based on daily check-ins (Last 7 days)</p>
-</div>
-</div>
+  <!-- KPI Card 1 -->
+  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
+    <div class="flex justify-between items-start mb-4">
+      <div class="p-3 bg-primary-container/10 rounded-lg text-primary">
+        <span class="material-symbols-outlined">groups</span>
+      </div>
+      <span class="text-success text-[12px] font-bold text-emerald-600 flex items-center">
+        <span class="material-symbols-outlined text-[16px]">trending_up</span> +2.4%
+      </span>
+    </div>
+    <div>
+      <p class="text-secondary font-label-sm uppercase tracking-wider">Total Headcount</p>
+      <h3 id="kpi-headcount" class="font-headline-md text-headline-md text-on-surface">—</h3>
+    </div>
+    <div class="mt-4 pt-4 border-t border-outline-variant/50">
+      <p class="text-[11px] text-secondary">Active employees across 12 departments</p>
+    </div>
+  </div>
+  <!-- KPI Card 2 -->
+  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
+    <div class="flex justify-between items-start mb-4">
+      <div class="p-3 bg-error-container/10 rounded-lg text-error">
+        <span class="material-symbols-outlined">cycle</span>
+      </div>
+      <span class="text-error text-[12px] font-bold flex items-center">
+        <span class="material-symbols-outlined text-[16px]">trending_down</span> -0.8%
+      </span>
+    </div>
+    <div>
+      <p class="text-secondary font-label-sm uppercase tracking-wider">Turnover Rate</p>
+      <h3 id="kpi-turnover" class="font-headline-md text-headline-md text-on-surface">—</h3>
+    </div>
+    <div class="mt-4 pt-4 border-t border-outline-variant/50">
+      <p class="text-[11px] text-secondary">Averaging 1.2% lower than industry bench</p>
+    </div>
+  </div>
+  <!-- KPI Card 3 -->
+  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
+    <div class="flex justify-between items-start mb-4">
+      <div class="p-3 bg-secondary-container/30 rounded-lg text-primary">
+        <span class="material-symbols-outlined">payments</span>
+      </div>
+      <span class="text-emerald-600 text-[12px] font-bold flex items-center">
+        <span class="material-symbols-outlined text-[16px]">trending_up</span> +5.1%
+      </span>
+    </div>
+    <div>
+      <p class="text-secondary font-label-sm uppercase tracking-wider">Monthly Payroll</p>
+      <h3 id="kpi-payroll" class="font-headline-md text-headline-md text-on-surface">—</h3>
+    </div>
+    <div class="mt-4 pt-4 border-t border-outline-variant/50">
+      <p class="text-[11px] text-secondary">Projected for June cycle disbursement</p>
+    </div>
+  </div>
+  <!-- KPI Card 4 -->
+  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
+    <div class="flex justify-between items-start mb-4">
+      <div class="p-3 bg-tertiary-fixed-dim/20 rounded-lg text-tertiary-container">
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+      <span class="text-secondary text-[12px] font-bold flex items-center">
+        Stable
+      </span>
+    </div>
+    <div>
+      <p class="text-secondary font-label-sm uppercase tracking-wider">Attendance Rate</p>
+      <h3 id="kpi-attendance" class="font-headline-md text-headline-md text-on-surface">—</h3>
+    </div>
+    <div class="mt-4 pt-4 border-t border-outline-variant/50">
+      <p class="text-[11px] text-secondary">Based on daily check-ins (Last 7 days)</p>
+    </div>
+  </div>
 </section>
 <!-- Data Section -->
 <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<!-- Recent Employees -->
-<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
-<h4 class="font-headline-sm text-headline-sm text-on-surface">Recent Hires</h4>
-<a href="/directory" class="text-primary text-sm font-semibold hover:underline">View All</a>
-</div>
-<table class="w-full text-left">
-<thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
-<tr>
-<th class="px-6 py-3">Employee</th>
-<th class="px-6 py-3">Department</th>
-<th class="px-6 py-3">Start Date</th>
-<th class="px-6 py-3">Status</th>
-</tr>
-</thead>
-<tbody id="recent-emp-tbody" class="divide-y divide-outline-variant/50">
-<tr><td colspan="4" class="px-6 py-6 text-center text-secondary text-sm">Loading…</td></tr>
-</tbody>
-</table>
-</div>
-<!-- Department Breakdown -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
-<h4 class="font-headline-sm text-headline-sm text-on-surface">By Department</h4>
-<a href="/departments" class="text-primary text-sm font-semibold hover:underline">Manage</a>
-</div>
-<div id="dept-breakdown" class="p-4 space-y-3">
-<p class="text-secondary text-sm text-center py-4">Loading…</p>
-</div>
-</div>
+  <!-- Recent Employees -->
+  <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+      <h4 class="font-headline-sm text-headline-sm text-on-surface">Recent Hires</h4>
+      <a href="/directory" class="text-primary text-sm font-semibold hover:underline">View All</a>
+    </div>
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="px-6 py-3">Employee</th>
+          <th class="px-6 py-3">Department</th>
+          <th class="px-6 py-3">Start Date</th>
+          <th class="px-6 py-3">Status</th>
+        </tr>
+      </thead>
+      <tbody id="recent-emp-tbody" class="divide-y divide-outline-variant/50">
+        <tr><td colspan="4" class="px-6 py-6 text-center text-secondary text-sm">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- Department Breakdown -->
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+      <h4 class="font-headline-sm text-headline-sm text-on-surface">By Department</h4>
+      <a href="/departments" class="text-primary text-sm font-semibold hover:underline">Manage</a>
+    </div>
+    <div id="dept-breakdown" class="p-4 space-y-3">
+      <p class="text-secondary text-sm text-center py-4">Loading…</p>
+    </div>
+  </div>
 </section>
-</div></main>
-<script src="/static/js/app.js"></script>
+</div>
+{% endblock %}
+
+{% block scripts %}
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
+async function pageInit(user) {
     const now = new Date();
 
     const [dashRes, prRes, tvRes, empRes, deptRes] = await Promise.all([
@@ -387,6 +212,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             </tr>`;
         }).join('') : '<tr><td colspan="4" class="px-6 py-6 text-center text-secondary text-sm">No employees yet.</td></tr>';
     }
-});
+}
 </script>
-</body></html>
+{% endblock %}

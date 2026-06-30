@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Documents - CloudHRM{% endblock %}
+{% block page_heading %}My Documents{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-6">
+
+<!-- Document List -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">My Documents</h3>
+  </div>
+  <div id="docs-list" class="divide-y divide-outline-variant/50">
+    <p class="px-5 py-8 text-center text-secondary text-sm">Loading…</p>
+  </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const DOC_ICONS = { pdf:'picture_as_pdf', doc:'description', docx:'description', jpg:'image', jpeg:'image', png:'image', default:'attach_file' };
+
+async function pageInit(user) {
+    if (!user?.employee) return;
+    const empId = user.employee.id;
+
+    const res = await apiFetch(`/documents/?employee_id=${empId}`);
+    if (!res || !res.ok) return;
+    const docs = await res.json();
+
+    const el = document.getElementById('docs-list');
+    el.innerHTML = docs.length ? docs.map(d => {
+        const ext = (d.file_name || '').split('.').pop().toLowerCase();
+        const icon = DOC_ICONS[ext] || DOC_ICONS.default;
+        return `<div class="px-5 py-4 flex items-center gap-4 hover:bg-surface-container-low/30 transition-colors">
+            <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-blue-600">${icon}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-on-surface truncate">${d.title}</p>
+                <p class="text-xs text-secondary">${d.document_type} · ${fmtDate(d.uploaded_at)} ${d.file_size ? '· '+Math.round(d.file_size/1024)+'KB' : ''}</p>
+            </div>
+            ${d.file_path ? `<a href="/documents/${d.id}/download" class="text-primary text-xs font-semibold hover:underline flex items-center gap-1"><span class="material-symbols-outlined text-sm">download</span>Download</a>` : ''}
+        </div>`;
+    }).join('')
+    : '<p class="px-5 py-8 text-center text-secondary text-sm">No documents found.</p>';
+}
+</script>
+{% endblock %}

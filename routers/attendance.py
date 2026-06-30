@@ -1,6 +1,7 @@
 # Attendance tracking routes with clock-in, clock-out, and monthly summaries
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from sqlalchemy import and_
 from typing import Optional
 from datetime import datetime, date
 from database import get_db
@@ -16,11 +17,32 @@ def clock_in(payload: AttendanceClockIn, db: Session = Depends(get_db), _: User 
     employee = db.query(Employee).filter(Employee.id == payload.employee_id).first()
     if not employee:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Employee not found")
+
+    # Block a new clock-in if there's already an OPEN session (no clock_out yet),
+    # regardless of what calendar date it was opened on. This avoids creating
+    # duplicate "today" rows when the server's date rolls over mid-shift.
+    open_record = (
+        db.query(Attendance)
+        .filter(
+            Attendance.employee_id == payload.employee_id,
+            Attendance.clock_in.isnot(None),
+            Attendance.clock_out.is_(None),
+        )
+        .order_by(Attendance.clock_in.desc())
+        .first()
+    )
+    if open_record:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Already clocked in")
+
     today = date.today()
-    existing = db.query(Attendance).filter(Attendance.employee_id == payload.employee_id, Attendance.date == today).first()
-    if existing and existing.clock_in:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Already clocked in today")
-    record = Attendance(employee_id=payload.employee_id, date=today, clock_in=datetime.utcnow(), work_type=payload.work_type, note=payload.note, status="present")
+    record = Attendance(
+        employee_id=payload.employee_id,
+        date=today,
+        clock_in=datetime.utcnow(),
+        work_type=payload.work_type,
+        note=payload.note,
+        status="present",
+    )
     db.add(record)
     db.commit()
     db.refresh(record)
@@ -29,15 +51,30 @@ def clock_in(payload: AttendanceClockIn, db: Session = Depends(get_db), _: User 
 
 @router.post("/clock-out", response_model=AttendanceResponse)
 def clock_out(payload: AttendanceClockOut, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
-    today = date.today()
-    record = db.query(Attendance).filter(Attendance.employee_id == payload.employee_id, Attendance.date == today).first()
-    if not record or not record.clock_in:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No clock-in found for today")
-    if record.clock_out:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Already clocked out today")
+    # Find the most recent OPEN session for this employee instead of filtering
+    # by "today's" date. This fixes the bug where date.today() at clock-out time
+    # doesn't match the date stored on the row created at clock-in time
+    # (e.g. shift spans midnight, or server timezone differs from when the
+    # row was written), which made clock-out incorrectly report
+    # "No clock-in found for today" even though an open session exists.
+    record = (
+        db.query(Attendance)
+        .filter(
+            Attendance.employee_id == payload.employee_id,
+            Attendance.clock_in.isnot(None),
+            Attendance.clock_out.is_(None),
+        )
+        .order_by(Attendance.clock_in.desc())
+        .first()
+    )
+    if not record:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No open clock-in found")
+
     now = datetime.utcnow()
     record.clock_out = now
-    hours = (now - record.clock_in).total_seconds() / 3600
+    # clock_in may be timezone-aware (TIMESTAMPTZ); strip tz for arithmetic
+    clock_in_naive = record.clock_in.replace(tzinfo=None) if record.clock_in.tzinfo else record.clock_in
+    hours = (now - clock_in_naive).total_seconds() / 3600
     record.hours_worked = round(hours, 2)
     record.overtime_hours = round(max(0, hours - 8), 2)
     db.commit()

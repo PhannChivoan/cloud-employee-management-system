@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{% block title %}CloudHRM{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#c5c5d3","surface-dim":"#d8dadc","on-primary":"#ffffff","surface-container-low":"#f2f4f6","on-surface-variant":"#444651","surface":"#f7f9fb","on-background":"#191c1e","surface-container-lowest":"#ffffff","secondary-container":"#d0e1fb","on-surface":"#191c1e","primary":"#00236f","background":"#f7f9fb","primary-container":"#1e3a8a","secondary":"#505f76","surface-container-high":"#e6e8ea","on-secondary":"#ffffff","error-container":"#ffdad6","on-secondary-container":"#54647a","on-error":"#ffffff","surface-container":"#eceef0","error":"#ba1a1a","outline":"#757682","surface-variant":"#e0e3e5","inverse-surface":"#2d3133"},spacing:{"sidebar-width":"240px","header-height":"64px"}}}}
+</script>
+<style>
+*{box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#f7f9fb;margin:0;}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#c5c5d3;border-radius:10px;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;color:#505f76;text-decoration:none;transition:background 0.15s,color 0.15s;cursor:pointer;}
+.nav-item:hover{background:#e6e8ea;color:#191c1e;}
+.nav-item.active{background:#00236f14;color:#00236f;font-weight:600;}
+.nav-section-label{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#757682;padding:16px 12px 4px;}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;align-items:center;justify-content:center;padding:16px;}
+.modal-backdrop.open{display:flex;}
+</style>
+{% block head_extra %}{% endblock %}
+</head>
+<body class="text-on-surface">
+
+<!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+<aside id="sidebar" class="fixed left-0 top-0 h-screen w-[240px] bg-white border-r border-outline-variant flex flex-col z-50">
+  <div class="px-5 py-5 border-b border-outline-variant flex items-center gap-3">
+    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+      <span class="material-symbols-outlined text-white text-[18px]">people</span>
+    </div>
+    <div>
+      <h1 class="font-bold text-primary text-sm leading-tight">CloudHRM</h1>
+      <p class="text-[10px] uppercase tracking-widest text-secondary font-semibold">Enterprise Suite</p>
+    </div>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
+
+    <!-- ── Shared ── -->
+    <a class="nav-item" href="/dashboard" data-nav="Dashboard">
+      <span class="material-symbols-outlined">dashboard</span><span>Dashboard</span>
+    </a>
+
+    <!-- ── HR / Admin only ── -->
+    <div class="nav-section-label hidden" data-roles="admin hr">Management</div>
+
+    <a class="nav-item hidden" href="/directory" data-nav="Directory" data-roles="admin hr">
+      <span class="material-symbols-outlined">group</span><span>Directory</span>
+    </a>
+    <a class="nav-item hidden" href="/departments" data-nav="Departments" data-roles="admin hr">
+      <span class="material-symbols-outlined">corporate_fare</span><span>Departments</span>
+    </a>
+    <a class="nav-item hidden" href="/onboarding" data-nav="Onboarding" data-roles="admin hr">
+      <span class="material-symbols-outlined">person_add</span><span>Onboarding</span>
+    </a>
+
+    <!-- ── HR/Admin sees all employees; Employee sees only theirs ── -->
+    <div class="nav-section-label hidden" data-roles="admin hr">Operations</div>
+    <a class="nav-item hidden" href="/attendance" data-nav="Attendance" data-roles="admin hr">
+      <span class="material-symbols-outlined">calendar_today</span><span>Attendance</span>
+    </a>
+    <a class="nav-item hidden" href="/leave" data-nav="Leave" data-roles="admin hr">
+      <span class="material-symbols-outlined">event_busy</span><span>Leave</span>
+    </a>
+    <a class="nav-item hidden" href="/payroll" data-nav="Payroll" data-roles="admin hr">
+      <span class="material-symbols-outlined">payments</span><span>Payroll</span>
+    </a>
+    <a class="nav-item hidden" href="/performance" data-nav="Performance" data-roles="admin hr">
+      <span class="material-symbols-outlined">trending_up</span><span>Performance</span>
+    </a>
+    <a class="nav-item hidden" href="/recruitment" data-nav="Recruitment" data-roles="admin hr">
+      <span class="material-symbols-outlined">work</span><span>Recruitment</span>
+    </a>
+    <a class="nav-item hidden" href="/training" data-nav="Training" data-roles="admin hr">
+      <span class="material-symbols-outlined">school</span><span>Training</span>
+    </a>
+    <a class="nav-item hidden" href="/org-chart" data-nav="Org Chart" data-roles="admin hr">
+      <span class="material-symbols-outlined">account_tree</span><span>Org Chart</span>
+    </a>
+    <a class="nav-item hidden" href="/documents" data-nav="Documents" data-roles="admin hr">
+      <span class="material-symbols-outlined">description</span><span>Documents</span>
+    </a>
+    <a class="nav-item hidden" href="/benefits" data-nav="Benefits" data-roles="admin hr">
+      <span class="material-symbols-outlined">health_and_safety</span><span>Benefits</span>
+    </a>
+    <a class="nav-item hidden" href="/reports" data-nav="Reports" data-roles="admin hr">
+      <span class="material-symbols-outlined">assessment</span><span>Reports</span>
+    </a>
+
+    <!-- ── Employee self-service ── -->
+    <div class="nav-section-label hidden" data-roles="employee">My Work</div>
+    <a class="nav-item hidden" href="/my/attendance" data-nav="My Attendance" data-roles="employee">
+      <span class="material-symbols-outlined">calendar_today</span><span>My Attendance</span>
+    </a>
+    <a class="nav-item hidden" href="/my/leave" data-nav="My Leave" data-roles="employee">
+      <span class="material-symbols-outlined">event_busy</span><span>My Leave</span>
+    </a>
+    <a class="nav-item hidden" href="/my/payroll" data-nav="My Payroll" data-roles="employee">
+      <span class="material-symbols-outlined">payments</span><span>My Payroll</span>
+    </a>
+    <a class="nav-item hidden" href="/my/performance" data-nav="My Performance" data-roles="employee">
+      <span class="material-symbols-outlined">trending_up</span><span>My Performance</span>
+    </a>
+    <a class="nav-item hidden" href="/my/documents" data-nav="My Documents" data-roles="employee">
+      <span class="material-symbols-outlined">description</span><span>My Documents</span>
+    </a>
+    <a class="nav-item hidden" href="/my/benefits" data-nav="My Benefits" data-roles="employee">
+      <span class="material-symbols-outlined">health_and_safety</span><span>My Benefits</span>
+    </a>
+
+  </nav>
+
+  <!-- Bottom section -->
+  <div class="px-3 py-3 border-t border-outline-variant space-y-0.5">
+    <a class="nav-item" href="/notifications" data-nav="Notifications">
+      <span class="material-symbols-outlined">notifications</span><span>Notifications</span>
+      <span id="nav-notif-badge" class="ml-auto px-1.5 py-0.5 bg-error text-white text-[10px] font-bold rounded-full hidden">0</span>
+    </a>
+    <a class="nav-item" href="/profile" data-nav="Profile">
+      <span class="material-symbols-outlined">account_circle</span><span>Profile</span>
+    </a>
+    <a class="nav-item hidden" href="/settings" data-nav="Settings" data-roles="admin hr">
+      <span class="material-symbols-outlined">settings</span><span>Settings</span>
+    </a>
+    <button class="nav-item w-full text-error hover:bg-error-container/20" onclick="logout()">
+      <span class="material-symbols-outlined">logout</span><span>Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ── Header ──────────────────────────────────────────────────────── -->
+<header class="fixed top-0 left-[240px] right-0 h-16 bg-white border-b border-outline-variant flex items-center justify-between px-6 z-40">
+  <div class="flex items-center gap-3">
+    <h2 class="text-base font-bold text-on-surface">{% block page_heading %}CloudHRM{% endblock %}</h2>
+    <nav class="hidden md:flex items-center gap-1 text-sm text-secondary" id="breadcrumb">
+      {% block breadcrumb %}{% endblock %}
+    </nav>
+  </div>
+  <div class="flex items-center gap-2">
+    {% block header_actions %}{% endblock %}
+    <a href="/notifications" class="relative p-2 text-secondary hover:bg-surface-container rounded-full transition-colors">
+      <span class="material-symbols-outlined">notifications</span>
+      <span id="notif-badge" class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full hidden"></span>
+    </a>
+    <a href="/profile" class="flex items-center gap-2.5 hover:bg-surface-container rounded-xl px-2 py-1.5 transition-colors ml-1">
+      <div id="header-avatar" class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs flex-shrink-0">?</div>
+      <div class="hidden sm:block text-left">
+        <p class="text-sm font-semibold text-on-surface leading-tight" data-user-name>—</p>
+        <p class="text-[10px] text-secondary" data-user-role>—</p>
+      </div>
+    </a>
+  </div>
+</header>
+
+<!-- ── Main Content ─────────────────────────────────────────────────── -->
+<main class="ml-[240px] mt-16 min-h-[calc(100vh-64px)]">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── Toast ────────────────────────────────────────────────────────── -->
+<div id="toast" class="fixed bottom-6 right-6 z-[200] hidden">
+  <div id="toast-inner" class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium min-w-[200px]">
+    <span id="toast-icon" class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span id="toast-msg"></span>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (typeof authGuard === 'function') authGuard();
+
+  const user = await loadCurrentUser();
+
+  // Role-based sidebar visibility
+  if (user) {
+    const role = user.role;
+    document.querySelectorAll('[data-roles]').forEach(el => {
+      const allowed = el.dataset.roles.split(' ');
+      el.classList.toggle('hidden', !allowed.includes(role));
+    });
+
+    // Point Dashboard link to the correct landing page per role
+    const dashLink = document.querySelector('.nav-item[href="/dashboard"]');
+    if (dashLink && role === 'employee') dashLink.setAttribute('href', '/my/dashboard');
+
+    // Redirect employees away from HR-only pages to their own dashboard
+    const path = window.location.pathname;
+    const hrOnlyPaths = ['/dashboard','/directory','/departments','/attendance','/leave','/payroll','/performance','/recruitment','/training','/onboarding','/org-chart','/documents','/benefits','/reports','/settings'];
+    if (role === 'employee' && hrOnlyPaths.includes(path)) {
+      location.href = '/my/dashboard';
+      return;
+    }
+    // Redirect HR/Admin away from employee-only pages
+    const empOnlyPaths = ['/my/attendance','/my/leave','/my/payroll','/my/performance','/my/documents','/my/benefits'];
+    if (role !== 'employee' && empOnlyPaths.includes(path)) {
+      location.href = '/dashboard';
+      return;
+    }
+
+    // Highlight active nav item
+    document.querySelectorAll('.nav-item[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      const isActive = href === path || (href !== '/dashboard' && href !== '/my/dashboard' && path.startsWith(href) && href !== '/');
+      a.classList.toggle('active', isActive);
+    });
+
+    // Notification badge in nav
+    apiFetch('/notifications/unread-count').then(r => r?.json().then(d => {
+      if (!d || d.count <= 0) return;
+      document.getElementById('notif-badge')?.classList.remove('hidden');
+      const navBadge = document.getElementById('nav-notif-badge');
+      if (navBadge) { navBadge.textContent = d.count; navBadge.classList.remove('hidden'); }
+    }));
+  }
+
+  // Page-specific init
+  if (typeof pageInit === 'function') pageInit(user);
+});
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

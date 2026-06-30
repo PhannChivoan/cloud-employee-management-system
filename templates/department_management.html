@@ -1,194 +1,9 @@
-﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% block title %}Department Management - CloudHRM{% endblock %}
+{% block page_heading %}Department Management{% endblock %}
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Departments | CloudHRM Enterprise</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f7f9fb;
-        }
-        .sidebar-active-indicator {
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background-color: #00236f;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #e2e8f0;
-            border-radius: 10px;
-        }
-    </style>
-<script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "on-error-container": "#93000a",
-                      "inverse-on-surface": "#eff1f3",
-                      "on-surface-variant": "#444651",
-                      "on-secondary-container": "#54647a",
-                      "tertiary-container": "#6e2c00",
-                      "on-surface": "#191c1e",
-                      "on-tertiary": "#ffffff",
-                      "on-secondary-fixed": "#0b1c30",
-                      "surface-dim": "#d8dadc",
-                      "secondary": "#505f76",
-                      "on-primary-fixed": "#00164e",
-                      "on-primary": "#ffffff",
-                      "outline": "#757682",
-                      "on-tertiary-fixed": "#341100",
-                      "inverse-primary": "#b6c4ff",
-                      "on-primary-fixed-variant": "#264191",
-                      "tertiary": "#4b1c00",
-                      "surface-container-low": "#f2f4f6",
-                      "primary-fixed-dim": "#b6c4ff",
-                      "inverse-surface": "#2d3133",
-                      "error": "#ba1a1a",
-                      "surface-container-lowest": "#ffffff",
-                      "surface-variant": "#e0e3e5",
-                      "primary-fixed": "#dce1ff",
-                      "primary": "#00236f",
-                      "surface-container-highest": "#e0e3e5",
-                      "surface-bright": "#f7f9fb",
-                      "surface": "#f7f9fb",
-                      "tertiary-fixed": "#ffdbcb",
-                      "secondary-container": "#d0e1fb",
-                      "on-tertiary-container": "#f39461",
-                      "on-error": "#ffffff",
-                      "secondary-fixed-dim": "#b7c8e1",
-                      "secondary-fixed": "#d3e4fe",
-                      "error-container": "#ffdad6",
-                      "on-tertiary-fixed-variant": "#773205",
-                      "on-secondary": "#ffffff",
-                      "primary-container": "#1e3a8a",
-                      "outline-variant": "#c5c5d3",
-                      "on-secondary-fixed-variant": "#38485d",
-                      "surface-tint": "#4059aa",
-                      "on-primary-container": "#90a8ff",
-                      "surface-container-high": "#e6e8ea",
-                      "tertiary-fixed-dim": "#ffb691",
-                      "surface-container": "#eceef0",
-                      "background": "#f7f9fb",
-                      "on-background": "#191c1e"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.125rem",
-                      "lg": "0.25rem",
-                      "xl": "0.5rem",
-                      "full": "0.75rem"
-              },
-              "spacing": {
-                      "header-height": "64px",
-                      "container-max": "1440px",
-                      "gutter": "24px",
-                      "cell-padding-x": "16px",
-                      "sidebar-width": "240px",
-                      "cell-padding-y": "12px"
-              },
-              "fontFamily": {
-                      "body-sm": ["Inter"],
-                      "label-sm": ["Inter"],
-                      "body-lg": ["Inter"],
-                      "label-md": ["Inter"],
-                      "headline-sm": ["Inter"],
-                      "headline-md": ["Inter"],
-                      "body-md": ["Inter"],
-                      "headline-lg": ["Inter"]
-              },
-              "fontSize": {
-                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
-                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
-                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                      "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
-              }
-            },
-          },
-        }
-      </script>
-</head>
-<body class="bg-surface">
-<!-- Fixed SideNavBar -->
-<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col h-full py-gutter z-50">
-<div class="px-6 mb-10">
-<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">CloudHRM</h1>
-<p class="text-[10px] uppercase tracking-widest text-secondary font-bold opacity-60">Enterprise Suite</p>
-</div>
-<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
-</div>
-</aside>
-<!-- Fixed TopNavBar -->
-<header class="fixed top-0 right-0 h-header-height z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-[calc(100%-240px)] ml-sidebar-width">
-<div class="flex items-center gap-4">
-<div class="relative w-96">
-<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]" data-icon="search">search</span>
-<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 text-body-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Search departments, leaders, or files..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-6">
-<div class="flex items-center gap-4">
-<button class="relative p-2 text-outline hover:bg-surface-container-high rounded-full transition-all">
-<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
-</button>
-<button class="p-2 text-outline hover:bg-surface-container-high rounded-full transition-all">
-<span class="material-symbols-outlined" data-icon="help">help</span>
-</button>
-</div>
-<div class="h-8 w-[1px] bg-outline-variant"></div>
-<div class="flex items-center gap-3 cursor-pointer group">
-<div class="text-right">
-<p data-user-name class="font-label-md text-label-md text-on-surface">John Doe</p>
-<p data-user-role class="text-[10px] text-secondary">HR Administrator</p>
-</div>
-<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden group-hover:ring-4 group-hover:ring-primary/10 transition-all">
-<img class="w-full h-full object-cover" data-alt="Professional corporate headshot of a middle-aged male executive with short brown hair, wearing a navy blue blazer and white shirt, looking confident against a soft-focus office background with blue accent lighting, high-quality professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM-EwjxDLvzQ93mQSxhvPSxy2ftZK6fzXDfwr6l6LAFOvuubMHn3p4HOyJGvHFmVgEVmXAQoenmhArX1z_K0zLhAhM5caXlCK0kK_Opjxl3PGdwcnN95KQRYy2Wm_LzPEmbA2Rmc8iruCm51PlrHYTC_y3xuSB--1SWyoT5kTedxnmCFO-VKlk_VS2G6nX9yk8WgwrGqTB1RWB5n5vUonESY63RpxE8U4mOSlULSK1p5VAcN4NzH--b6BCpeNAdSJiUkRqcIv_UUM"/>
-</div>
-</div>
-</div>
-</header>
-<!-- Main Content -->
-<main class="ml-sidebar-width pt-header-height min-h-screen">
-<div class="p-gutter max-w-container-max mx-auto">
+{% block content %}
+<div class="p-6 space-y-6">
 <!-- Page Header -->
 <div class="flex items-center justify-between mb-8">
 <div>
@@ -280,7 +95,7 @@
 <td class="px-6 py-4">
 <div class="flex items-center gap-3">
 <div class="w-8 h-8 rounded-full overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="A professional headshot of a woman in her 30s with blonde hair, wearing a stylish gray blazer and glasses, looking friendly and capable in a modern workspace setting with blue-toned lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4nwUUDLJIS-wPoTzjvOqQ-iw2uAFAHCeCRnLY4KUqzs8pG5MCsZPagt-ZJ2ssIn9Z42NIqHSZNr8v7zvpa-8WTyML8dr-SW_6YtjDaWf6tM2ypBb7Wf5ro-WYlcdVz7-NGylSS48LeQWhT80Z5cExUGpF8dYNwz8tiX8Ezfpda7FYXEfM0-MnOwppz3c8nkO9_3zW_ug2jfxlI6cY4VW55ddfGVa7heVL9srvpIh-pefIMop8UuBDIu2OFAe8oOymCcPfhimZ3W4"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
 <span class="font-body-md text-body-md text-on-surface">Sarah Mitchell</span>
 </div>
@@ -306,7 +121,7 @@
 <td class="px-6 py-4">
 <div class="flex items-center gap-3">
 <div class="w-8 h-8 rounded-full overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="A professional headshot of a man with short black hair and a beard, wearing a crisp white dress shirt and dark blue tie, smiling warmly against a professional office backdrop with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0W5kAgYHXl9mgcBmj170ivtxA3K-bpAb--NCgBiGgSj4ccHkQqjZndLjgbL8h1zTwceg5et-btkCkglB_8oQIwQzq46EzuejHlXdhxZyELDWAjZiIwmfphEYC8R3lprd9Fj0r343PfGVxOa5BUeYI5VyPLo85PwWNQMGe25OVClNmDlGNNiPH-Mq5qES--hKF0wuWsIDLISzOeo71jPOu7PbjOIhC9z8c5UvivgJsYoF8JNgRWN4ztPfwsuv-4iums9pVqAITTyc"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
 <span class="font-body-md text-body-md text-on-surface">Michael Chen</span>
 </div>
@@ -332,7 +147,7 @@
 <td class="px-6 py-4">
 <div class="flex items-center gap-3">
 <div class="w-8 h-8 rounded-full overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="A professional headshot of a woman with dark curly hair, wearing a smart navy blue dress, looking directly at the camera with a confident expression in a bright, modern corporate environment with clean white and blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8oV01x5ZvRBQbu4WMpOUePpvngNAsWcPQCfqfwTTf-K1MQu0qeaU_RGnNx0a13L4VnfxuyKDUHy2oDBtcUB00CmA4eWoBZ0p7hZMaFOSXq3PraGQoRkH6J8imEZG_Kjwk_O0e1MQXeeBwcGUQmT74ATavgvnaKYO96Ht3UQdImUTKhQaKqCiHXlNPthY6mttIoCyIwqc2FfgNC-1hGFhZERyxORwPolV6hJI0P-xJEcLZQwmo7gDbz6LgdGW0_Ie_IYXzZ6r4GKU"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
 <span class="font-body-md text-body-md text-on-surface">Elena Rodriguez</span>
 </div>
@@ -358,7 +173,7 @@
 <td class="px-6 py-4">
 <div class="flex items-center gap-3">
 <div class="w-8 h-8 rounded-full overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="A professional headshot of a distinguished middle-aged man with salt-and-pepper hair, wearing a tailored charcoal suit and a light blue shirt, looking trustworthy and professional in a well-lit office with a blurred skyscraper background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC500dosjHgzBBusR6RkCz6lr4yz3OlZ5EvxMpL_E1ADXCEi7XQXv6zJYuc7bjLLKufcYFmdPTQwjBWfGHjPVJ82vASiyyv9PlxfsQ0VTE5wi_0ICU2eT-iUAKJyX_6X3AaiXQ4vAsu2ZjdloFb4pptAC0o1XGrLOXyVRguRuMPMZx5TMsE_XbmXDn7qPOJmhN2lKMAEIgJ8XNW_WAIBtXXusNQLtBXYZGthaW3thWysUeD5q_SK0_z8Bv0tLI1Wi_4Oq4mBNs7w3E"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
 <span class="font-body-md text-body-md text-on-surface">David Wilson</span>
 </div>
@@ -384,7 +199,7 @@
 <td class="px-6 py-4">
 <div class="flex items-center gap-3">
 <div class="w-8 h-8 rounded-full overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="A professional headshot of a young man with a focused expression, wearing a slim-fit navy blazer and a button-down shirt, set against a modern office with sleek glass partitions and soft cool-toned lighting, conveying expertise and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHA3f5NrZ4lVxB7Eib9mpgyP0ZIScmncfaYZIpbqnkCRpUE-kQ88ZLFdjYLZ9EfBn8rfFOAsvSZfFlZ6h7CwZChXlv9dMq0a3TMG6k4mgANZc7D5uMR58Tp7ScykfNczUoWyWe6KLOZ5r3oV2GQSgwm6hR0TGSTRAWyF2vZCbr0eJgvdz6QNFRj4IS7TFQ0D52UEc-BBYyi18QhODolyJwGtiNZrrjb6DWLGNcMnjHsWK-_WCP_OuyrlP2o2Ewti7pRDHUGWbxkaU"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
 <span class="font-body-md text-body-md text-on-surface">James Thorne</span>
 </div>
@@ -505,8 +320,50 @@
 </div>
 </div>
 </div>
-</main>
-<script src="/static/js/app.js"></script>
+
+<!-- Add Department Modal -->
+<div id="modal-add-dept" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">New Department</h3>
+      <button onclick="closeModal('modal-add-dept')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="add-dept-form" class="space-y-4">
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="dept-name-add">Name *</label>
+        <input id="dept-name-add" name="name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="dept-desc-add">Description</label>
+        <textarea id="dept-desc-add" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-add-dept')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Department Modal -->
+<div id="modal-edit-dept" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Edit Department</h3>
+      <button onclick="closeModal('modal-edit-dept')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="edit-dept-form" class="space-y-4">
+      <input type="hidden" id="edit-dept-id"/>
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="edit-dept-name">Name *</label>
+        <input id="edit-dept-name" name="name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="edit-dept-desc">Description</label>
+        <textarea id="edit-dept-desc" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-edit-dept')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
 <script>
 async function loadDepartments() {
     const [deptRes, empRes, jobRes] = await Promise.all([
@@ -567,29 +424,9 @@ async function loadDepartments() {
         </tr>`).join('');
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
-    await loadDepartments();
-});
+function pageInit(user) {
+    loadDepartments();
 
-function openEditDept(id, name, desc) {
-    document.getElementById('edit-dept-id').value = id;
-    document.getElementById('edit-dept-name').value = name;
-    document.getElementById('edit-dept-desc').value = desc;
-    openModal('modal-edit-dept');
-}
-
-async function deleteDept(id, name) {
-    if (!confirm(`Delete department "${name}"?`)) return;
-    const res = await apiFetch(`/departments/${id}`, { method: 'DELETE' });
-    if (res && res.status === 204) { showToast('Department deleted.'); location.reload(); }
-    else showToast('Delete failed.', 'error');
-}
-
-// Form listeners added inside DOMContentLoaded to ensure modals exist in DOM
-document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('add-dept-form')?.addEventListener('submit', async e => {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -606,47 +443,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (res && res.ok) { showToast('Department updated!'); closeModal('modal-edit-dept'); await loadDepartments(); }
         else { const err = await res?.json(); showToast(err?.detail || 'Update failed.', 'error'); }
     });
-});
+}
+
+function openEditDept(id, name, desc) {
+    document.getElementById('edit-dept-id').value = id;
+    document.getElementById('edit-dept-name').value = name;
+    document.getElementById('edit-dept-desc').value = desc;
+    openModal('modal-edit-dept');
+}
+
+async function deleteDept(id, name) {
+    if (!confirm(`Delete department "${name}"?`)) return;
+    const res = await apiFetch(`/departments/${id}`, { method: 'DELETE' });
+    if (res && res.status === 204) { showToast('Department deleted.'); location.reload(); }
+    else showToast('Delete failed.', 'error');
+}
 </script>
-
-<!-- Add Department Modal -->
-<div id="modal-add-dept" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
-  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
-    <div class="flex items-center justify-between mb-5">
-      <h3 class="text-lg font-bold text-on-surface">New Department</h3>
-      <button onclick="closeModal('modal-add-dept')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
-    </div>
-    <form id="add-dept-form" class="space-y-4">
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="dept-name-add">Name *</label>
-        <input id="dept-name-add" name="name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="dept-desc-add">Description</label>
-        <textarea id="dept-desc-add" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
-      <div class="flex gap-3 pt-1">
-        <button type="button" onclick="closeModal('modal-add-dept')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
-        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Create</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Edit Department Modal -->
-<div id="modal-edit-dept" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
-  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
-    <div class="flex items-center justify-between mb-5">
-      <h3 class="text-lg font-bold text-on-surface">Edit Department</h3>
-      <button onclick="closeModal('modal-edit-dept')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
-    </div>
-    <form id="edit-dept-form" class="space-y-4">
-      <input type="hidden" id="edit-dept-id"/>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="edit-dept-name">Name *</label>
-        <input id="edit-dept-name" name="name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="edit-dept-desc">Description</label>
-        <textarea id="edit-dept-desc" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
-      <div class="flex gap-3 pt-1">
-        <button type="button" onclick="closeModal('modal-edit-dept')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
-        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save</button>
-      </div>
-    </form>
-  </div>
-</div>
-</body></html>
+{% endblock %}

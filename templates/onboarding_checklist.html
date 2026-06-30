@@ -1,177 +1,9 @@
-﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% block title %}Onboarding - CloudHRM{% endblock %}
+{% block page_heading %}Onboarding{% endblock %}
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudHRM - Employee Onboarding</title>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<!-- Google Fonts: Inter -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<!-- Design System Configuration -->
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "surface-container-lowest": "#ffffff",
-                    "on-error": "#ffffff",
-                    "primary-container": "#1e3a8a",
-                    "primary-fixed": "#dce1ff",
-                    "surface-container-high": "#e6e8ea",
-                    "tertiary-container": "#6e2c00",
-                    "on-surface": "#191c1e",
-                    "error-container": "#ffdad6",
-                    "secondary-container": "#d0e1fb",
-                    "outline": "#757682",
-                    "surface-container-low": "#f2f4f6",
-                    "secondary-fixed-dim": "#b7c8e1",
-                    "on-primary-fixed-variant": "#264191",
-                    "on-tertiary": "#ffffff",
-                    "on-secondary": "#ffffff",
-                    "tertiary-fixed-dim": "#ffb691",
-                    "surface-tint": "#4059aa",
-                    "tertiary-fixed": "#ffdbcb",
-                    "primary-fixed-dim": "#b6c4ff",
-                    "tertiary": "#4b1c00",
-                    "inverse-primary": "#b6c4ff",
-                    "on-primary": "#ffffff",
-                    "surface": "#f7f9fb",
-                    "secondary": "#505f76",
-                    "on-secondary-container": "#54647a",
-                    "surface-variant": "#e0e3e5",
-                    "surface-container": "#eceef0",
-                    "inverse-surface": "#2d3133",
-                    "inverse-on-surface": "#eff1f3",
-                    "surface-dim": "#d8dadc",
-                    "secondary-fixed": "#d3e4fe",
-                    "on-secondary-fixed": "#0b1c30",
-                    "outline-variant": "#c5c5d3",
-                    "on-primary-container": "#90a8ff",
-                    "error": "#ba1a1a",
-                    "background": "#f7f9fb",
-                    "on-surface-variant": "#444651",
-                    "on-secondary-fixed-variant": "#38485d",
-                    "on-tertiary-container": "#f39461",
-                    "on-tertiary-fixed": "#341100",
-                    "on-background": "#191c1e",
-                    "on-error-container": "#93000a",
-                    "on-primary-fixed": "#00164e",
-                    "surface-bright": "#f7f9fb",
-                    "primary": "#00236f",
-                    "on-tertiary-fixed-variant": "#773205",
-                    "surface-container-highest": "#e0e3e5"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.125rem",
-                    "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
-            },
-            "spacing": {
-                    "cell-padding-y": "12px",
-                    "sidebar-width": "240px",
-                    "header-height": "64px",
-                    "cell-padding-x": "16px",
-                    "gutter": "24px",
-                    "container-max": "1440px"
-            },
-            "fontFamily": {
-                    "headline-md": ["Inter"],
-                    "headline-lg": ["Inter"],
-                    "body-lg": ["Inter"],
-                    "body-sm": ["Inter"],
-                    "label-sm": ["Inter"],
-                    "label-md": ["Inter"],
-                    "body-md": ["Inter"],
-                    "headline-sm": ["Inter"]
-            },
-            "fontSize": {
-                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
-                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
-                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .sidebar-active {
-            border-left: 4px solid #00236f;
-            background-color: rgba(208, 225, 251, 0.3);
-            color: #00236f;
-            font-weight: 700;
-        }
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c5d3; border-radius: 10px; }
-    </style>
-</head>
-<body class="text-on-surface">
-<!-- SIDE NAVIGATION SHELL -->
-<aside class="fixed left-0 top-0 h-screen w-[240px] bg-surface dark:bg-inverse-surface border-r border-outline-variant flex flex-col py-6 z-50">
-<div class="px-6 mb-8">
-<h1 class="font-headline-sm text-headline-sm font-bold text-primary">CloudHRM</h1>
-<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Suite</p>
-</div>
-<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
-</div>
-</aside>
-<!-- TOP NAVIGATION BAR -->
-<header class="fixed top-0 right-0 h-[64px] bg-surface border-b border-outline-variant z-40 flex items-center justify-between px-6 w-[calc(100%-240px)] ml-[240px]">
-<div class="flex items-center space-x-4">
-<div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded border border-outline-variant w-80">
-<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full p-0 placeholder-outline" placeholder="Search new hires or tasks..." type="text"/>
-</div>
-</div>
-<div class="flex items-center space-x-6">
-<button class="relative text-secondary hover:text-primary transition-colors">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
-</button>
-<div class="flex items-center space-x-3 cursor-pointer group">
-<div class="text-right">
-<p data-user-name class="font-label-md text-label-md text-on-surface">John Doe</p>
-<p data-user-role class="text-[10px] text-secondary">HR Manager</p>
-</div>
-<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a middle-aged male HR manager with a friendly expression, wearing a navy blue blazer and white shirt, set against a clean blurred office background. The lighting is soft and professional, emphasizing a modern corporate look with a restricted color palette of blues and neutrals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpuMLfmgyQeoTYy_zFPEXDCYSODFHCJQH66xBoKf91Z4Cgf3VwtNRn9mqF5ieIZ7UvXHE0dg_aqaPenpGbrSfCscsGzzA7v6hXqF0GTsIR8NGxqsQi0PhDs1vvlJypjExyUcswoaRMDsPcVDG28E4aq2XWWzdt_Q_YEk9WbHaavkHbMijrv_lNOHaFedLoFIbcIfVxwdsoYweu0aHoMTf9Kwm0yyTHObJ5_KREV2WsJQPMDGMrUlnGngPOwwphG0ENhqy81EneZ9Y"/>
-</div>
-</div>
-</header>
-<!-- MAIN CONTENT AREA -->
-<main class="ml-[240px] pt-[64px] p-6 bg-background min-h-screen">
-<div class="max-w-[1440px] mx-auto">
+{% block content %}
+<div class="p-6 space-y-6">
 <!-- PAGE HEADER & ACTION BAR -->
 <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
 <div>
@@ -266,7 +98,7 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 </td>
 <td class="p-4 text-right">
 <div class="flex items-center justify-end">
-<img class="w-6 h-6 rounded-full grayscale opacity-50 mr-2" data-alt="Small circular avatar of a professional male recruiting coordinator, minimalist corporate portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTwHsD_0a_Xq0Oed5a5iiFX-DObRYRWjK5NNd-51xFlwjfdHyHyBOewAxiaSd5fzY0qx3DBKN-s_zpvDzsKQKndQQFUaBlYucGbnxLchXcO_E0jdcO2zVwqt58gDGEuwg4Eoo6_9WpS_2fKdg5JyTPQR5FIok1jQKzV3oxyXgeoYlAbwdD6IeDIYGSW5Ffp2cVKrbWpC9FaRwJ71SK6Uov6Tka2ldsXxuovkef_3t0YR_QmAceICKo9Gkhuf52KHJuh-nYkp60oQg"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <span class="text-label-sm text-secondary">Recruiting Team</span>
 </div>
 </td>
@@ -311,7 +143,7 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 <td class="p-4 text-right">
 <div class="flex items-center justify-end">
 <span class="bg-surface-variant text-on-surface-variant text-[10px] font-bold px-2 py-1 rounded mr-3">URGENT</span>
-<img class="w-6 h-6 rounded-full mr-2" data-alt="Close up avatar of a young female IT support specialist with glasses, modern studio lighting with blue and white accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMeQx__2jAj1yuT7Ox8MCBooZM7Tb0pJsepsGux9mjVKT7BKBLhGyYRiOP9Ml-t7JBU3Rab4iOypAt1ds0P-qpa1Eoi-Oek0gaGscpkY6LM-iTlj4qb289kw6F-zm9C63aNc4nVzpuavfvYjtpHhc3cc-11yBVcgnYAraOvIRz7rtbbqKpE0xS-fcpZGJZO9C5GHFBWt27MAVXr5iPpsQmE5rXSn8JhK2tadZHwoNnlv_KnKbKL3UU0YIP22xoY8sopWZrdtqqEeQ"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <span class="text-label-sm font-medium text-on-surface">IT Helpdesk</span>
 </div>
 </td>
@@ -326,7 +158,7 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 </td>
 <td class="p-4 text-right">
 <div class="flex items-center justify-end">
-<img class="w-6 h-6 rounded-full mr-2" data-alt="Professional avatar of an executive manager, clean minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAme0ajthOvji3juhNsS7xMsV75zPM5jcfYwTvQKYGXJa8mb5dxvS9qo7TWUq6Lkqc9e4qQRIVdj7-8AMNHpo-n4bWTVgQINpxtdjNos7XeWDkmGq2r5u0boeR_OnES02HmW4-eWtKwxHdp6Ub4xJ24_iGObTwcRV_MX53LKp2uYXqG922hsjiwDjkuUv1xIjiK9RY-8V6CgaxhfJvcyCrAhUEEcsfmpUSnW9swxsA5ZcDOIGEZcR-gyOEEQPgBt1K48u8GHD37AeA"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <span class="text-label-sm text-secondary">Manager</span>
 </div>
 </td>
@@ -395,8 +227,8 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 <div class="mt-2 p-3 bg-surface border border-outline-variant rounded">
 <p class="text-[10px] text-secondary uppercase font-bold mb-1">Participants</p>
 <div class="flex -space-x-2">
-<img class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Avatar of an HR specialist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9bQq17DB6_CatyfQ1f4QA7LTJeBFNy51Y1wiZUExrRu9D3TVyXJIFQ30tSqMopie_PJII2RLNtMp-yNXVSmSjTFaY-L0pzLaOgKqUfQu_RPFVkSWG5NiR9h_CP6jgpNwXVKlOOffKwQqB4IFgub3jUOZwt4i3k5QEz5Y3gyqoDGh97_V5BTNMPCpmA6xRNix06fQpEiBDM4ObkYjpAD1LBAiWJNdsb3uuDiHIHTwfe8Oe8j-7q663FXkAA_rLBC4NFH0uUaWRtlo"/>
-<img class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Avatar of a department head." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_Xdoj2niMWGNPDcAQIYXvXYI_F00nNr2dtNwMMvuOicK2nn6KeL61x2x1jJx6w8Q8KMa9ICn260TkLXh1FXTxLxwIA3rjctnFw43g6DCWHGijxdz6yQTYD1WQmaZFIvcVVgNFbEVnjuKOe31jjlLmbQNX0tnMYfR5Mu15vS6AjMVy1r1lIDU3Lym3jHe716mKig1QE-_p7xm6dhc4BxSwRM7OgvLNSQgCKBlbXFQaWAoZoCbMKW6RCbonbUs0I8l7KYEq-opn6J8"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div class="w-6 h-6 rounded-full border-2 border-surface bg-primary-container text-on-primary-container text-[8px] flex items-center justify-center font-bold">+3</div>
 </div>
 </div>
@@ -420,7 +252,7 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
                         </h4>
 <div class="space-y-4 relative z-10">
 <div class="flex items-center space-x-3">
-<img class="w-8 h-8 rounded-full border border-primary/20" data-alt="Professional HR coordinator portrait, friendly smiling face, light mode photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiGNPujzjxIf0kA5HImujicoU-FIqzsxXU8bCS5J6RzAQOKK3r4qM54uS1SzUCsBFlKkQhn8BiFkk7gkg4JjVnI029H45KzhithOcc_3REy_g0OWbg2UtZpj_EbKJRbNNEetuD6PqpuWbCCghXHaFkWbHcm8OWVdi1DpkN2HrJIsA1wiBZJ8bM3Mjvqg41DsOQ5zqCacB978Xn8H6R9nQltihZdmv3oPGmMX3Ups4a3eygMBLHw5GAmd4XsSTEPcwk0Ww0795HkM0"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <p class="text-label-md font-bold leading-none">Sarah Jenkins</p>
 <p class="text-[10px] opacity-70">Primary HR Buddy</p>
@@ -430,7 +262,7 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 </button>
 </div>
 <div class="flex items-center space-x-3">
-<img class="w-8 h-8 rounded-full border border-primary/20" data-alt="IT lead portrait, corporate headshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu4M2ip7nmD1wtDGMMZYuM-_y65YFg7pJrSSK_RvVxpHn99mMJxiGtScFbUtsVs9LcmKIKuzoJWlkT07_lVbjpBwTXbPssh7s-daI6mMwD0Txd5e7-LrAa19INIfEtmpjSqjBLivlmVDcVNyjw83afU2BDCikZZHgqOG7_ZyneEUuGUjO97AiND_l5eFVDhUJhQZ9IIVgrhgWF0d523NciA0rIC4-KCfgytzw4JxznlS70yswRX71DSp-eTcZpEtIwOIW5B39kSgo"/>
+<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 <div>
 <p class="text-label-md font-bold leading-none">Mark Thorne</p>
 <p class="text-[10px] opacity-70">IT Infrastructure Lead</p>
@@ -461,27 +293,12 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 </div>
 </div>
 </div>
-</main>
-<!-- FAB (Suppressed based on context rules, but included for Dashboard/Management flow) -->
+
+<!-- FAB -->
 <button onclick="openModal('modal-add-task')" class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
 <span class="material-symbols-outlined text-2xl">add_task</span>
 </button>
-<script>
-        // Micro-interaction for checklist toggle
-        document.querySelectorAll('.material-symbols-outlined.cursor-pointer').forEach(icon => {
-            icon.addEventListener('click', function() {
-                if(this.innerText === 'check_circle') {
-                    this.innerText = 'radio_button_unchecked';
-                    this.style.fontVariationSettings = "'FILL' 0";
-                    this.closest('tr').classList.remove('opacity-60');
-                } else {
-                    this.innerText = 'check_circle';
-                    this.style.fontVariationSettings = "'FILL' 1";
-                    this.closest('tr').classList.add('opacity-60');
-                }
-            });
-        });
-    </script>
+
 <!-- Add Task Modal -->
 <div id="modal-add-task" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
@@ -519,55 +336,22 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
     </form>
   </div>
 </div>
+{% endblock %}
 
-<script src="/static/js/app.js"></script>
+{% block scripts %}
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
-
-    // Load current employee info for header card
-    const meRes = await apiFetch('/auth/me');
-    if (meRes && meRes.ok) {
-        const me = await meRes.json();
-        if (me.employee) {
-            const emp = me.employee;
-            document.getElementById('onb-emp-name').textContent = `${emp.first_name} ${emp.last_name}`;
-            document.getElementById('onb-emp-title').textContent = emp.job_title || '—';
-            document.getElementById('onb-emp-start').textContent = emp.start_date ? fmtDate(emp.start_date) : '—';
-            if (emp.start_date) {
-                const days = Math.floor((Date.now() - new Date(emp.start_date)) / 86400000);
-                document.getElementById('onb-days-elapsed').textContent = String(Math.max(0, days)).padStart(2, '0');
-            }
-            // Load progress for this employee
-            const progRes = await apiFetch(`/onboarding/tasks/employee/${emp.id}/progress`);
-            if (progRes && progRes.ok) {
-                const prog = await progRes.json();
-                const pct = prog.completion_percentage || 0;
-                document.getElementById('onb-pct').textContent = pct + '%';
-                document.getElementById('onb-pct-bar').style.width = pct + '%';
-            }
+// Micro-interaction for checklist toggle
+document.querySelectorAll('.material-symbols-outlined.cursor-pointer').forEach(icon => {
+    icon.addEventListener('click', function() {
+        if(this.innerText === 'check_circle') {
+            this.innerText = 'radio_button_unchecked';
+            this.style.fontVariationSettings = "'FILL' 0";
+            this.closest('tr').classList.remove('opacity-60');
+        } else {
+            this.innerText = 'check_circle';
+            this.style.fontVariationSettings = "'FILL' 1";
+            this.closest('tr').classList.add('opacity-60');
         }
-    }
-
-    await loadTasks();
-
-    document.getElementById('add-task-form')?.addEventListener('submit', async e => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await apiFetch('/onboarding/tasks', {
-            method: 'POST',
-            body: JSON.stringify({
-                employee_id: Number.parseInt(fd.get('employee_id')),
-                task_name: fd.get('task_name'),
-                category: fd.get('category') || null,
-                due_date: fd.get('due_date') || null,
-                notes: fd.get('notes') || null,
-            }),
-        });
-        if (res && res.ok) { showToast('Task added!'); closeModal('modal-add-task'); e.target.reset(); await loadTasks(); }
-        else showToast('Failed to add task.', 'error');
     });
 });
 
@@ -622,5 +406,50 @@ async function toggleTask(id, currentlyDone) {
     if (res && res.ok) await loadTasks();
     else showToast('Update failed.', 'error');
 }
+
+async function pageInit(user) {
+    // Load current employee info for header card
+    const meRes = await apiFetch('/auth/me');
+    if (meRes && meRes.ok) {
+        const me = await meRes.json();
+        if (me.employee) {
+            const emp = me.employee;
+            document.getElementById('onb-emp-name').textContent = `${emp.first_name} ${emp.last_name}`;
+            document.getElementById('onb-emp-title').textContent = emp.job_title || '—';
+            document.getElementById('onb-emp-start').textContent = emp.start_date ? fmtDate(emp.start_date) : '—';
+            if (emp.start_date) {
+                const days = Math.floor((Date.now() - new Date(emp.start_date)) / 86400000);
+                document.getElementById('onb-days-elapsed').textContent = String(Math.max(0, days)).padStart(2, '0');
+            }
+            // Load progress for this employee
+            const progRes = await apiFetch(`/onboarding/tasks/employee/${emp.id}/progress`);
+            if (progRes && progRes.ok) {
+                const prog = await progRes.json();
+                const pct = prog.completion_percentage || 0;
+                document.getElementById('onb-pct').textContent = pct + '%';
+                document.getElementById('onb-pct-bar').style.width = pct + '%';
+            }
+        }
+    }
+
+    await loadTasks();
+
+    document.getElementById('add-task-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/onboarding/tasks', {
+            method: 'POST',
+            body: JSON.stringify({
+                employee_id: Number.parseInt(fd.get('employee_id')),
+                task_name: fd.get('task_name'),
+                category: fd.get('category') || null,
+                due_date: fd.get('due_date') || null,
+                notes: fd.get('notes') || null,
+            }),
+        });
+        if (res && res.ok) { showToast('Task added!'); closeModal('modal-add-task'); e.target.reset(); await loadTasks(); }
+        else showToast('Failed to add task.', 'error');
+    });
+}
 </script>
-</body></html>
+{% endblock %}

@@ -7,8 +7,25 @@ from database import engine, Base
 import models
 from routers import auth_router, employees, departments, attendance, leave, payroll, performance, recruitment, training, documents, benefits, reports, notifications, onboarding, settings as settings_router
 import os
+from sqlalchemy import text
 
 Base.metadata.create_all(bind=engine)
+
+# Apply any column additions that create_all misses (existing tables)
+_migrations = [
+    "ALTER TABLE documents ADD COLUMN IF NOT EXISTS file_size INTEGER",
+    "ALTER TABLE employees ADD COLUMN IF NOT EXISTS employment_type VARCHAR(50) DEFAULT 'full-time'",
+    "ALTER TABLE employees ADD COLUMN IF NOT EXISTS address TEXT",
+    "ALTER TABLE employees ADD COLUMN IF NOT EXISTS emergency_contact_name VARCHAR(255)",
+    "ALTER TABLE employees ADD COLUMN IF NOT EXISTS emergency_contact_phone VARCHAR(50)",
+]
+with engine.connect() as _conn:
+    for _sql in _migrations:
+        try:
+            _conn.execute(text(_sql))
+        except Exception:
+            pass
+    _conn.commit()
 
 app = FastAPI(title="Employee Management System API", version="1.0.0")
 templates = Jinja2Templates(directory="templates")
@@ -66,6 +83,11 @@ def register_page(request: Request):
 @app.get("/dashboard")
 def dashboard(request: Request):
     return templates.TemplateResponse(request, "admin_dashboard.html", {})
+
+
+@app.get("/my/dashboard")
+def my_dashboard(request: Request):
+    return templates.TemplateResponse(request, "my_dashboard.html", {})
 
 
 @app.get("/directory")
@@ -151,6 +173,38 @@ def settings_page(request: Request):
 @app.get("/profile")
 def profile_page(request: Request):
     return templates.TemplateResponse(request, "profile.html", {})
+
+
+# ── Employee self-service pages ────────────────────────────────────────────────
+
+@app.get("/my/attendance")
+def my_attendance(request: Request):
+    return templates.TemplateResponse(request, "my_attendance.html", {})
+
+
+@app.get("/my/leave")
+def my_leave(request: Request):
+    return templates.TemplateResponse(request, "my_leave.html", {})
+
+
+@app.get("/my/payroll")
+def my_payroll(request: Request):
+    return templates.TemplateResponse(request, "my_payroll.html", {})
+
+
+@app.get("/my/performance")
+def my_performance(request: Request):
+    return templates.TemplateResponse(request, "my_performance.html", {})
+
+
+@app.get("/my/documents")
+def my_documents(request: Request):
+    return templates.TemplateResponse(request, "my_documents.html", {})
+
+
+@app.get("/my/benefits")
+def my_benefits(request: Request):
+    return templates.TemplateResponse(request, "my_benefits.html", {})
 
 
 # ── First-run admin setup (only works when no users exist) ─────────────────────

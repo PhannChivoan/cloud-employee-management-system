@@ -1,0 +1,552 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard - CloudHRM{% endblock %}
+{% block page_heading %}My Dashboard{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-5">
+
+<!-- Welcome Banner -->
+<div class="bg-gradient-to-r from-primary to-primary-container rounded-xl p-6 text-white flex items-center justify-between">
+  <div>
+    <p class="text-white/70 text-sm mb-1">Welcome back,</p>
+    <h2 class="text-2xl font-bold" id="dash-name">—</h2>
+    <p class="text-white/70 text-sm mt-1" id="dash-job">—</p>
+  </div>
+  <div class="text-right">
+    <p class="text-white/70 text-xs mb-1">Today</p>
+    <p class="text-lg font-bold" id="dash-date">—</p>
+    <p class="text-white/80 text-sm font-mono" id="dash-live-clock">—</p>
+  </div>
+</div>
+
+<!-- Clock In/Out Widget + KPI Row -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+
+  <!-- Clock Widget -->
+  <div id="clock-widget" class="lg:col-span-1 bg-white border border-outline-variant rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[180px]">
+    <!-- State: idle (not clocked in today) -->
+    <div id="clock-idle" class="hidden flex-col items-center">
+      <div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center mb-3">
+        <span class="material-symbols-outlined text-3xl text-secondary">schedule</span>
+      </div>
+      <p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-1">Today's Session</p>
+      <p class="text-sm text-secondary mb-4">You haven't clocked in yet</p>
+      <button onclick="clockIn()" class="flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-lg text-sm font-bold hover:opacity-90 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-base">login</span> Clock In
+      </button>
+    </div>
+
+    <!-- State: clocked in (timer running) -->
+    <div id="clock-running" class="hidden flex-col items-center w-full">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+        <p class="text-xs font-bold text-green-600 uppercase tracking-wider">Currently Working</p>
+      </div>
+      <p class="text-xs text-secondary mb-3" id="clocked-in-at">Clocked in at —</p>
+      <!-- Timer -->
+      <div class="flex items-end gap-1 mb-1">
+        <div class="text-center">
+          <p id="timer-h" class="text-3xl font-bold tabular-nums text-on-surface">00</p>
+          <p class="text-[10px] text-secondary uppercase tracking-wider">hrs</p>
+        </div>
+        <p class="text-3xl font-bold text-secondary mb-1">:</p>
+        <div class="text-center">
+          <p id="timer-m" class="text-3xl font-bold tabular-nums text-on-surface">00</p>
+          <p class="text-[10px] text-secondary uppercase tracking-wider">min</p>
+        </div>
+        <p class="text-3xl font-bold text-secondary mb-1">:</p>
+        <div class="text-center">
+          <p id="timer-s" class="text-3xl font-bold tabular-nums text-primary">00</p>
+          <p class="text-[10px] text-secondary uppercase tracking-wider">sec</p>
+        </div>
+      </div>
+      <button onclick="clockOut()" class="mt-4 flex items-center gap-2 px-5 py-2.5 bg-error text-white rounded-lg text-sm font-bold hover:opacity-90 transition-all shadow-sm w-full justify-center">
+        <span class="material-symbols-outlined text-base">logout</span> Clock Out
+      </button>
+    </div>
+
+    <!-- State: done (clocked out today) -->
+    <div id="clock-done" class="hidden flex-col items-center">
+      <div class="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center mb-3">
+        <span class="material-symbols-outlined text-3xl text-green-600" style="font-variation-settings:'FILL' 1">check_circle</span>
+      </div>
+      <p class="text-xs font-bold text-green-600 uppercase tracking-wider mb-1">Session Complete</p>
+      <p class="text-sm text-secondary" id="done-time-range">—</p>
+      <p class="text-2xl font-bold text-on-surface mt-2" id="done-total-hours">—</p>
+      <p class="text-xs text-secondary">hours worked</p>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-blue-600 text-[20px]">event_available</span>
+      </div>
+      <span class="text-xs font-semibold text-secondary uppercase tracking-wider">Leave Balance</span>
+    </div>
+    <p id="kpi-leave-balance" class="text-2xl font-bold text-on-surface">—</p>
+    <p class="text-xs text-secondary mt-1">days remaining</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-green-600 text-[20px]">calendar_today</span>
+      </div>
+      <span class="text-xs font-semibold text-secondary uppercase tracking-wider">Days Present</span>
+    </div>
+    <p id="kpi-present" class="text-2xl font-bold text-on-surface">—</p>
+    <p class="text-xs text-secondary mt-1">this month</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-purple-600 text-[20px]">payments</span>
+      </div>
+      <span class="text-xs font-semibold text-secondary uppercase tracking-wider">Last Net Pay</span>
+    </div>
+    <p id="kpi-last-pay" class="text-2xl font-bold text-on-surface">—</p>
+    <p class="text-xs text-secondary mt-1">most recent payslip</p>
+  </div>
+</div>
+
+<!-- Quick Actions + Attendance -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+  <!-- Quick Actions -->
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <h3 class="text-sm font-bold text-on-surface mb-4">Quick Actions</h3>
+    <div class="space-y-1">
+      <a href="/my/leave" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
+        <div class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors">
+          <span class="material-symbols-outlined text-blue-600 text-[18px]">event_busy</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-on-surface">Request Leave</p>
+          <p class="text-xs text-secondary">Submit time-off request</p>
+        </div>
+      </a>
+      <a href="/my/payroll" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
+        <div class="w-9 h-9 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-purple-100 transition-colors">
+          <span class="material-symbols-outlined text-purple-600 text-[18px]">receipt_long</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-on-surface">View Payslips</p>
+          <p class="text-xs text-secondary">Download salary slips</p>
+        </div>
+      </a>
+      <a href="/my/attendance" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
+        <div class="w-9 h-9 bg-green-50 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-green-100 transition-colors">
+          <span class="material-symbols-outlined text-green-600 text-[18px]">access_time</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-on-surface">My Attendance</p>
+          <p class="text-xs text-secondary">Full attendance history</p>
+        </div>
+      </a>
+      <a href="/my/performance" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
+        <div class="w-9 h-9 bg-orange-50 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-orange-100 transition-colors">
+          <span class="material-symbols-outlined text-orange-600 text-[18px]">trending_up</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-on-surface">Performance</p>
+          <p class="text-xs text-secondary">View my reviews</p>
+        </div>
+      </a>
+      <a href="/profile" class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
+        <div class="w-9 h-9 bg-gray-50 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-gray-100 transition-colors">
+          <span class="material-symbols-outlined text-gray-600 text-[18px]">account_circle</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-on-surface">My Profile</p>
+          <p class="text-xs text-secondary">Update personal info</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Attendance This Month -->
+  <div class="lg:col-span-2 bg-white border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+      <h3 class="text-sm font-bold text-on-surface">This Month's Attendance</h3>
+      <a href="/my/attendance" class="text-primary text-xs font-semibold hover:underline">View All</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
+          <tr>
+            <th class="px-5 py-3">Date</th>
+            <th class="px-5 py-3">Clock In</th>
+            <th class="px-5 py-3">Clock Out</th>
+            <th class="px-5 py-3">Hours</th>
+            <th class="px-5 py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody id="att-tbody" class="divide-y divide-outline-variant/50 text-sm">
+          <tr><td colspan="5" class="px-5 py-6 text-center text-secondary">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Leave Requests -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">My Leave Requests</h3>
+    <button onclick="openModal('modal-request-leave')" class="flex items-center gap-2 px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-semibold hover:opacity-90">
+      <span class="material-symbols-outlined text-sm">add</span> Request Leave
+    </button>
+  </div>
+  <div id="leave-list" class="divide-y divide-outline-variant/50">
+    <p class="px-5 py-6 text-sm text-secondary text-center">Loading…</p>
+  </div>
+</div>
+
+</div>
+
+<!-- Request Leave Modal -->
+<div id="modal-request-leave" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-request-leave')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Request Leave</h3>
+      <button onclick="closeModal('modal-request-leave')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="leave-form" class="space-y-4">
+      <div>
+        <label for="lf-type" class="block text-xs font-semibold text-secondary mb-1">Leave Type</label>
+        <select id="lf-type" name="leave_type_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">Select type…</option>
+          <option value="sick-leave">Sick Leave</option>
+          <option value="anual-leave">Anual Leave</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="lf-start" class="block text-xs font-semibold text-secondary mb-1">Start Date</label>
+          <input id="lf-start" name="start_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="lf-end" class="block text-xs font-semibold text-secondary mb-1">End Date</label>
+          <input id="lf-end" name="end_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label for="lf-reason" class="block text-xs font-semibold text-secondary mb-1">Reason</label>
+        <textarea id="lf-reason" name="reason" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-request-leave')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary hover:bg-surface-container-low">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let myEmpId = null;
+let clockInTime = null;   // Date object of today's clock-in
+let timerInterval = null; // setInterval handle
+let isClockedIn = false;
+let isClockedOut = false;
+
+// ── UTC-safe timestamp parsing ─────────────────────────────
+// The backend stores timestamps with datetime.utcnow() (naive UTC).
+// Depending on how FastAPI/Pydantic serializes them, the JSON string may or
+// may not carry a 'Z' / offset suffix. If it's missing, the JS Date
+// constructor wrongly assumes the string is LOCAL time, which silently
+// shifts every displayed time by your UTC offset. This helper normalises
+// any server timestamp to be parsed as UTC unless it already states a zone.
+function parseServerUTC(str) {
+    if (!str) return null;
+    const s = String(str).trim();
+    if (/[Zz]|[+-]\d{2}:?\d{2}$/.test(s)) return new Date(s); // already has a zone
+    return new Date(s.replace(' ', 'T') + 'Z');
+}
+
+// Local YYYY-MM-DD for the browser's current date (NOT toISOString, which is UTC)
+function localDateStr(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// ── Live wall clock in banner ──────────────────────────────
+function startWallClock() {
+    function tick() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2,'0');
+        const m = String(now.getMinutes()).padStart(2,'0');
+        const s = String(now.getSeconds()).padStart(2,'0');
+        const el = document.getElementById('dash-live-clock');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+}
+
+// ── Work timer (elapsed since clock-in) ───────────────────
+function startWorkTimer(since) {
+    // `since` can be a Date, ISO string, or ms timestamp
+    let startMs;
+    if (since instanceof Date) {
+        startMs = since.getTime();
+    } else if (typeof since === 'number') {
+        startMs = since;
+    } else {
+        startMs = parseServerUTC(since)?.getTime() ?? Date.now();
+    }
+    clockInTime = startMs;
+    clearInterval(timerInterval);
+    const update = () => {
+        const elapsed = Math.max(0, Math.floor((Date.now() - clockInTime) / 1000));
+        const hEl = document.getElementById('timer-h');
+        const mEl = document.getElementById('timer-m');
+        const sEl = document.getElementById('timer-s');
+        if (hEl) hEl.textContent = String(Math.floor(elapsed / 3600)).padStart(2,'0');
+        if (mEl) mEl.textContent = String(Math.floor((elapsed % 3600) / 60)).padStart(2,'0');
+        if (sEl) sEl.textContent = String(elapsed % 60).padStart(2,'0');
+    };
+    update();
+    timerInterval = setInterval(update, 1000);
+}
+
+function stopWorkTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+// ── Widget state switcher ──────────────────────────────────
+function showClockWidget(state, todayRecord) {
+    document.getElementById('clock-idle').classList.add('hidden');
+    document.getElementById('clock-running').classList.add('hidden');
+    document.getElementById('clock-done').classList.add('hidden');
+
+    if (state === 'idle') {
+        document.getElementById('clock-idle').classList.remove('hidden');
+        document.getElementById('clock-idle').classList.add('flex');
+    } else if (state === 'running') {
+        document.getElementById('clock-running').classList.remove('hidden');
+        document.getElementById('clock-running').classList.add('flex');
+        // Show human-readable clock-in time from server record (converted to local tz)
+        const inStr = todayRecord.clock_in || '';
+        const t = inStr ? parseServerUTC(inStr) : new Date();
+        document.getElementById('clocked-in-at').textContent =
+            `Clocked in at ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+        // Use local timestamp if available (fresh clock-in = starts at 00:00:00)
+        // Use server clock_in for page-reload resumption (shows actual elapsed)
+        startWorkTimer(todayRecord._localStart ?? todayRecord.clock_in);
+    } else if (state === 'done') {
+        document.getElementById('clock-done').classList.remove('hidden');
+        document.getElementById('clock-done').classList.add('flex');
+        stopWorkTimer();
+        const inT = parseServerUTC(todayRecord.clock_in);
+        const outT = parseServerUTC(todayRecord.clock_out);
+        const fmt = d => d ? `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}` : '—';
+        document.getElementById('done-time-range').textContent = `${fmt(inT)} → ${fmt(outT)}`;
+        let hrs = todayRecord.hours_worked ?? todayRecord.total_hours;
+        if (hrs == null && inT && outT) hrs = (outT - inT) / 3600000;
+        document.getElementById('done-total-hours').textContent = (hrs ?? 0).toFixed(1);
+    }
+}
+
+// ── Clock actions ──────────────────────────────────────────
+async function clockIn() {
+    if (!myEmpId) return;
+    const btn = document.querySelector('#clock-idle button');
+    if (btn) { btn.disabled = true; btn.textContent = 'Clocking in…'; }
+
+    // Capture current time BEFORE the API call so the timer starts at 00:00:00
+    const localNow = Date.now();
+
+    const res = await apiFetch('/attendance/clock-in', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
+    if (res && res.ok) {
+        const record = await res.json();
+        isClockedIn = true;
+        // Use localNow so timer starts from 0 (any API latency is negligible)
+        const fakeRecord = { ...record, _localStart: localNow };
+        showClockWidget('running', fakeRecord);
+        showToast('Clocked in! Timer started.');
+        refreshAttendanceTable();
+    } else {
+        const e = await res?.json();
+        showToast(e?.detail || 'Clock-in failed.', 'error');
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-base">login</span> Clock In'; }
+    }
+}
+
+async function clockOut() {
+    if (!myEmpId) return;
+    const btn = document.querySelector('#clock-running button');
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    const res = await apiFetch('/attendance/clock-out', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
+    if (res && res.ok) {
+        const record = await res.json();
+        isClockedIn = false;
+        isClockedOut = true;
+        showToast('Clocked out! Attendance saved.');
+        showClockWidget('done', record);
+        refreshAttendanceTable();
+    } else {
+        const e = await res?.json();
+        showToast(e?.detail || 'Clock-out failed.', 'error');
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-base">logout</span> Clock Out'; }
+    }
+}
+
+// ── Refresh attendance table without full reload ───────────
+async function refreshAttendanceTable() {
+    if (!myEmpId) return;
+    const now = new Date();
+    const yr = now.getFullYear(), mo = now.getMonth() + 1;
+    const res = await apiFetch(`/attendance/?employee_id=${myEmpId}&start_date=${yr}-${String(mo).padStart(2,'0')}-01&end_date=${lastDayOfMonth(yr, mo)}`);
+    if (!res || !res.ok) return;
+    const att = await res.json();
+    renderAttTable(att);
+    const presentDays = att.filter(a => a.status === 'present' || a.clock_in).length;
+    document.getElementById('kpi-present').textContent = presentDays;
+}
+
+function renderAttTable(att) {
+    const tbody = document.getElementById('att-tbody');
+    const recent = [...att].sort((a, b) => b.date > a.date ? 1 : -1).slice(0, 10);
+    tbody.innerHTML = recent.length ? recent.map(a => {
+        const inT = parseServerUTC(a.clock_in);
+        const outT = parseServerUTC(a.clock_out);
+        const fmtT = d => d ? `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}` : '—';
+        const hrs = a.hours_worked ?? a.total_hours;
+        return `
+        <tr class="hover:bg-surface-container-low/30">
+            <td class="px-5 py-3 text-secondary">${fmtDate(a.date)}</td>
+            <td class="px-5 py-3 font-medium">${fmtT(inT)}</td>
+            <td class="px-5 py-3">${outT ? fmtT(outT) : (a.clock_in ? '<span class="text-xs text-green-600 font-semibold animate-pulse">In Progress</span>' : '—')}</td>
+            <td class="px-5 py-3">${hrs ? hrs.toFixed(1)+'h' : (a.clock_in && !a.clock_out ? '<span class="text-xs text-secondary">Running…</span>' : '—')}</td>
+            <td class="px-5 py-3">${statusBadge(a.status || 'present')}</td>
+        </tr>`;
+    }).join('')
+        : '<tr><td colspan="5" class="px-5 py-6 text-center text-secondary">No attendance this month.</td></tr>';
+}
+
+// ── Full dashboard load ────────────────────────────────────
+async function loadDashboard() {
+    if (!myEmpId) return;
+    const now = new Date();
+    const yr = now.getFullYear(), mo = now.getMonth() + 1;
+    // Use the LOCAL date, not toISOString() (which is UTC and can land on a
+    // different day/month than the user's actual local day, causing today's
+    // record to be missed entirely and the table/widget to look empty).
+    const todayStr = localDateStr(now);
+
+    const [attRes, leaveReqRes, leaveTypeRes, payRes] = await Promise.all([
+        apiFetch(`/attendance/?employee_id=${myEmpId}&start_date=${yr}-${String(mo).padStart(2,'0')}-01&end_date=${lastDayOfMonth(yr, mo)}`),
+        apiFetch(`/leave/requests?employee_id=${myEmpId}`),
+        apiFetch('/leave/types'),
+        apiFetch(`/payroll/records?employee_id=${myEmpId}`),
+    ]);
+
+    // Attendance + clock widget
+    if (attRes && attRes.ok) {
+        const att = await attRes.json();
+        const presentDays = att.filter(a => a.status === 'present' || a.clock_in).length;
+        document.getElementById('kpi-present').textContent = presentDays;
+        renderAttTable(att);
+
+        // Match today's row by LOCAL date string (a.date is the plain
+        // YYYY-MM-DD the server stored; comparing it to the browser's UTC
+        // date was the bug that made a completed/active session look idle).
+        const today = att.find(a => a.date?.slice(0,10) === todayStr);
+        if (today && today.clock_in && today.clock_out) {
+            showClockWidget('done', today);
+        } else if (today && today.clock_in && !today.clock_out) {
+            isClockedIn = true;
+            showClockWidget('running', today);
+        } else {
+            showClockWidget('idle');
+        }
+    } else {
+        showClockWidget('idle');
+    }
+
+    // Leave
+    if (leaveReqRes && leaveReqRes.ok) {
+        const leaves = await leaveReqRes.json();
+        const leaveEl = document.getElementById('leave-list');
+        leaveEl.innerHTML = leaves.length ? leaves.slice(0,5).map(l => `
+            <div class="px-5 py-3 flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-on-surface">${fmtDate(l.start_date)} – ${fmtDate(l.end_date)}</p>
+                    <p class="text-xs text-secondary">${l.days_count || 1} day(s) · ${l.reason || 'No reason given'}</p>
+                </div>
+                ${statusBadge(l.status)}
+            </div>`).join('')
+            : '<p class="px-5 py-6 text-sm text-secondary text-center">No leave requests yet.</p>';
+
+        const approved = leaves.filter(l => l.status === 'approved').length;
+        document.getElementById('kpi-leave-balance').textContent = Math.max(0, 21 - approved);
+    }
+
+    // Leave types for modal
+    if (leaveTypeRes && leaveTypeRes.ok) {
+        const types = await leaveTypeRes.json();
+        const sel = document.getElementById('lf-type');
+        if (sel) sel.innerHTML = '<option value="">Select type…</option>' +
+            types.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+    }
+
+    // Payroll — show last net pay (only appears after HR runs payroll)
+    if (payRes && payRes.ok) {
+        const pays = await payRes.json();
+        if (pays.length) {
+            const sorted = [...pays].sort((a, b) => b.year !== a.year ? b.year - a.year : b.month - a.month);
+            document.getElementById('kpi-last-pay').textContent = fmtCurrency(sorted[0].net_salary || 0);
+        } else {
+            document.getElementById('kpi-last-pay').textContent = 'Pending';
+        }
+    }
+}
+
+// ── Leave request submit ───────────────────────────────────
+document.getElementById('leave-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!myEmpId) return;
+    const fd = new FormData(e.target);
+    const res = await apiFetch('/leave/requests', {
+        method: 'POST',
+        body: JSON.stringify({
+            employee_id: myEmpId,
+            leave_type_id: Number.parseInt(fd.get('leave_type_id'), 10),
+            start_date: fd.get('start_date'),
+            end_date: fd.get('end_date'),
+            reason: fd.get('reason'),
+        }),
+    });
+    if (res && res.ok) {
+        showToast('Leave request submitted!');
+        closeModal('modal-request-leave');
+        e.target.reset();
+        loadDashboard();
+    } else {
+        const err = await res?.json();
+        showToast(err?.detail || 'Request failed.', 'error');
+    }
+});
+
+// ── Entry point ────────────────────────────────────────────
+async function pageInit(user) {
+    const now = new Date();
+    document.getElementById('dash-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+    startWallClock();
+
+    if (!user?.employee) {
+        document.getElementById('dash-name').textContent = user?.email || '—';
+        showClockWidget('idle');
+        return;
+    }
+    const emp = user.employee;
+    myEmpId = emp.id;
+    document.getElementById('dash-name').textContent = `${emp.first_name} ${emp.last_name}`;
+    document.getElementById('dash-job').textContent = emp.job_title || '—';
+    await loadDashboard();
+}
+</script>
+{% endblock %}

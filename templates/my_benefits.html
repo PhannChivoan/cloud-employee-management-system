@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}My Benefits - CloudHRM{% endblock %}
+{% block page_heading %}My Benefits{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-6">
+
+<!-- Enrolled Benefits -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">My Enrolled Benefits</h3>
+  </div>
+  <div id="enrolled-list" class="divide-y divide-outline-variant/50">
+    <p class="px-5 py-8 text-center text-secondary text-sm">Loading…</p>
+  </div>
+</div>
+
+<!-- Available Plans -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Available Benefit Plans</h3>
+  </div>
+  <div id="plans-list" class="divide-y divide-outline-variant/50">
+    <p class="px-5 py-8 text-center text-secondary text-sm">Loading…</p>
+  </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const BENEFIT_ICONS = { health:'health_and_safety', dental:'dentistry', vision:'visibility', life:'favorite', retirement:'savings', other:'redeem' };
+
+async function pageInit(user) {
+    if (!user?.employee) return;
+    const empId = user.employee.id;
+
+    const [enrollRes, planRes] = await Promise.all([
+        apiFetch(`/benefits/enrollments?employee_id=${empId}`),
+        apiFetch('/benefits/plans'),
+    ]);
+
+    if (enrollRes && enrollRes.ok) {
+        const enrolled = await enrollRes.json();
+        const el = document.getElementById('enrolled-list');
+        el.innerHTML = enrolled.length ? enrolled.map(e => {
+            const icon = BENEFIT_ICONS[e.plan?.plan_type?.toLowerCase()] || BENEFIT_ICONS.other;
+            return `<div class="px-5 py-4 flex items-center gap-4">
+                <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-green-600">${icon}</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-semibold text-on-surface">${e.plan?.name || '—'}</p>
+                    <p class="text-xs text-secondary">${e.plan?.plan_type || '—'} · Enrolled ${fmtDate(e.enrollment_date)}</p>
+                </div>
+                ${statusBadge(e.status || 'active')}
+            </div>`;
+        }).join('')
+        : '<p class="px-5 py-8 text-center text-secondary text-sm">Not enrolled in any benefits yet. Enroll in a plan below.</p>';
+    }
+
+    if (planRes && planRes.ok) {
+        const plans = await planRes.json();
+        const el = document.getElementById('plans-list');
+        el.innerHTML = plans.length ? plans.map(p => {
+            const icon = BENEFIT_ICONS[p.plan_type?.toLowerCase()] || BENEFIT_ICONS.other;
+            return `<div class="px-5 py-4 flex items-center gap-4">
+                <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-blue-600">${icon}</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-semibold text-on-surface">${p.name}</p>
+                    <p class="text-xs text-secondary">${p.plan_type} ${p.coverage_amount ? '· Coverage: '+fmtCurrency(p.coverage_amount) : ''} ${p.employee_contribution ? '· Employee cost: '+fmtCurrency(p.employee_contribution)+'/mo' : ''}</p>
+                    ${p.description ? `<p class="text-xs text-secondary mt-0.5">${p.description}</p>` : ''}
+                </div>
+                <button onclick="enroll(${p.id})" class="px-3 py-1.5 bg-primary text-white text-xs font-semibold rounded-lg hover:opacity-90">Enroll</button>
+            </div>`;
+        }).join('')
+        : '<p class="px-5 py-8 text-center text-secondary text-sm">No benefit plans available.</p>';
+    }
+}
+
+async function enroll(planId) {
+    const user = await (await apiFetch('/auth/me')).json();
+    if (!user?.employee) return;
+    const res = await apiFetch('/benefits/enrollments', {
+        method: 'POST',
+        body: JSON.stringify({ employee_id: user.employee.id, plan_id: planId, enrollment_date: new Date().toISOString().slice(0,10) }),
+    });
+    if (res && res.ok) { showToast('Enrolled successfully!'); location.reload(); }
+    else { const e = await res?.json(); showToast(e?.detail || 'Enrollment failed.', 'error'); }
+}
+</script>
+{% endblock %}

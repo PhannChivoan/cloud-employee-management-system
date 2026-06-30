@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}My Payroll - CloudHRM{% endblock %}
+{% block page_heading %}My Payroll{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-6">
+
+<!-- YTD Summary -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">YTD Gross</p>
+    <p id="ytd-gross" class="text-2xl font-bold text-on-surface">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">YTD Tax</p>
+    <p id="ytd-tax" class="text-2xl font-bold text-red-600">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">YTD Net</p>
+    <p id="ytd-net" class="text-2xl font-bold text-green-600">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">Base Salary</p>
+    <p id="base-salary" class="text-2xl font-bold text-primary">—</p>
+  </div>
+</div>
+
+<!-- Payslip List -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Payslip History</h3>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="px-5 py-3">Period</th>
+          <th class="px-5 py-3">Gross</th>
+          <th class="px-5 py-3">Tax</th>
+          <th class="px-5 py-3">Net Pay</th>
+          <th class="px-5 py-3">Status</th>
+          <th class="px-5 py-3 text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody id="pay-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="6" class="px-5 py-8 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Payslip Detail Modal -->
+<div id="modal-payslip" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-payslip')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Payslip Detail</h3>
+      <button onclick="closeModal('modal-payslip')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div id="payslip-detail" class="space-y-2 text-sm"></div>
+  </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let myEmpId = null;
+
+function showPayslip(p) {
+    const gross = (p.basic_salary || 0) + (p.allowances || 0) + (p.bonuses || 0);
+    document.getElementById('payslip-detail').innerHTML = `
+        <div class="text-center mb-4 pb-4 border-b border-outline-variant">
+            <p class="font-bold text-base text-on-surface">Payslip — ${monthName(p.month)} ${p.year}</p>
+        </div>
+        <div class="space-y-2">
+            <div class="flex justify-between py-2 border-b border-outline-variant/50">
+                <span class="text-secondary">Basic Salary</span><span class="font-medium">${fmtCurrency(p.basic_salary||0)}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-outline-variant/50">
+                <span class="text-secondary">Allowances</span><span class="font-medium">${fmtCurrency(p.allowances||0)}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-outline-variant/50">
+                <span class="text-secondary">Bonuses</span><span class="font-medium">${fmtCurrency(p.bonuses||0)}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-outline-variant font-semibold">
+                <span>Gross Pay</span><span>${fmtCurrency(gross)}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-outline-variant/50 text-red-600">
+                <span>Tax Deduction</span><span>- ${fmtCurrency(p.tax||0)}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-outline-variant/50 text-red-600">
+                <span>Other Deductions</span><span>- ${fmtCurrency(p.deductions||0)}</span>
+            </div>
+            <div class="flex justify-between py-2 font-bold text-green-700 text-base pt-2">
+                <span>Net Pay</span><span>${fmtCurrency(p.net_salary||0)}</span>
+            </div>
+        </div>`;
+    openModal('modal-payslip');
+}
+
+function monthName(m) {
+    return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1] || m;
+}
+
+async function pageInit(user) {
+    if (!user?.employee) return;
+    myEmpId = user.employee.id;
+
+    const [payRes, salRes] = await Promise.all([
+        apiFetch(`/payroll/records?employee_id=${myEmpId}`),
+        apiFetch(`/payroll/salary?employee_id=${myEmpId}`),
+    ]);
+
+    // Show base salary from salary record
+    if (salRes && salRes.ok) {
+        const sals = await salRes.json();
+        if (sals.length) {
+            document.getElementById('base-salary').textContent = fmtCurrency(sals[0].basic_salary);
+        } else {
+            document.getElementById('base-salary').textContent = 'Not set';
+        }
+    }
+
+    if (!payRes || !payRes.ok) {
+        document.getElementById('pay-tbody').innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-secondary">No payroll data available.</td></tr>';
+        return;
+    }
+    const pays = await payRes.json();
+
+    const year = new Date().getFullYear();
+    const ytd = pays.filter(p => p.year === year);
+    document.getElementById('ytd-gross').textContent = fmtCurrency(ytd.reduce((s, p) => s + (p.basic_salary||0) + (p.allowances||0) + (p.bonuses||0), 0));
+    document.getElementById('ytd-tax').textContent = fmtCurrency(ytd.reduce((s, p) => s + (p.tax||0), 0));
+    document.getElementById('ytd-net').textContent = fmtCurrency(ytd.reduce((s, p) => s + (p.net_salary||0), 0));
+
+    const tbody = document.getElementById('pay-tbody');
+    if (pays.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-secondary">No payslips yet. Contact HR if you expect payroll records.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = pays
+        .sort((a, b) => b.year !== a.year ? b.year - a.year : b.month - a.month)
+        .map(p => {
+            const gross = (p.basic_salary||0) + (p.allowances||0) + (p.bonuses||0);
+            return `<tr class="hover:bg-surface-container-low/30">
+                <td class="px-5 py-3 text-secondary font-medium">${monthName(p.month)} ${p.year}</td>
+                <td class="px-5 py-3">${fmtCurrency(gross)}</td>
+                <td class="px-5 py-3 text-red-600">${fmtCurrency(p.tax||0)}</td>
+                <td class="px-5 py-3 font-semibold text-green-700">${fmtCurrency(p.net_salary||0)}</td>
+                <td class="px-5 py-3">${statusBadge(p.status||'pending')}</td>
+                <td class="px-5 py-3 text-right">
+                    <button onclick='showPayslip(${JSON.stringify(p)})' class="text-primary text-xs font-semibold hover:underline">View</button>
+                </td>
+            </tr>`;
+        }).join('');
+}
+</script>
+{% endblock %}

@@ -46,11 +46,21 @@ def get_employee(employee_id: int, db: Session = Depends(get_db), _: User = Depe
 
 
 @router.put("/{employee_id}", response_model=EmployeeResponse)
-def update_employee(employee_id: int, payload: EmployeeUpdate, db: Session = Depends(get_db), _: User = Depends(require_hr_or_admin)):
+def update_employee(employee_id: int, payload: EmployeeUpdate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     employee = db.query(Employee).filter(Employee.id == employee_id).first()
     if not employee:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Employee not found")
-    for field, value in payload.model_dump(exclude_none=True).items():
+    # Employees can only edit their own basic info; HR/Admin can edit all fields
+    is_own = employee.user_id == current_user.id
+    is_privileged = current_user.role in ("admin", "hr")
+    if not is_own and not is_privileged:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized")
+    data = payload.model_dump(exclude_none=True)
+    if is_own and not is_privileged:
+        # Restrict self-edit to safe fields only
+        allowed = {"first_name", "last_name", "phone", "address", "emergency_contact_name", "emergency_contact_phone"}
+        data = {k: v for k, v in data.items() if k in allowed}
+    for field, value in data.items():
         setattr(employee, field, value)
     db.commit()
     db.refresh(employee)
@@ -72,14 +82,14 @@ def upload_photo(employee_id: int, file: UploadFile = File(...), db: Session = D
     if not employee:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Employee not found")
     os.makedirs(f"{UPLOAD_DIR}/photos", exist_ok=True)
-    ext = file.filename.split(".")[-1]
+    ext = file.filename.rsplit(".", 1)[-1]
     filename = f"{uuid.uuid4()}.{ext}"
-    path = f"{UPLOAD_DIR}/photos/{filename}"
-    with open(path, "wb") as buffer:
+    disk_path = f"{UPLOAD_DIR}/photos/{filename}"
+    with open(disk_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
-    employee.photo_url = path
+    employee.photo_url = f"photos/{filename}"
     db.commit()
-    return {"photo_url": path}
+    return {"photo_url": f"/uploads/photos/{filename}"}
 
 
 @router.get("/{employee_id}/subordinates", response_model=list[EmployeeResponse])

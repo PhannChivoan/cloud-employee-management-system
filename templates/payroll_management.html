@@ -1,343 +1,157 @@
-﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% block title %}Payroll Management - CloudHRM{% endblock %}
+{% block page_heading %}Payroll Management{% endblock %}
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudHRM - Payroll Management</title>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "secondary-container": "#d0e1fb",
-                    "surface-container-high": "#e6e8ea",
-                    "on-secondary-container": "#54647a",
-                    "error": "#ba1a1a",
-                    "inverse-primary": "#b6c4ff",
-                    "surface-container": "#eceef0",
-                    "on-primary": "#ffffff",
-                    "surface": "#f7f9fb",
-                    "outline": "#757682",
-                    "on-background": "#191c1e",
-                    "on-surface-variant": "#444651",
-                    "on-tertiary-fixed-variant": "#773205",
-                    "primary-fixed-dim": "#b6c4ff",
-                    "primary": "#00236f",
-                    "outline-variant": "#c5c5d3",
-                    "surface-dim": "#d8dadc",
-                    "tertiary-fixed": "#ffdbcb",
-                    "secondary-fixed-dim": "#b7c8e1",
-                    "on-surface": "#191c1e",
-                    "inverse-surface": "#2d3133",
-                    "surface-variant": "#e0e3e5",
-                    "surface-tint": "#4059aa",
-                    "on-tertiary": "#ffffff",
-                    "secondary": "#505f76",
-                    "on-primary-fixed": "#00164e",
-                    "on-tertiary-fixed": "#341100",
-                    "tertiary": "#4b1c00",
-                    "primary-fixed": "#dce1ff",
-                    "on-tertiary-container": "#f39461",
-                    "on-secondary": "#ffffff",
-                    "on-secondary-fixed-variant": "#38485d",
-                    "on-error-container": "#93000a",
-                    "surface-container-highest": "#e0e3e5",
-                    "surface-container-lowest": "#ffffff",
-                    "primary-container": "#1e3a8a",
-                    "on-primary-fixed-variant": "#264191",
-                    "on-error": "#ffffff",
-                    "secondary-fixed": "#d3e4fe",
-                    "on-primary-container": "#90a8ff",
-                    "tertiary-fixed-dim": "#ffb691",
-                    "on-secondary-fixed": "#0b1c30",
-                    "error-container": "#ffdad6",
-                    "tertiary-container": "#6e2c00",
-                    "surface-container-low": "#f2f4f6",
-                    "inverse-on-surface": "#eff1f3",
-                    "surface-bright": "#f7f9fb",
-                    "background": "#f7f9fb"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.125rem",
-                    "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
-            },
-            "spacing": {
-                    "container-max": "1440px",
-                    "gutter": "24px",
-                    "cell-padding-x": "16px",
-                    "cell-padding-y": "12px",
-                    "sidebar-width": "240px",
-                    "header-height": "64px"
-            },
-            "fontFamily": {
-                    "headline-md": ["Inter"],
-                    "body-md": ["Inter"],
-                    "label-sm": ["Inter"],
-                    "body-sm": ["Inter"],
-                    "headline-lg": ["Inter"],
-                    "label-md": ["Inter"],
-                    "headline-sm": ["Inter"],
-                    "body-lg": ["Inter"]
-            },
-            "fontSize": {
-                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
-                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
-                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
-                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
-</head>
-<body class="bg-surface text-on-surface overflow-hidden">
-<!-- Fixed SideNavBar -->
-<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col h-full py-gutter z-50">
-<div class="px-6 mb-8">
-<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">CloudHRM</h1>
-<p class="text-secondary dark:text-secondary-fixed-dim text-[10px] uppercase tracking-widest font-bold">Enterprise Suite</p>
-</div>
-<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
-</nav>
-<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
-<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
-</div>
-</aside>
-<!-- Fixed TopNavBar -->
-<header class="fixed top-0 right-0 h-header-height z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-[calc(100%-240px)] ml-sidebar-width">
-<div class="flex items-center gap-4 flex-1">
-<div class="relative w-full max-w-md">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
-<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Search employees, reports, or tasks..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-6">
-<div class="flex items-center gap-4 border-r border-outline-variant pr-6">
-<button class="relative p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
-<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
-</button>
-<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
-<span class="material-symbols-outlined" data-icon="help">help</span>
-</button>
-</div>
-<div class="flex items-center gap-3 pl-2">
-<div class="text-right">
-<p data-user-name class="font-label-md text-label-md font-bold text-on-surface">John Doe</p>
-<p data-user-role class="text-[10px] text-secondary font-medium uppercase tracking-tight">Payroll Manager</p>
-</div>
-<img class="w-10 h-10 rounded-full border-2 border-primary/10 object-cover" data-alt="A professional headshot of a corporate male executive with a warm smile, wearing a tailored navy suit and white shirt, photographed against a soft-focus office background with high-key lighting to match a modern light-mode UI design. The image is crisp, professional, and exudes confidence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKsip1J6ETSGLE11M8kRMFrqFJ9dyf9zshuBxoPSwU8EKO-cSa1O3AG6qXT6-6LSmB-YqqaGAh00J5qg-LT16lQ5atmemXW5gOxD1kkqXYQyNmWe72gK29MsXu7eF3RK2oEtDGXHds23Grllao0IpgJykIn4WDtDlRgfHBNRu7aRI7rfSZmYnlPviCfY5bh8DSMjYQvI0huk4M9xSeQ7rAbjTN2ACcCf54gtVudTuTDdfdBpZIwMa7R0NyqJ0tJY9aJFXmcbpotPY"/>
-</div>
-</div>
-</header>
-<!-- Main Content Canvas -->
-<main class="ml-sidebar-width mt-header-height h-[calc(100vh-64px)] overflow-y-auto bg-surface-container-low p-gutter custom-scrollbar">
-<div class="max-w-container-max mx-auto space-y-6">
-<!-- Context Header Section -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-<div>
-<div class="flex items-center gap-3 mb-1">
-<h2 id="payroll-run-title" class="font-headline-md text-headline-md text-primary">Payroll Run: Loading…</h2>
-<span class="bg-secondary-container text-on-secondary-container px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-<span class="w-1.5 h-1.5 bg-on-secondary-container rounded-full animate-pulse"></span>
-                            Draft
-                        </span>
-</div>
-<p class="text-secondary font-body-md text-body-md">Final review of employee compensation for the current pay cycle.</p>
-</div>
-<div class="flex items-center gap-3">
-<button class="px-5 py-2.5 bg-surface-container-highest border border-outline-variant text-on-surface font-bold font-body-sm text-body-sm rounded-lg hover:bg-surface-variant transition-all flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]" data-icon="file_download">file_download</span>
-                        Export Preview
-                    </button>
-<button id="execute-payroll-btn" class="px-6 py-2.5 bg-primary text-on-primary font-bold font-body-sm text-body-sm rounded-lg hover:shadow-lg active:scale-95 transition-all flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
-                        Execute Payroll
-                    </button>
-</div>
-</div>
-<!-- Summary KPI Bar -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center justify-between">
-<div>
-<p class="text-secondary font-label-md text-label-md uppercase tracking-wider mb-1">Total Payroll Cost</p>
-<p id="kpi-gross" class="text-headline-md font-headline-md text-on-surface">—</p>
-<p class="text-[12px] text-green-600 font-medium mt-1 flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
-                            2.4% vs last month
-                        </p>
-</div>
-<div class="p-4 bg-primary/5 rounded-full text-primary">
-<span class="material-symbols-outlined text-[32px]" data-icon="account_balance_wallet">account_balance_wallet</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center justify-between">
-<div>
-<p class="text-secondary font-label-md text-label-md uppercase tracking-wider mb-1">Total Deductions</p>
-<p id="kpi-deductions" class="text-headline-md font-headline-md text-on-surface">—</p>
-<p class="text-[12px] text-secondary font-medium mt-1">Tax, Pension &amp; Benefits</p>
-</div>
-<div class="p-4 bg-orange-500/5 rounded-full text-orange-600">
-<span class="material-symbols-outlined text-[32px]" data-icon="money_off">money_off</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center justify-between ring-2 ring-primary ring-offset-2">
-<div>
-<p class="text-secondary font-label-md text-label-md uppercase tracking-wider mb-1">Net Disbursement</p>
-<p id="kpi-net" class="text-headline-md font-headline-md text-primary">—</p>
-<p id="kpi-net-employees" class="text-[12px] text-secondary font-medium mt-1">Payable to 0 Employees</p>
-</div>
-<div class="p-4 bg-primary text-on-primary rounded-full">
-<span class="material-symbols-outlined text-[32px]" data-icon="payments">payments</span>
-</div>
-</div>
-</div>
-<!-- Payroll Data Table Section -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/50">
-<div class="flex items-center gap-6">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Employee Breakdown</h3>
-<div class="flex border border-outline-variant rounded-lg overflow-hidden font-body-sm text-body-sm">
-<button class="px-4 py-1.5 bg-primary text-on-primary font-bold">All Staff</button>
-<button class="px-4 py-1.5 hover:bg-surface-container-high transition-colors">By Dept</button>
-<button class="px-4 py-1.5 hover:bg-surface-container-high transition-colors">Anomalies</button>
-</div>
-</div>
-<button class="text-primary font-bold font-body-sm text-body-sm flex items-center gap-1 hover:underline">
-<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
-                        Advanced Filters
-                    </button>
-</div>
-<div class="overflow-x-auto custom-scrollbar">
-<table class="w-full text-left border-collapse">
-<thead class="sticky top-0 bg-surface-container-low border-b border-outline-variant">
-<tr>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase">Employee</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-right">Base Salary</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-right">Overtime</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-right">Bonuses</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-right">Tax (Paye)</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-right">Pension</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-right font-bold text-on-surface">Net Pay</th>
-<th class="px-cell-padding-x py-3 font-label-md text-label-md text-secondary uppercase text-center">Status</th>
-</tr>
-</thead>
-<tbody id="payroll-tbody" class="divide-y divide-outline-variant">
-<tr><td colspan="8" class="px-6 py-8 text-center text-secondary text-sm">Loading payroll records…</td></tr>
-</tbody>
-<tfoot class="bg-surface-container-high/50 font-bold">
-<tr>
-<td class="px-cell-padding-x py-4 text-on-surface">Totals</td>
-<td id="tfoot-gross" class="px-cell-padding-x py-4 text-right">—</td>
-<td id="tfoot-bonuses" class="px-cell-padding-x py-4 text-right">—</td>
-<td id="tfoot-allowances" class="px-cell-padding-x py-4 text-right">—</td>
-<td id="tfoot-tax" class="px-cell-padding-x py-4 text-right text-error">—</td>
-<td id="tfoot-ded" class="px-cell-padding-x py-4 text-right text-error">—</td>
-<td id="tfoot-net" class="px-cell-padding-x py-4 text-right text-primary">—</td>
-<td class="px-cell-padding-x py-4"></td>
-</tr>
-</tfoot>
-</table>
-</div>
-<div class="px-6 py-4 bg-surface-container-low/50 border-t border-outline-variant flex items-center justify-between">
-<p id="payroll-count-label" class="font-body-sm text-body-sm text-secondary">Showing 0 employees</p>
+{% block header_actions %}
 <div class="flex gap-2">
-<button class="p-1.5 border border-outline-variant rounded hover:bg-surface-container-high disabled:opacity-50" disabled="">
-<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
-</button>
-<button class="px-3 py-1 bg-primary text-on-primary rounded font-bold text-[12px]">1</button>
-<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-high font-bold text-[12px]">2</button>
-<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-high font-bold text-[12px]">3</button>
-<button class="p-1.5 border border-outline-variant rounded hover:bg-surface-container-high">
-<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
-</button>
+  <button onclick="openModal('modal-salary')" class="flex items-center gap-1.5 px-4 py-2 border border-outline-variant text-secondary text-sm font-semibold rounded-lg hover:bg-surface-container-low transition-all">
+    <span class="material-symbols-outlined text-base">manage_accounts</span> Manage Salaries
+  </button>
+  <button id="execute-payroll-btn" class="flex items-center gap-1.5 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
+    <span class="material-symbols-outlined text-base">check_circle</span> Run Payroll
+  </button>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="p-6 space-y-5">
+
+<!-- Period selector -->
+<div class="flex items-center gap-3">
+  <label for="payroll-year" class="text-sm font-semibold text-secondary">Period:</label>
+  <select id="payroll-year" class="border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-1 focus:ring-primary outline-none"></select>
+  <select id="payroll-month" class="border border-outline-variant rounded-lg px-3 py-1.5 text-sm focus:ring-1 focus:ring-primary outline-none"></select>
+  <button onclick="reloadPayroll()" class="px-4 py-1.5 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">Load</button>
+</div>
+
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5 flex items-center justify-between">
+    <div>
+      <p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-1">Total Payroll Cost</p>
+      <p id="kpi-gross" class="text-2xl font-bold text-on-surface">—</p>
+      <p class="text-xs text-green-600 font-medium mt-1">Gross salaries + bonuses</p>
+    </div>
+    <div class="p-3 bg-primary/5 rounded-full text-primary"><span class="material-symbols-outlined text-3xl">account_balance_wallet</span></div>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5 flex items-center justify-between">
+    <div>
+      <p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-1">Total Deductions</p>
+      <p id="kpi-deductions" class="text-2xl font-bold text-on-surface">—</p>
+      <p class="text-xs text-secondary font-medium mt-1">Tax &amp; other deductions</p>
+    </div>
+    <div class="p-3 bg-orange-500/5 rounded-full text-orange-600"><span class="material-symbols-outlined text-3xl">money_off</span></div>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5 flex items-center justify-between ring-2 ring-primary ring-offset-2">
+    <div>
+      <p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-1">Net Disbursement</p>
+      <p id="kpi-net" class="text-2xl font-bold text-primary">—</p>
+      <p id="kpi-net-employees" class="text-xs text-secondary font-medium mt-1">Payable to 0 employees</p>
+    </div>
+    <div class="p-3 bg-primary text-white rounded-full"><span class="material-symbols-outlined text-3xl">payments</span></div>
+  </div>
+</div>
+
+<!-- Payroll Table -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/50">
+    <h3 class="text-base font-bold text-on-surface">Employee Breakdown</h3>
+    <p id="payroll-count-label" class="text-xs text-secondary">Showing 0 employees</p>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low border-b border-outline-variant">
+        <tr>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider">Employee</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Base Salary</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Allowances</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Bonuses</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Tax</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Deductions</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right font-bold text-on-surface">Net Pay</th>
+          <th class="px-4 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-center">Status</th>
+        </tr>
+      </thead>
+      <tbody id="payroll-tbody" class="divide-y divide-outline-variant/50">
+        <tr><td colspan="8" class="px-4 py-10 text-center text-secondary text-sm">Loading payroll records…</td></tr>
+      </tbody>
+      <tfoot class="bg-surface-container-high/50 font-bold border-t border-outline-variant">
+        <tr>
+          <td class="px-4 py-3 text-sm text-on-surface">Totals</td>
+          <td id="tfoot-gross" class="px-4 py-3 text-sm text-right">—</td>
+          <td id="tfoot-allowances" class="px-4 py-3 text-sm text-right">—</td>
+          <td id="tfoot-bonuses" class="px-4 py-3 text-sm text-right">—</td>
+          <td id="tfoot-tax" class="px-4 py-3 text-sm text-right text-error">—</td>
+          <td id="tfoot-ded" class="px-4 py-3 text-sm text-right text-error">—</td>
+          <td id="tfoot-net" class="px-4 py-3 text-sm text-right text-primary">—</td>
+          <td class="px-4 py-3"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
 </div>
 </div>
+
+<!-- Manage Salaries Modal -->
+<div id="modal-salary" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-salary')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Manage Employee Salaries</h3>
+      <button onclick="closeModal('modal-salary')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <p class="text-xs text-secondary mb-4">Set base salary for each employee before running payroll. Only employees with a salary record will be included in payroll runs.</p>
+
+    <!-- Set/Edit Salary Form -->
+    <div class="bg-surface-container-low rounded-xl p-4 mb-4">
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-3">Set / Update Salary</p>
+      <form id="salary-form" class="grid grid-cols-2 gap-3">
+        <div class="col-span-2">
+          <label for="sal-emp" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+          <select id="sal-emp" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></select>
+        </div>
+        <div>
+          <label for="sal-basic" class="block text-xs font-semibold text-secondary mb-1">Basic Salary *</label>
+          <input id="sal-basic" name="basic_salary" type="number" min="0" step="0.01" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="sal-allowances" class="block text-xs font-semibold text-secondary mb-1">Allowances</label>
+          <input id="sal-allowances" name="allowances" type="number" min="0" step="0.01" value="0" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="sal-deductions" class="block text-xs font-semibold text-secondary mb-1">Deductions</label>
+          <input id="sal-deductions" name="deductions" type="number" min="0" step="0.01" value="0" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="sal-tax" class="block text-xs font-semibold text-secondary mb-1">Tax Rate (%)</label>
+          <input id="sal-tax" name="tax_rate" type="number" min="0" max="100" step="0.01" value="15" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div class="col-span-2">
+          <button type="submit" class="w-full py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save Salary Record</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Existing Salary Records -->
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Existing Records</p>
+      <div id="salary-list" class="space-y-2">
+        <p class="text-sm text-secondary text-center py-4">Loading…</p>
+      </div>
+    </div>
+  </div>
 </div>
-<!-- Bottom Action Cards / Bento Style -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl group cursor-pointer hover:border-primary transition-all">
-<div class="flex items-center gap-4 mb-4">
-<span class="material-symbols-outlined text-primary bg-primary/10 p-3 rounded-lg" data-icon="receipt_long">receipt_long</span>
-<h4 class="font-headline-sm text-headline-sm">Tax Filing Status</h4>
-</div>
-<p class="font-body-sm text-body-sm text-secondary mb-4">State and Federal tax forms are pre-filled and ready for submission upon execution.</p>
-<div class="flex items-center gap-2 text-green-600 text-[12px] font-bold">
-<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
-                        COMPLIANT
-                    </div>
-</div>
-<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl group cursor-pointer hover:border-primary transition-all">
-<div class="flex items-center gap-4 mb-4">
-<span class="material-symbols-outlined text-primary bg-primary/10 p-3 rounded-lg" data-icon="account_tree">account_tree</span>
-<h4 class="font-headline-sm text-headline-sm">Cost Centers</h4>
-</div>
-<p class="font-body-sm text-body-sm text-secondary mb-4">View how this payroll run is distributed across departments and active projects.</p>
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden flex">
-<div class="bg-primary h-full w-[65%]" title="Engineering"></div>
-<div class="bg-secondary h-full w-[20%]" title="Sales"></div>
-<div class="bg-secondary-container h-full w-[15%]" title="Admin"></div>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl group cursor-pointer hover:border-primary transition-all">
-<div class="flex items-center gap-4 mb-4">
-<span class="material-symbols-outlined text-primary bg-primary/10 p-3 rounded-lg" data-icon="history">history</span>
-<h4 class="font-headline-sm text-headline-sm">Audit Trail</h4>
-</div>
-<p class="font-body-sm text-body-sm text-secondary mb-4">Last modified by Sarah Connor (Finance) today at 10:42 AM.</p>
-<button class="text-primary font-bold text-[12px] hover:underline">VIEW FULL HISTORY</button>
-</div>
-</div>
-</div>
-</main>
-<!-- Contextual FAB (Hidden on Payroll per instructions but added for system compliance if needed in specific scenarios) -->
-<!-- <button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
-        <span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
-    </button> -->
-<script src="/static/js/app.js"></script>
+{% endblock %}
+
+{% block scripts %}
 <script>
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let currentYear, currentMonth, globalEmpMap = {};
+
+function reloadPayroll() {
+    currentYear = Number.parseInt(document.getElementById('payroll-year').value, 10);
+    currentMonth = Number.parseInt(document.getElementById('payroll-month').value, 10);
+    loadPayroll(currentYear, currentMonth);
+}
 
 async function loadPayroll(year, month) {
     const [sumRes, recRes, empRes] = await Promise.all([
@@ -346,98 +160,184 @@ async function loadPayroll(year, month) {
         apiFetch('/employees/?limit=500'),
     ]);
 
-    // Title
-    document.getElementById('payroll-run-title').textContent = `Payroll Run: ${MONTHS[month-1]} ${year}`;
+    if (empRes && empRes.ok) {
+        const emps = await empRes.json();
+        emps.forEach(e => { globalEmpMap[e.id] = e; });
+    }
 
-    // KPIs from summary
     if (sumRes && sumRes.ok) {
         const s = await sumRes.json();
         document.getElementById('kpi-gross').textContent = fmtCurrency(s.total_gross_salary || 0);
         document.getElementById('kpi-deductions').textContent = fmtCurrency((s.total_gross_salary || 0) - (s.total_net_salary || 0));
         document.getElementById('kpi-net').textContent = fmtCurrency(s.total_net_salary || 0);
-        document.getElementById('kpi-net-employees').textContent = `Payable to ${s.total_employees_paid || 0} Employees`;
+        document.getElementById('kpi-net-employees').textContent = `Payable to ${s.total_employees_paid || 0} employees`;
     }
 
-    // Employee map
-    let empMap = {};
-    if (empRes && empRes.ok) {
-        const emps = await empRes.json();
-        emps.forEach(e => { empMap[e.id] = e; });
+    const tbody = document.getElementById('payroll-tbody');
+    if (!recRes || !recRes.ok) { tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-secondary text-sm">Failed to load records.</td></tr>'; return; }
+    const records = await recRes.json();
+
+    if (!records.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-10 text-center text-secondary text-sm">No payroll records for this period. Set employee salaries first, then click "Run Payroll".</td></tr>';
+        document.getElementById('payroll-count-label').textContent = 'Showing 0 employees';
+        return;
     }
 
-    // Records table
-    if (recRes && recRes.ok) {
-        const records = await recRes.json();
-        const tbody = document.getElementById('payroll-tbody');
-        if (!records.length) {
-            tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-8 text-center text-secondary text-sm">No payroll records for this period. Click "Execute Payroll" to generate.</td></tr>';
-            return;
-        }
-        let tGross=0, tBon=0, tAll=0, tTax=0, tDed=0, tNet=0;
-        tbody.innerHTML = records.map(r => {
-            const emp = empMap[r.employee_id];
-            const name = emp ? `${emp.first_name} ${emp.last_name}` : `Employee #${r.employee_id}`;
-            const ini = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-            const title = emp ? (emp.job_title || '—') : '—';
-            const isPaid = r.status === 'paid';
-            tGross += r.basic_salary||0; tBon += r.bonuses||0; tAll += r.allowances||0;
-            tTax += r.tax||0; tDed += r.deductions||0; tNet += r.net_salary||0;
-            return `<tr class="hover:bg-surface-container transition-colors group">
-                <td class="px-cell-padding-x py-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[12px]">${ini}</div>
-                        <div>
-                            <p class="font-bold font-body-sm text-body-sm text-on-surface">${name}</p>
-                            <p class="text-[11px] text-secondary">${title}</p>
-                        </div>
-                    </div>
-                </td>
-                <td class="px-cell-padding-x py-4 font-body-sm text-body-sm text-on-surface text-right">${fmtCurrency(r.basic_salary||0)}</td>
-                <td class="px-cell-padding-x py-4 font-body-sm text-body-sm text-on-surface text-right">${r.bonuses>0?fmtCurrency(r.bonuses):'—'}</td>
-                <td class="px-cell-padding-x py-4 font-body-sm text-body-sm text-on-surface text-right">${r.allowances>0?fmtCurrency(r.allowances):'—'}</td>
-                <td class="px-cell-padding-x py-4 font-body-sm text-body-sm text-error text-right">${r.tax>0?'('+fmtCurrency(r.tax)+')':'—'}</td>
-                <td class="px-cell-padding-x py-4 font-body-sm text-body-sm text-error text-right">${r.deductions>0?'('+fmtCurrency(r.deductions)+')':'—'}</td>
-                <td class="px-cell-padding-x py-4 font-bold font-body-sm text-body-sm text-primary text-right">${fmtCurrency(r.net_salary||0)}</td>
-                <td class="px-cell-padding-x py-4 text-center">
-                    ${isPaid
-                        ? '<span class="material-symbols-outlined text-green-600" style="font-variation-settings:\'FILL\' 1">check_circle</span>'
-                        : `<button onclick="markPaid(${r.id})" class="text-xs px-2 py-1 bg-primary text-white rounded hover:opacity-80">Pay</button>`}
-                </td>
-            </tr>`;
-        }).join('');
-        document.getElementById('payroll-count-label').textContent = `Showing ${records.length} employees`;
-        document.getElementById('tfoot-gross').textContent = fmtCurrency(tGross);
-        document.getElementById('tfoot-bonuses').textContent = fmtCurrency(tBon);
-        document.getElementById('tfoot-allowances').textContent = fmtCurrency(tAll);
-        document.getElementById('tfoot-tax').textContent = '('+fmtCurrency(tTax)+')';
-        document.getElementById('tfoot-ded').textContent = '('+fmtCurrency(tDed)+')';
-        document.getElementById('tfoot-net').textContent = fmtCurrency(tNet);
-    }
+    let tGross=0, tAll=0, tBon=0, tTax=0, tDed=0, tNet=0;
+    tbody.innerHTML = records.map(r => {
+        const emp = globalEmpMap[r.employee_id];
+        const name = emp ? `${emp.first_name} ${emp.last_name}` : `Employee #${r.employee_id}`;
+        const ini = name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+        const title = emp ? (emp.job_title || '—') : '—';
+        tGross += r.basic_salary||0; tAll += r.allowances||0; tBon += r.bonuses||0;
+        tTax += r.tax||0; tDed += r.deductions||0; tNet += r.net_salary||0;
+        return `<tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">${ini}</div>
+                    <div><p class="font-semibold text-sm text-on-surface">${name}</p><p class="text-xs text-secondary">${title}</p></div>
+                </div>
+            </td>
+            <td class="px-4 py-3 text-sm text-on-surface text-right">${fmtCurrency(r.basic_salary||0)}</td>
+            <td class="px-4 py-3 text-sm text-on-surface text-right">${(r.allowances||0)>0 ? fmtCurrency(r.allowances) : '—'}</td>
+            <td class="px-4 py-3 text-sm text-on-surface text-right">${(r.bonuses||0)>0 ? fmtCurrency(r.bonuses) : '—'}</td>
+            <td class="px-4 py-3 text-sm text-error text-right">${(r.tax||0)>0 ? '('+fmtCurrency(r.tax)+')' : '—'}</td>
+            <td class="px-4 py-3 text-sm text-error text-right">${(r.deductions||0)>0 ? '('+fmtCurrency(r.deductions)+')' : '—'}</td>
+            <td class="px-4 py-3 text-sm font-bold text-primary text-right">${fmtCurrency(r.net_salary||0)}</td>
+            <td class="px-4 py-3 text-center">
+                ${r.status === 'paid'
+                    ? '<span class="material-symbols-outlined text-green-600 text-[20px]" style="font-variation-settings:\'FILL\' 1">check_circle</span>'
+                    : `<button onclick="markPaid(${r.id})" class="text-xs px-2 py-1 bg-primary text-white rounded hover:opacity-80 font-semibold">Pay</button>`}
+            </td>
+        </tr>`;
+    }).join('');
+    document.getElementById('payroll-count-label').textContent = `Showing ${records.length} employees`;
+    document.getElementById('tfoot-gross').textContent = fmtCurrency(tGross);
+    document.getElementById('tfoot-allowances').textContent = fmtCurrency(tAll);
+    document.getElementById('tfoot-bonuses').textContent = fmtCurrency(tBon);
+    document.getElementById('tfoot-tax').textContent = '(' + fmtCurrency(tTax) + ')';
+    document.getElementById('tfoot-ded').textContent = '(' + fmtCurrency(tDed) + ')';
+    document.getElementById('tfoot-net').textContent = fmtCurrency(tNet);
 }
 
 async function markPaid(recordId) {
     const res = await apiFetch(`/payroll/records/${recordId}/pay`, { method: 'PUT' });
-    if (res && res.ok) { showToast('Marked as paid!'); const now=new Date(); loadPayroll(now.getFullYear(), now.getMonth()+1); }
+    if (res && res.ok) { showToast('Marked as paid!'); loadPayroll(currentYear, currentMonth); }
     else showToast('Failed to mark as paid.', 'error');
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-    authGuard();
-    initNav();
-    loadCurrentUser();
-    const now = new Date();
-    const year = now.getFullYear(), month = now.getMonth() + 1;
-    await loadPayroll(year, month);
+async function loadSalaryList() {
+    const res = await apiFetch('/payroll/salary');
+    const list = document.getElementById('salary-list');
+    if (!res || !res.ok) { list.innerHTML = '<p class="text-sm text-secondary text-center py-4">Failed to load.</p>'; return; }
+    const sals = await res.json();
+    if (!sals.length) { list.innerHTML = '<p class="text-sm text-secondary text-center py-4">No salary records yet. Add one above.</p>'; return; }
+    list.innerHTML = sals.map(s => {
+        const emp = globalEmpMap[s.employee_id];
+        const name = emp ? `${emp.first_name} ${emp.last_name}` : `Employee #${s.employee_id}`;
+        return `<div class="flex items-center justify-between px-3 py-2.5 bg-surface-container-low rounded-lg">
+            <div>
+                <p class="text-sm font-medium text-on-surface">${name}</p>
+                <p class="text-xs text-secondary">Basic: ${fmtCurrency(s.basic_salary)} · Tax: ${s.tax_rate}% · Allow: ${fmtCurrency(s.allowances||0)} · Ded: ${fmtCurrency(s.deductions||0)}</p>
+            </div>
+            <button onclick="prefillSalaryForm(${s.employee_id},${s.basic_salary},${s.allowances||0},${s.deductions||0},${s.tax_rate})" class="text-xs text-primary font-semibold hover:underline ml-3">Edit</button>
+        </div>`;
+    }).join('');
+}
 
-    document.getElementById('execute-payroll-btn')?.addEventListener('click', async () => {
-        if (!confirm(`Run payroll for ${MONTHS[month-1]} ${year}? This will generate payslips for all active employees.`)) return;
+function prefillSalaryForm(empId, basic, allow, ded, tax) {
+    document.getElementById('sal-emp').value = empId;
+    document.getElementById('sal-basic').value = basic;
+    document.getElementById('sal-allowances').value = allow;
+    document.getElementById('sal-deductions').value = ded;
+    document.getElementById('sal-tax').value = tax;
+}
+
+async function pageInit(user) {
+    // Setup period dropdowns
+    const now = new Date();
+    currentYear = now.getFullYear();
+    currentMonth = now.getMonth() + 1;
+    const ySel = document.getElementById('payroll-year');
+    const mSel = document.getElementById('payroll-month');
+    for (let y = currentYear; y >= currentYear - 3; y--) {
+        const o = document.createElement('option');
+        o.value = y; o.textContent = y;
+        if (y === currentYear) o.selected = true;
+        ySel.appendChild(o);
+    }
+    MONTHS.forEach((m, i) => {
+        const o = document.createElement('option');
+        o.value = i + 1; o.textContent = m;
+        if (i + 1 === currentMonth) o.selected = true;
+        mSel.appendChild(o);
+    });
+
+    // Load employees for salary modal dropdown
+    const empRes = await apiFetch('/employees/?limit=500');
+    if (empRes && empRes.ok) {
+        const emps = await empRes.json();
+        emps.forEach(e => { globalEmpMap[e.id] = e; });
+        const sel = document.getElementById('sal-emp');
+        emps.forEach(e => {
+            const o = document.createElement('option');
+            o.value = e.id;
+            o.textContent = `${e.first_name} ${e.last_name}`;
+            sel.appendChild(o);
+        });
+    }
+
+    await loadPayroll(currentYear, currentMonth);
+
+    // Run payroll
+    document.getElementById('execute-payroll-btn').addEventListener('click', async () => {
+        if (!confirm(`Run payroll for ${MONTHS[currentMonth-1]} ${currentYear}?\n\nThis will generate payslips for all employees who have a salary record set up.`)) return;
         const btn = document.getElementById('execute-payroll-btn');
         btn.disabled = true; btn.textContent = 'Processing…';
-        const res = await apiFetch('/payroll/run', { method: 'POST', body: JSON.stringify({ year, month, bonuses: {} }) });
-        btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> Execute Payroll';
-        if (res && res.ok) { showToast('Payroll executed!'); await loadPayroll(year, month); }
-        else { const e = await res?.json(); showToast(e?.detail || 'Payroll run failed.', 'error'); }
+        const res = await apiFetch('/payroll/run', { method: 'POST', body: JSON.stringify({ year: currentYear, month: currentMonth, bonuses: {} }) });
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-symbols-outlined text-base">check_circle</span> Run Payroll';
+        if (res && res.ok) { showToast('Payroll executed!'); await loadPayroll(currentYear, currentMonth); }
+        else { const e = await res?.json(); showToast(e?.detail || 'Payroll run failed. Ensure employees have salary records.', 'error'); }
     });
-});
+
+    // Salary form submit
+    document.getElementById('salary-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const empId = Number.parseInt(fd.get('employee_id'), 10);
+        const body = {
+            employee_id: empId,
+            basic_salary: Number.parseFloat(fd.get('basic_salary')),
+            allowances: Number.parseFloat(fd.get('allowances') || 0),
+            deductions: Number.parseFloat(fd.get('deductions') || 0),
+            tax_rate: Number.parseFloat(fd.get('tax_rate') || 15),
+        };
+        // Check if record exists
+        const existRes = await apiFetch(`/payroll/salary?employee_id=${empId}`);
+        let res;
+        if (existRes && existRes.ok) {
+            const existing = await existRes.json();
+            if (existing.length) {
+                res = await apiFetch(`/payroll/salary/${existing[0].id}`, { method: 'PUT', body: JSON.stringify(body) });
+            } else {
+                res = await apiFetch('/payroll/salary', { method: 'POST', body: JSON.stringify(body) });
+            }
+        } else {
+            res = await apiFetch('/payroll/salary', { method: 'POST', body: JSON.stringify(body) });
+        }
+        if (res && res.ok) { showToast('Salary saved!'); e.target.reset(); document.getElementById('sal-tax').value = 15; loadSalaryList(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed to save.', 'error'); }
+    });
+
+    // Load salary list when modal opens
+    document.getElementById('modal-salary').addEventListener('click', () => {});
+    // Patch openModal to load list
+    const origOpen = window.openModal;
+    window.openModal = function(id) {
+        origOpen(id);
+        if (id === 'modal-salary') loadSalaryList();
+    };
+}
 </script>
-</body></html>
+{% endblock %}
