@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudHRM - Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#c5c5d3","surface-dim":"#d8dadc","on-primary":"#ffffff","surface-container-low":"#f2f4f6","on-surface-variant":"#444651","surface":"#f7f9fb","on-background":"#191c1e","surface-container-lowest":"#ffffff","secondary-container":"#d0e1fb","on-surface":"#191c1e","primary":"#00236f","background":"#f7f9fb","primary-container":"#1e3a8a","secondary":"#505f76","surface-container-high":"#e6e8ea","on-secondary":"#ffffff","error-container":"#ffdad6","on-secondary-container":"#54647a","on-error":"#ffffff","surface-container":"#eceef0","error":"#ba1a1a","outline":"#757682","surface-variant":"#e0e3e5","inverse-surface":"#2d3133"}}}}
+</script>
+<style>
+body{font-family:'Inter',sans-serif;background-color:#f7f9fb;}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+.custom-scrollbar::-webkit-scrollbar{width:4px;}
+.custom-scrollbar::-webkit-scrollbar-track{background:transparent;}
+.custom-scrollbar::-webkit-scrollbar-thumb{background:#c5c5d3;border-radius:10px;}
+.bar-fill{transition:width 0.6s ease;}
+</style>
+</head>
+<body class="text-on-surface">
+<aside class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col py-6 z-50">
+<div class="px-6 mb-8"><h1 class="text-xl font-bold text-primary">CloudHRM</h1><p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Suite</p></div>
+<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">health_and_safety</span><span>Benefits</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary font-semibold" href="/reports"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
+</nav>
+<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
+</div>
+</aside>
+
+<header class="fixed top-0 left-[240px] right-0 h-16 bg-surface border-b border-outline-variant flex items-center justify-between px-6 z-40">
+<div class="flex items-center gap-3">
+<h2 class="text-lg font-bold text-primary">HR Reports</h2>
+</div>
+<div class="flex items-center gap-3">
+<a href="/notifications" class="relative p-2 text-secondary hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span id="notif-badge" class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full hidden"></span>
+</a>
+<a href="/profile" class="flex items-center gap-2 hover:bg-surface-container rounded-lg px-2 py-1">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm" id="header-avatar">?</div>
+<div class="text-right">
+<p class="text-sm font-semibold text-on-surface" data-user-name>—</p>
+<p class="text-[10px] text-secondary" data-user-role>—</p>
+</div>
+</a>
+</div>
+</header>
+
+<main class="ml-[240px] mt-16 p-6 min-h-screen">
+
+<!-- KPI Row -->
+<div class="grid grid-cols-4 gap-4 mb-6">
+<div class="bg-white border border-outline-variant rounded-xl p-4">
+<p class="text-xs text-secondary mb-1">Total Employees</p>
+<p id="rpt-headcount" class="text-2xl font-bold text-primary">—</p>
+<p id="rpt-active-pct" class="text-xs text-green-600 mt-1">—% active</p>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-4">
+<p class="text-xs text-secondary mb-1">Monthly Payroll</p>
+<p id="rpt-payroll" class="text-2xl font-bold text-primary">—</p>
+<p class="text-xs text-secondary mt-1">Net this month</p>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-4">
+<p class="text-xs text-secondary mb-1">Open Positions</p>
+<p id="rpt-open-jobs" class="text-2xl font-bold text-primary">—</p>
+<p class="text-xs text-secondary mt-1">Active job listings</p>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-4">
+<p class="text-xs text-secondary mb-1">Pending Leave</p>
+<p id="rpt-pending-leave" class="text-2xl font-bold text-primary">—</p>
+<p class="text-xs text-secondary mt-1">Awaiting approval</p>
+</div>
+</div>
+
+<div class="grid grid-cols-3 gap-6">
+
+<!-- Headcount by Dept -->
+<div class="col-span-2 bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold mb-4 text-on-surface">Headcount by Department</h3>
+<div id="dept-chart" class="space-y-3">
+<div class="animate-pulse h-8 bg-surface-container rounded"/>
+<div class="animate-pulse h-8 bg-surface-container rounded"/>
+<div class="animate-pulse h-8 bg-surface-container rounded"/>
+</div>
+</div>
+
+<!-- Employment Type Breakdown -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold mb-4 text-on-surface">Employment Type</h3>
+<div id="emp-type-chart" class="space-y-3">
+<div class="animate-pulse h-8 bg-surface-container rounded"/>
+<div class="animate-pulse h-8 bg-surface-container rounded"/>
+</div>
+</div>
+
+<!-- Leave Summary Table -->
+<div class="col-span-2 bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold mb-4 text-on-surface">Leave Requests Summary</h3>
+<table class="w-full text-sm">
+<thead><tr class="text-xs text-secondary uppercase border-b border-outline-variant">
+<th class="text-left py-2">Employee</th><th class="text-left py-2">Type</th><th class="text-left py-2">Period</th><th class="text-left py-2">Days</th><th class="text-left py-2">Status</th>
+</tr></thead>
+<tbody id="leave-report-tbody"><tr><td colspan="5" class="py-6 text-center text-secondary text-sm">Loading…</td></tr></tbody>
+</table>
+</div>
+
+<!-- Payroll Summary -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold mb-4 text-on-surface">Payroll Summary</h3>
+<div id="payroll-summary-list" class="space-y-3 text-sm">
+<div class="animate-pulse h-5 bg-surface-container rounded"/>
+<div class="animate-pulse h-5 bg-surface-container rounded"/>
+<div class="animate-pulse h-5 bg-surface-container rounded"/>
+</div>
+</div>
+
+<!-- Recruitment Funnel -->
+<div class="col-span-3 bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold mb-4 text-on-surface">Recruitment Pipeline</h3>
+<div id="recruit-funnel" class="grid grid-cols-6 gap-3">
+<div class="animate-pulse h-20 bg-surface-container rounded col-span-6"/>
+</div>
+</div>
+
+</div>
+</main>
+
+<script src="/static/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    authGuard();
+    initNav();
+    loadCurrentUser().then(u => {
+        if (!u) return;
+        const name = u.employee ? `${u.employee.first_name} ${u.employee.last_name}` : u.email.split('@')[0];
+        const ini = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+        document.getElementById('header-avatar').textContent = ini;
+    });
+
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth()+1;
+
+    const [dashRes, payrollRes, empsRes, deptsRes, leaveRes, jobsRes] = await Promise.all([
+        apiFetch('/reports/dashboard'),
+        apiFetch(`/reports/payroll-summary?year=${y}&month=${m}`),
+        apiFetch('/employees/?limit=500'),
+        apiFetch('/departments/'),
+        apiFetch('/leave/requests?limit=50'),
+        apiFetch('/recruitment/jobs?status=open'),
+    ]);
+
+    const dash = dashRes && dashRes.ok ? await dashRes.json() : {};
+    const pay = payrollRes && payrollRes.ok ? await payrollRes.json() : {};
+    const emps = empsRes && empsRes.ok ? await empsRes.json() : [];
+    const depts = deptsRes && deptsRes.ok ? await deptsRes.json() : [];
+    const leaves = leaveRes && leaveRes.ok ? await leaveRes.json() : [];
+    const jobs = jobsRes && jobsRes.ok ? await jobsRes.json() : [];
+
+    // KPIs
+    const activeEmps = emps.filter(e => e.status === 'active');
+    document.getElementById('rpt-headcount').textContent = emps.length;
+    document.getElementById('rpt-active-pct').textContent = emps.length ? `${Math.round(activeEmps.length/emps.length*100)}% active` : '—';
+    document.getElementById('rpt-payroll').textContent = fmtCurrency(pay.net_pay || 0);
+    document.getElementById('rpt-open-jobs').textContent = Array.isArray(jobs) ? jobs.length : (jobs.total || 0);
+    const pendingLeave = leaves.filter(l => l.status === 'pending');
+    document.getElementById('rpt-pending-leave').textContent = pendingLeave.length;
+
+    // Dept chart
+    const deptMap = Object.fromEntries(depts.map(d=>[d.id, d.name]));
+    const empsByDept = {};
+    emps.forEach(e => { empsByDept[e.department_id] = (empsByDept[e.department_id]||0)+1; });
+    const maxCount = Math.max(1, ...Object.values(empsByDept));
+    document.getElementById('dept-chart').innerHTML = depts.map(d => {
+        const cnt = empsByDept[d.id] || 0;
+        const pct = Math.round(cnt/maxCount*100);
+        return `<div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-on-surface font-medium">${d.name}</span><span class="text-secondary">${cnt} employees</span></div>
+            <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full bar-fill" style="width:${pct}%"></div>
+            </div>
+        </div>`;
+    }).join('') || '<p class="text-sm text-secondary">No departments found.</p>';
+
+    // Emp type chart
+    const typeCount = {};
+    emps.forEach(e => { const t = e.employment_type||'Unknown'; typeCount[t] = (typeCount[t]||0)+1; });
+    const colors = ['bg-primary','bg-blue-400','bg-green-500','bg-amber-500','bg-purple-500'];
+    document.getElementById('emp-type-chart').innerHTML = Object.entries(typeCount).map(([t,cnt],i) => {
+        const pct = Math.round(cnt/emps.length*100);
+        return `<div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-on-surface font-medium capitalize">${t}</span><span class="text-secondary">${cnt} (${pct}%)</span></div>
+            <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full ${colors[i%colors.length]} rounded-full bar-fill" style="width:${pct}%"></div>
+            </div>
+        </div>`;
+    }).join('') || '<p class="text-sm text-secondary">No data.</p>';
+
+    // Leave table
+    const empMap = Object.fromEntries(emps.map(e=>[e.id, `${e.first_name} ${e.last_name}`]));
+    const leaveTypeRes = await apiFetch('/leave/types');
+    const leaveTypes = leaveTypeRes && leaveTypeRes.ok ? await leaveTypeRes.json() : [];
+    const ltMap = Object.fromEntries(leaveTypes.map(lt=>[lt.id, lt.name]));
+    document.getElementById('leave-report-tbody').innerHTML = leaves.slice(0,10).map(l => `
+        <tr class="border-b border-outline-variant/50 hover:bg-surface-container/50">
+            <td class="py-2">${empMap[l.employee_id]||`EMP-${l.employee_id}`}</td>
+            <td class="py-2 text-secondary">${ltMap[l.leave_type_id]||`Type #${l.leave_type_id}`}</td>
+            <td class="py-2 text-secondary">${fmtDate(l.start_date)} – ${fmtDate(l.end_date)}</td>
+            <td class="py-2">${l.days_count || '—'}</td>
+            <td class="py-2">${statusBadge(l.status)}</td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-6 text-center text-secondary">No leave requests.</td></tr>';
+
+    // Payroll summary
+    document.getElementById('payroll-summary-list').innerHTML = `
+        <div class="flex justify-between py-2 border-b border-outline-variant/50"><span class="text-secondary">Gross Salary</span><span class="font-semibold">${fmtCurrency(pay.total_gross||0)}</span></div>
+        <div class="flex justify-between py-2 border-b border-outline-variant/50"><span class="text-secondary">Total Bonuses</span><span class="font-semibold">${fmtCurrency(pay.total_bonuses||0)}</span></div>
+        <div class="flex justify-between py-2 border-b border-outline-variant/50"><span class="text-secondary">Total Tax</span><span class="font-semibold text-error">${fmtCurrency(pay.total_tax||0)}</span></div>
+        <div class="flex justify-between py-2 border-b border-outline-variant/50"><span class="text-secondary">Total Deductions</span><span class="font-semibold text-error">${fmtCurrency(pay.total_deductions||0)}</span></div>
+        <div class="flex justify-between py-2 font-bold"><span>Net Pay</span><span class="text-primary">${fmtCurrency(pay.net_pay||0)}</span></div>
+        <div class="text-xs text-secondary mt-2">Employees paid: ${pay.employee_count||0}</div>`;
+
+    // Recruitment funnel
+    const statuses = ['applied','screening','interview','offer','hired','rejected'];
+    const statusColors = {'applied':'bg-blue-100 text-blue-700','screening':'bg-purple-100 text-purple-700','interview':'bg-amber-100 text-amber-700','offer':'bg-green-100 text-green-700','hired':'bg-green-600 text-white','rejected':'bg-red-100 text-red-700'};
+    const funnelRes = await apiFetch('/recruitment/applications?limit=500');
+    const apps = funnelRes && funnelRes.ok ? await funnelRes.json() : [];
+    const appArr = Array.isArray(apps) ? apps : (apps.applications || []);
+    const byStat = {};
+    statuses.forEach(s => byStat[s] = 0);
+    appArr.forEach(a => { if (byStat.hasOwnProperty(a.status)) byStat[a.status]++; });
+    document.getElementById('recruit-funnel').innerHTML = statuses.map(s => `
+        <div class="text-center p-3 rounded-xl border border-outline-variant ${statusColors[s]||'bg-surface-container text-on-surface'}">
+            <p class="text-2xl font-bold">${byStat[s]}</p>
+            <p class="text-xs capitalize mt-1">${s}</p>
+        </div>`).join('');
+
+    // Notif badge
+    const notifRes = await apiFetch('/notifications/unread-count');
+    if (notifRes && notifRes.ok) {
+        const n = await notifRes.json();
+        if (n.count > 0) document.getElementById('notif-badge').classList.remove('hidden');
+    }
+});
+</script>
+</body></html>

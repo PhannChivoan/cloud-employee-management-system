@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudHRM - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#c5c5d3","surface-dim":"#d8dadc","on-primary":"#ffffff","surface-container-low":"#f2f4f6","on-surface-variant":"#444651","surface":"#f7f9fb","on-background":"#191c1e","surface-container-lowest":"#ffffff","secondary-container":"#d0e1fb","on-surface":"#191c1e","primary":"#00236f","background":"#f7f9fb","primary-container":"#1e3a8a","secondary":"#505f76","surface-container-high":"#e6e8ea","on-secondary":"#ffffff","error-container":"#ffdad6","on-secondary-container":"#54647a","on-error":"#ffffff","surface-container":"#eceef0","error":"#ba1a1a","outline":"#757682","surface-variant":"#e0e3e5","inverse-surface":"#2d3133"}}}}
+</script>
+<style>
+body{font-family:'Inter',sans-serif;background-color:#f7f9fb;}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+.custom-scrollbar::-webkit-scrollbar{width:4px;}
+.custom-scrollbar::-webkit-scrollbar-thumb{background:#c5c5d3;border-radius:10px;}
+</style>
+</head>
+<body class="text-on-surface">
+<aside class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col py-6 z-50">
+<div class="px-6 mb-8"><h1 class="text-xl font-bold text-primary">CloudHRM</h1><p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Suite</p></div>
+<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">health_and_safety</span><span>Benefits</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
+</nav>
+<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary font-semibold" href="/settings"><span class="material-symbols-outlined">settings</span><span>Settings</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
+</div>
+</aside>
+
+<header class="fixed top-0 left-[240px] right-0 h-16 bg-surface border-b border-outline-variant flex items-center justify-between px-6 z-40">
+<h2 class="text-lg font-bold text-primary">Settings</h2>
+<div class="flex items-center gap-3">
+<a href="/notifications" class="relative p-2 text-secondary hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span id="notif-badge" class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full hidden"></span>
+</a>
+<a href="/profile" class="flex items-center gap-2 hover:bg-surface-container rounded-lg px-2 py-1">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm" id="header-avatar">?</div>
+<div class="text-right">
+<p class="text-sm font-semibold text-on-surface" data-user-name>—</p>
+<p class="text-[10px] text-secondary" data-user-role>—</p>
+</div>
+</a>
+</div>
+</header>
+
+<main class="ml-[240px] mt-16 p-6 min-h-screen">
+<div class="max-w-3xl mx-auto space-y-6">
+
+<!-- Leave Types Management -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-bold text-on-surface">Leave Types</h3>
+<button onclick="showAddLeaveType()" class="flex items-center gap-2 text-sm text-primary font-semibold hover:underline">
+<span class="material-symbols-outlined text-base">add</span> Add Type
+</button>
+</div>
+<div id="add-leave-type-form" class="hidden mb-4 p-3 bg-surface-container-low rounded-lg">
+<form id="leave-type-form" class="flex gap-3 items-end">
+<div class="flex-1">
+<label for="lt-name" class="block text-xs font-semibold text-secondary mb-1">Name</label>
+<input id="lt-name" name="name" required placeholder="e.g. Maternity Leave" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div class="w-24">
+<label for="lt-max-days" class="block text-xs font-semibold text-secondary mb-1">Days/Year</label>
+<input id="lt-max-days" name="max_days" type="number" min="0" required placeholder="14" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<button type="submit" class="bg-primary text-white rounded-lg px-4 py-2 text-sm font-semibold hover:opacity-90">Save</button>
+<button type="button" onclick="hideAddLeaveType()" class="border border-outline-variant rounded-lg px-3 py-2 text-sm text-secondary">Cancel</button>
+</form>
+</div>
+<div id="leave-types-list" class="space-y-2">
+<div class="animate-pulse h-10 bg-surface-container rounded"/>
+<div class="animate-pulse h-10 bg-surface-container rounded"/>
+</div>
+</div>
+
+<!-- Payroll Settings -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold text-on-surface mb-4">Payroll Configuration</h3>
+<form id="payroll-settings-form" class="grid grid-cols-2 gap-4">
+<div>
+<label for="ps-tax-rate" class="block text-xs font-semibold text-secondary mb-1">Tax Rate (%)</label>
+<input id="ps-tax-rate" name="tax_rate" type="number" step="0.01" min="0" max="100" placeholder="15.00" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label for="ps-pay-freq" class="block text-xs font-semibold text-secondary mb-1">Pay Frequency</label>
+<select id="ps-pay-freq" name="pay_frequency" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+<option value="monthly">Monthly</option>
+<option value="biweekly">Bi-weekly</option>
+<option value="weekly">Weekly</option>
+</select>
+</div>
+<div>
+<label for="ps-currency" class="block text-xs font-semibold text-secondary mb-1">Currency</label>
+<select id="ps-currency" name="currency" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+<option value="USD">USD — US Dollar</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option>
+<option value="KHR">KHR — Cambodian Riel</option>
+</select>
+</div>
+<div>
+<label for="ps-pension-rate" class="block text-xs font-semibold text-secondary mb-1">Pension Rate (%)</label>
+<input id="ps-pension-rate" name="pension_rate" type="number" step="0.01" min="0" max="100" placeholder="5.00" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div class="col-span-2">
+<button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save Settings</button>
+</div>
+</form>
+</div>
+
+<!-- Attendance Settings -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="text-base font-bold text-on-surface mb-4">Attendance & Work Hours</h3>
+<form id="attendance-settings-form" class="grid grid-cols-2 gap-4">
+<div>
+<label for="att-work-start" class="block text-xs font-semibold text-secondary mb-1">Work Start Time</label>
+<input id="att-work-start" name="work_start" type="time" value="08:00" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label for="att-work-end" class="block text-xs font-semibold text-secondary mb-1">Work End Time</label>
+<input id="att-work-end" name="work_end" type="time" value="17:00" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label for="att-late-threshold" class="block text-xs font-semibold text-secondary mb-1">Late Threshold (minutes)</label>
+<input id="att-late-threshold" name="late_threshold" type="number" min="0" value="15" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label for="att-work-days" class="block text-xs font-semibold text-secondary mb-1">Work Days per Week</label>
+<input id="att-work-days" name="work_days" type="number" min="1" max="7" value="5" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div class="col-span-2">
+<button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save Settings</button>
+</div>
+</form>
+</div>
+
+<!-- User Management (Admin only) -->
+<div class="bg-white border border-outline-variant rounded-xl p-6" id="user-mgmt-section">
+<h3 class="text-base font-bold text-on-surface mb-4">User Accounts</h3>
+<table class="w-full text-sm">
+<thead class="text-xs text-secondary uppercase border-b border-outline-variant">
+<tr>
+<th class="text-left py-2">Email</th>
+<th class="text-left py-2">Role</th>
+<th class="text-left py-2">Linked Employee</th>
+<th class="text-left py-2">Actions</th>
+</tr>
+</thead>
+<tbody id="users-tbody">
+<tr><td colspan="4" class="py-6 text-center text-secondary">Loading…</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</main>
+
+<script src="/static/js/app.js"></script>
+<script>
+function showAddLeaveType() { document.getElementById('add-leave-type-form').classList.remove('hidden'); }
+function hideAddLeaveType() { document.getElementById('add-leave-type-form').classList.add('hidden'); }
+
+document.addEventListener('DOMContentLoaded', async () => {
+    authGuard();
+    initNav();
+    loadCurrentUser().then(u => {
+        if (!u) return;
+        const name = u.employee ? `${u.employee.first_name} ${u.employee.last_name}` : u.email.split('@')[0];
+        document.getElementById('header-avatar').textContent = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+        if (u.role !== 'admin' && u.role !== 'hr') document.getElementById('user-mgmt-section').classList.add('hidden');
+    });
+
+    // Leave types
+    await loadLeaveTypes();
+
+    document.getElementById('leave-type-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/leave/types', { method: 'POST', body: JSON.stringify({ name: fd.get('name'), max_days_per_year: Number.parseInt(fd.get('max_days'), 10), is_paid: true }) });
+        if (res && res.ok) { showToast('Leave type added!'); hideAddLeaveType(); e.target.reset(); await loadLeaveTypes(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed.', 'error'); }
+    });
+
+    // Payroll settings
+    const settingsRes = await apiFetch('/settings/');
+    if (settingsRes && settingsRes.ok) {
+        const s = await settingsRes.json();
+        if (s.tax_rate !== undefined) document.querySelector('[name=tax_rate]').value = s.tax_rate;
+        if (s.pay_frequency) document.querySelector('[name=pay_frequency]').value = s.pay_frequency;
+        if (s.currency) document.querySelector('[name=currency]').value = s.currency;
+        if (s.pension_rate !== undefined) document.querySelector('[name=pension_rate]').value = s.pension_rate;
+        if (s.work_start) document.querySelector('[name=work_start]').value = s.work_start;
+        if (s.work_end) document.querySelector('[name=work_end]').value = s.work_end;
+        if (s.late_threshold !== undefined) document.querySelector('[name=late_threshold]').value = s.late_threshold;
+        if (s.work_days !== undefined) document.querySelector('[name=work_days]').value = s.work_days;
+    }
+
+    document.getElementById('payroll-settings-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/settings/', { method: 'PUT', body: JSON.stringify({ tax_rate: Number.parseFloat(fd.get('tax_rate') || 0), pay_frequency: fd.get('pay_frequency'), currency: fd.get('currency'), pension_rate: Number.parseFloat(fd.get('pension_rate') || 0) }) });
+        if (res && res.ok) showToast('Payroll settings saved!');
+        else showToast('Failed to save.', 'error');
+    });
+
+    document.getElementById('attendance-settings-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/settings/', { method: 'PUT', body: JSON.stringify({ work_start: fd.get('work_start'), work_end: fd.get('work_end'), late_threshold: Number.parseInt(fd.get('late_threshold') || 15, 10), work_days: Number.parseInt(fd.get('work_days') || 5, 10) }) });
+        if (res && res.ok) showToast('Attendance settings saved!');
+        else showToast('Failed to save.', 'error');
+    });
+
+    // Users
+    const usersRes = await apiFetch('/auth/users');
+    if (usersRes && usersRes.ok) {
+        const users = await usersRes.json();
+        const empRes = await apiFetch('/employees/?limit=500');
+        const emps = empRes && empRes.ok ? await empRes.json() : [];
+        const empMap = Object.fromEntries(emps.map(e=>[e.user_id||e.id, `${e.first_name} ${e.last_name}`]));
+        document.getElementById('users-tbody').innerHTML = users.map(u => `
+            <tr class="border-b border-outline-variant/50 hover:bg-surface-container/30">
+                <td class="py-2 font-medium">${u.email}</td>
+                <td class="py-2"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary capitalize">${u.role}</span></td>
+                <td class="py-2 text-secondary">${empMap[u.id] || '—'}</td>
+                <td class="py-2">
+                    <select onchange="changeRole(${u.id}, this.value)" class="border border-outline-variant rounded px-2 py-1 text-xs focus:outline-none">
+                        <option value="">Change role…</option>
+                        <option value="admin">Admin</option>
+                        <option value="hr">HR</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </td>
+            </tr>`).join('') || '<tr><td colspan="4" class="py-6 text-center text-secondary">No users found.</td></tr>';
+    } else {
+        document.getElementById('users-tbody').innerHTML = '<tr><td colspan="4" class="py-4 text-center text-secondary text-xs">Requires admin access.</td></tr>';
+    }
+
+    const notifRes = await apiFetch('/notifications/unread-count');
+    if (notifRes && notifRes.ok) { const n = await notifRes.json(); if (n.count>0) document.getElementById('notif-badge').classList.remove('hidden'); }
+});
+
+async function loadLeaveTypes() {
+    const res = await apiFetch('/leave/types');
+    const types = res && res.ok ? await res.json() : [];
+    document.getElementById('leave-types-list').innerHTML = types.length ? types.map(t => `
+        <div class="flex items-center justify-between px-3 py-2 bg-surface-container-low rounded-lg">
+            <div>
+                <span class="text-sm font-medium text-on-surface">${t.name}</span>
+                <span class="text-xs text-secondary ml-2">${t.max_days_per_year || '—'} days/year</span>
+                <span class="ml-2 text-xs ${t.is_paid ? 'text-green-600' : 'text-secondary'}">${t.is_paid ? 'Paid' : 'Unpaid'}</span>
+            </div>
+            <button onclick="deleteLeaveType(${t.id})" class="text-error hover:bg-error-container/30 rounded p-1"><span class="material-symbols-outlined text-base">delete</span></button>
+        </div>`).join('')
+        : '<p class="text-sm text-secondary text-center py-4">No leave types configured.</p>';
+}
+
+async function deleteLeaveType(id) {
+    if (!confirm('Delete this leave type?')) return;
+    const res = await apiFetch(`/leave/types/${id}`, { method: 'DELETE' });
+    if (res && res.ok) { showToast('Leave type deleted.'); await loadLeaveTypes(); }
+    else showToast('Delete failed.', 'error');
+}
+
+async function changeRole(userId, role) {
+    if (!role) return;
+    const res = await apiFetch(`/auth/users/${userId}`, { method: 'PUT', body: JSON.stringify({ role }) });
+    if (res && res.ok) showToast('Role updated!');
+    else showToast('Failed to update role.', 'error');
+}
+</script>
+</body></html>

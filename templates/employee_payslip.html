@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payslip Detail - CloudHRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "on-primary-container": "#90a8ff",
+                        "on-tertiary-container": "#f39461",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary": "#4b1c00",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#6e2c00",
+                        "outline": "#757682",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1e3a8a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-tint": "#4059aa",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#00236f",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary-fixed-variant": "#264191",
+                        "tertiary-fixed": "#ffdbcb",
+                        "secondary-fixed": "#d3e4fe",
+                        "outline-variant": "#c5c5d3",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "on-surface-variant": "#444651",
+                        "on-secondary-fixed-variant": "#38485d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "header-height": "64px",
+                        "gutter": "24px",
+                        "cell-padding-y": "12px",
+                        "cell-padding-x": "16px",
+                        "container-max": "1440px",
+                        "sidebar-width": "240px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .payslip-shadow {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-area { 
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            body { background: white; }
+        }
+    
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c5d3; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-secondary-container">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-outline-variant bg-surface flex flex-col py-gutter no-print">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">CloudHRM</h1>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Suite</p>
+</div>
+<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
+</nav>
+<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-header-height w-[calc(100%-240px)] ml-sidebar-width bg-surface border-b border-outline-variant z-40 flex items-center justify-between px-gutter no-print">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-2 text-secondary text-label-md font-label-md">
+<span>Payroll</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">October 2023 Payslip</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant">
+<div class="text-right">
+<p data-user-name class="text-body-sm font-bold text-on-surface">John Doe</p>
+<p class="text-[10px] text-secondary font-bold uppercase tracking-tighter">Admin Access</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a corporate executive for a profile avatar, set against a neutral, high-key gray background. The lighting is soft and directional, emphasizing clear facial features. The style is clean, modern, and trustworthy, fitting for an enterprise software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtipaMqLFXphXGnObPGJm1XfqGoR1Yz2cUA27aC9OUqQ5qryHxUxSn2g1ElMj9w6gmGqxYq2iTZnpv2JEpY8xsJJZ5kJNuvmkmck1y2Cd6_JS1JcsA7q6C6LwcuJWbJr7FMBlTzNMAsOw8P6hPcHVOFoonsfaZnE4_Nsw6-EmZIv6pon2NPfgQd5ojYo2DqqOmVRU4_z0Kh7iynVQcUmoP8meQlTXh_aiZiB4ww0VtDSqozigiindFx1tniNIV9UvDxFTBecLnieM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-header-height ml-sidebar-width w-[calc(100%-240px)] min-h-screen p-gutter bg-surface-container-low flex flex-col items-center">
+<!-- Action Header -->
+<div class="w-full max-w-[850px] flex justify-between items-center mb-6 no-print">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Employee Payslip</h2>
+<p class="text-secondary font-body-sm">Detailed breakdown for pay period ending Oct 31, 2023</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md hover:bg-surface-container transition-all cursor-pointer" onclick="window.print()">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                    Print Payslip
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Download PDF
+                </button>
+</div>
+</div>
+<!-- The Payslip (Printable Document Card) -->
+<div class="print-area w-full max-w-[850px] bg-surface-container-lowest payslip-shadow border border-outline-variant p-10 mb-12">
+<!-- Payslip Header -->
+<div class="flex justify-between items-start border-b-2 border-primary pb-8 mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">CloudHRM</h3>
+<p class="text-secondary font-body-sm">Enterprise Financial Solutions Inc.</p>
+<p class="text-secondary font-body-sm">100 Innovation Way, Silicon Valley, CA</p>
+</div>
+<div class="text-right">
+<div class="bg-primary-container text-on-primary px-3 py-1 mb-4 inline-block font-bold text-label-md tracking-widest uppercase">
+                        Official Payslip
+                    </div>
+<p class="text-secondary font-label-md text-label-md">PERIOD: <span id="ps-period" class="text-on-surface font-bold ml-2">—</span></p>
+<p class="text-secondary font-label-md text-label-md">DATE: <span id="ps-date" class="text-on-surface font-bold ml-2">—</span></p>
+</div>
+</div>
+<!-- Employee Info Grid -->
+<div class="grid grid-cols-2 gap-8 mb-10 bg-surface-container-low p-6 border border-outline-variant">
+<div>
+<p class="text-secondary text-label-sm font-label-sm uppercase tracking-wider mb-1">Employee Details</p>
+<p id="ps-emp-name" class="font-headline-sm text-headline-sm text-on-surface">—</p>
+<p id="ps-emp-id" class="text-primary font-bold">—</p>
+<p id="ps-emp-title" class="text-secondary font-body-sm mt-1">—</p>
+</div>
+<div class="text-right">
+<p class="text-secondary text-label-sm font-label-sm uppercase tracking-wider mb-1">Tax Information</p>
+<p class="text-on-surface font-body-md">Tax Code: <span class="font-bold">1257L</span></p>
+<p class="text-on-surface font-body-md">NI Number: <span class="font-bold">QQ 12 34 56 C</span></p>
+<p class="text-on-surface font-body-md">SSN: <span class="font-bold">***-**-4921</span></p>
+</div>
+</div>
+<!-- Earnings & Deductions -->
+<div class="flex flex-col lg:flex-row gap-12 mb-10">
+<!-- Earnings Table -->
+<div class="flex-1">
+<h4 class="text-label-md font-label-md uppercase tracking-widest text-primary border-b border-outline-variant pb-2 mb-4">Earnings</h4>
+<table class="w-full text-body-sm">
+<tbody><tr class="border-b border-surface-container-high">
+<td class="py-cell-padding-y text-on-surface">Base Salary</td>
+<td id="ps-basic" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+</tr>
+<tr class="border-b border-surface-container-high">
+<td class="py-cell-padding-y text-on-surface">Bonuses</td>
+<td id="ps-bonuses" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+</tr>
+<tr class="border-b border-surface-container-high">
+<td class="py-cell-padding-y text-on-surface">Allowances</td>
+<td id="ps-allowances" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+</tr>
+<tr class="bg-surface-container-low font-bold">
+<td class="px-3 py-3 text-primary">Total Earnings</td>
+<td id="ps-gross" class="px-3 py-3 text-right text-primary">—</td>
+</tr>
+</tbody></table>
+</div>
+<!-- Deductions Table -->
+<div class="flex-1">
+<h4 class="text-label-md font-label-md uppercase tracking-widest text-error border-b border-outline-variant pb-2 mb-4">Deductions</h4>
+<table class="w-full text-body-sm">
+<tbody><tr class="border-b border-surface-container-high">
+<td class="py-cell-padding-y text-on-surface">Income Tax (PAYE)</td>
+<td id="ps-tax" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+</tr>
+<tr class="border-b border-surface-container-high">
+<td class="py-cell-padding-y text-on-surface">Other Deductions</td>
+<td id="ps-deductions" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+</tr>
+<tr class="bg-surface-container-low font-bold">
+<td class="px-3 py-3 text-error">Total Deductions</td>
+<td id="ps-total-ded" class="px-3 py-3 text-right text-error">—</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<!-- Net Pay Summary Box -->
+<div class="bg-primary text-on-primary p-8 flex flex-col md:flex-row justify-between items-center rounded-lg shadow-lg">
+<div class="mb-4 md:mb-0">
+<p class="text-on-primary-container font-label-md text-label-md uppercase tracking-widest mb-1">Take Home Pay</p>
+<h2 id="ps-net" class="font-headline-lg text-[48px] leading-tight">Net Pay: —</h2>
+</div>
+<div class="text-center md:text-right border-t md:border-t-0 md:border-l border-on-primary/20 pt-4 md:pt-0 md:pl-8">
+<p class="text-body-sm opacity-80 italic mb-2">Seven Thousand, Seven Hundred and Ten Dollars Only</p>
+<div class="flex items-center justify-center md:justify-end gap-2 text-on-primary-container">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-bold text-label-md uppercase">Transaction Validated</span>
+</div>
+</div>
+</div>
+<!-- Footer / Payment Info -->
+<div class="mt-12 pt-8 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<h5 class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-3">Bank Details</h5>
+<p class="font-bold text-on-surface">Direct Deposit</p>
+<p id="ps-bank-name" class="text-on-surface-variant font-body-sm">—</p>
+<p class="text-on-surface-variant font-body-sm">Method: Bank Transfer</p>
+</div>
+<div>
+<h5 class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-3">YTD Summary</h5>
+<p class="text-on-surface font-body-sm">Gross YTD: <span id="ps-ytd-gross" class="font-bold">—</span></p>
+<p class="text-on-surface font-body-sm">Tax YTD: <span id="ps-ytd-tax" class="font-bold">—</span></p>
+<p class="text-on-surface font-body-sm">Net YTD: <span id="ps-ytd-net" class="font-bold">—</span></p>
+</div>
+<div class="flex flex-col items-end justify-end">
+<div class="w-32 h-16 border-b border-secondary mb-1"></div>
+<p class="text-[10px] text-secondary uppercase tracking-tighter">Authorized Signature</p>
+</div>
+</div>
+<!-- Confidential Notice -->
+<div class="mt-12 text-center">
+<p class="text-[10px] text-outline uppercase tracking-widest">Confidential Document • Generated by CloudHRM Automation • Oct 2023</p>
+</div>
+</div>
+<!-- Supportive Info Section (Non-Printable) -->
+<div class="w-full max-w-[850px] grid grid-cols-1 md:grid-cols-2 gap-6 no-print mb-20">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Pay Comparison</p>
+<p class="text-body-sm text-secondary">vs. Previous Month (Sept)</p>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant">Your net pay has increased by <span class="text-on-tertiary-fixed-variant font-bold">4.2%</span> due to 12.5 additional overtime hours clocked this period.</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Pension Health</p>
+<p class="text-body-sm text-secondary">Retirement Fund Balance</p>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<p id="ps-pension-total" class="text-headline-sm font-headline-sm text-primary">—</p>
+<p id="ps-pension-this" class="text-label-sm font-label-sm text-secondary">—</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Log interaction
+            console.log("CloudHRM Payslip Viewer Initialized");
+            
+            // Subtle fade-in for the payslip
+            const payslip = document.querySelector('.print-area');
+            payslip.style.opacity = '0';
+            payslip.style.transform = 'translateY(20px)';
+            payslip.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            
+            setTimeout(() => {
+                payslip.style.opacity = '1';
+                payslip.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+<script src="/static/js/app.js"></script>
+<script>
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+document.addEventListener('DOMContentLoaded', async () => {
+    authGuard();
+    initNav();
+    loadCurrentUser();
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+
+    // Get employee ID: from URL param or current user
+    const params = new URLSearchParams(location.search);
+    let empId = params.get('emp');
+    if (!empId) {
+        const meRes = await apiFetch('/auth/me');
+        if (meRes && meRes.ok) {
+            const me = await meRes.json();
+            empId = me.employee?.id;
+        }
+    }
+    if (!empId) {
+        document.getElementById('ps-emp-name').textContent = 'No employee profile found.';
+        return;
+    }
+
+    const [slipRes, empRes, allSlipsRes] = await Promise.all([
+        apiFetch(`/payroll/payslip/${empId}/${year}/${month}`),
+        apiFetch(`/employees/${empId}`),
+        apiFetch(`/payroll/records?employee_id=${empId}`),
+    ]);
+
+    // Employee info
+    if (empRes && empRes.ok) {
+        const emp = await empRes.json();
+        document.getElementById('ps-emp-name').textContent = `${emp.first_name} ${emp.last_name}`;
+        document.getElementById('ps-emp-id').textContent = `EMP-${String(emp.id).padStart(4,'0')}`;
+        document.getElementById('ps-emp-title').textContent = emp.job_title || '—';
+    }
+
+    // Period
+    document.getElementById('ps-period').textContent = `${MONTHS_LONG[month-1].toUpperCase()} ${year}`;
+    document.getElementById('ps-date').textContent = now.toLocaleDateString('en-US', { month:'short', day:'2-digit', year:'numeric' }).toUpperCase();
+
+    // YTD from all records
+    if (allSlipsRes && allSlipsRes.ok) {
+        const allRecs = await allSlipsRes.json();
+        const ytdGross = allRecs.reduce((s,r) => s + (r.basic_salary||0) + (r.bonuses||0) + (r.allowances||0), 0);
+        const ytdTax = allRecs.reduce((s,r) => s + (r.tax||0), 0);
+        const ytdNet = allRecs.reduce((s,r) => s + (r.net_salary||0), 0);
+        document.getElementById('ps-ytd-gross').textContent = fmtCurrency(ytdGross);
+        document.getElementById('ps-ytd-tax').textContent = fmtCurrency(ytdTax);
+        document.getElementById('ps-ytd-net').textContent = fmtCurrency(ytdNet);
+    }
+
+    // Current payslip
+    if (!slipRes || !slipRes.ok) {
+        document.getElementById('ps-net').textContent = 'Net Pay: No data for this period';
+        document.getElementById('ps-bank-name').textContent = 'Run payroll to generate payslip';
+        return;
+    }
+    const slip = await slipRes.json();
+    document.getElementById('ps-basic').textContent = fmtCurrency(slip.basic_salary || 0);
+    document.getElementById('ps-bonuses').textContent = fmtCurrency(slip.bonuses || 0);
+    document.getElementById('ps-allowances').textContent = fmtCurrency(slip.allowances || 0);
+    const grossTotal = (slip.basic_salary||0) + (slip.bonuses||0) + (slip.allowances||0);
+    document.getElementById('ps-gross').textContent = fmtCurrency(grossTotal);
+    document.getElementById('ps-tax').textContent = `(${fmtCurrency(slip.tax || 0)})`;
+    document.getElementById('ps-deductions').textContent = `(${fmtCurrency(slip.deductions || 0)})`;
+    document.getElementById('ps-total-ded').textContent = `(${fmtCurrency((slip.tax||0) + (slip.deductions||0))})`;
+    document.getElementById('ps-net').textContent = `Net Pay: ${fmtCurrency(slip.net_salary || 0)}`;
+    document.getElementById('ps-bank-name').textContent = slip.status === 'paid' ? 'Payment processed' : 'Pending payment';
+    document.getElementById('ps-pension-this').textContent = `+ ${fmtCurrency(slip.deductions || 0)} this month`;
+    document.getElementById('ps-pension-total').textContent = fmtCurrency(slip.net_salary || 0);
+});
+</script>
+</body></html>

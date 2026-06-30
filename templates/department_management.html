@@ -1,0 +1,652 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Departments | CloudHRM Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .sidebar-active-indicator {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #00236f;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-surface-variant": "#444651",
+                      "on-secondary-container": "#54647a",
+                      "tertiary-container": "#6e2c00",
+                      "on-surface": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-dim": "#d8dadc",
+                      "secondary": "#505f76",
+                      "on-primary-fixed": "#00164e",
+                      "on-primary": "#ffffff",
+                      "outline": "#757682",
+                      "on-tertiary-fixed": "#341100",
+                      "inverse-primary": "#b6c4ff",
+                      "on-primary-fixed-variant": "#264191",
+                      "tertiary": "#4b1c00",
+                      "surface-container-low": "#f2f4f6",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "inverse-surface": "#2d3133",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "primary-fixed": "#dce1ff",
+                      "primary": "#00236f",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-bright": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "tertiary-fixed": "#ffdbcb",
+                      "secondary-container": "#d0e1fb",
+                      "on-tertiary-container": "#f39461",
+                      "on-error": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "secondary-fixed": "#d3e4fe",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#773205",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#1e3a8a",
+                      "outline-variant": "#c5c5d3",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "surface-tint": "#4059aa",
+                      "on-primary-container": "#90a8ff",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "surface-container": "#eceef0",
+                      "background": "#f7f9fb",
+                      "on-background": "#191c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "header-height": "64px",
+                      "container-max": "1440px",
+                      "gutter": "24px",
+                      "cell-padding-x": "16px",
+                      "sidebar-width": "240px",
+                      "cell-padding-y": "12px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface">
+<!-- Fixed SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col h-full py-gutter z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">CloudHRM</h1>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold opacity-60">Enterprise Suite</p>
+</div>
+<nav class="flex-1 overflow-y-auto px-2 space-y-1 custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">group</span><span>Directory</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">corporate_fare</span><span>Departments</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">person_add</span><span>Onboarding</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">calendar_today</span><span>Attendance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">event_busy</span><span>Leave</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">payments</span><span>Payroll</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">trending_up</span><span>Performance</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">work</span><span>Recruitment</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">school</span><span>Training</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">account_tree</span><span>Org Chart</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">description</span><span>Documents</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
+</nav>
+<div class="px-2 mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span>Support</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-error hover:bg-error-container/20 transition-colors" href="#"><span class="material-symbols-outlined">logout</span><span>Sign Out</span></a>
+</div>
+</aside>
+<!-- Fixed TopNavBar -->
+<header class="fixed top-0 right-0 h-header-height z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-gutter w-[calc(100%-240px)] ml-sidebar-width">
+<div class="flex items-center gap-4">
+<div class="relative w-96">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 text-body-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Search departments, leaders, or files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-outline hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-outline hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p data-user-name class="font-label-md text-label-md text-on-surface">John Doe</p>
+<p data-user-role class="text-[10px] text-secondary">HR Administrator</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden group-hover:ring-4 group-hover:ring-primary/10 transition-all">
+<img class="w-full h-full object-cover" data-alt="Professional corporate headshot of a middle-aged male executive with short brown hair, wearing a navy blue blazer and white shirt, looking confident against a soft-focus office background with blue accent lighting, high-quality professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM-EwjxDLvzQ93mQSxhvPSxy2ftZK6fzXDfwr6l6LAFOvuubMHn3p4HOyJGvHFmVgEVmXAQoenmhArX1z_K0zLhAhM5caXlCK0kK_Opjxl3PGdwcnN95KQRYy2Wm_LzPEmbA2Rmc8iruCm51PlrHYTC_y3xuSB--1SWyoT5kTedxnmCFO-VKlk_VS2G6nX9yk8WgwrGqTB1RWB5n5vUonESY63RpxE8U4mOSlULSK1p5VAcN4NzH--b6BCpeNAdSJiUkRqcIv_UUM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-sidebar-width pt-header-height min-h-screen">
+<div class="p-gutter max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Departments</h2>
+<nav class="flex items-center gap-2 mt-1">
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary" href="#">Directory</a>
+<span class="material-symbols-outlined text-[14px] text-outline" data-icon="chevron_right">chevron_right</span>
+<span class="text-label-sm font-label-sm text-primary">Department Management</span>
+</nav>
+</div>
+<button onclick="openModal('modal-add-dept')" class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                    Add Department
+                </button>
+</div>
+<!-- Stats Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/10 text-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]" data-icon="domain">domain</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Total Departments</p>
+<p id="kpi-dept-count" class="text-headline-sm font-headline-sm text-on-surface">—</p>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/20 text-on-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]" data-icon="groups">groups</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Total Headcount</p>
+<p id="kpi-dept-headcount" class="text-headline-sm font-headline-sm text-on-surface">—</p>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-fixed/30 text-on-tertiary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]" data-icon="assignment_ind">assignment_ind</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Open Positions</p>
+<p id="kpi-dept-open" class="text-headline-sm font-headline-sm text-on-surface">—</p>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
+<div class="w-12 h-12 bg-green-50 text-green-700 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Budget Utilization</p>
+<p class="text-headline-sm font-headline-sm text-on-surface">84.2%</p>
+</div>
+</div>
+</div>
+<!-- Dashboard Layout (Bento Style) -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Table Section -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Department Overview</h3>
+<div class="flex items-center gap-3">
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant">Department Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant">Lead</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant text-center">Headcount</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant">Budget Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="dept-tbody" class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Product Development</span>
+<span class="text-label-sm text-secondary">R&amp;D, Design, Engineering</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a woman in her 30s with blonde hair, wearing a stylish gray blazer and glasses, looking friendly and capable in a modern workspace setting with blue-toned lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4nwUUDLJIS-wPoTzjvOqQ-iw2uAFAHCeCRnLY4KUqzs8pG5MCsZPagt-ZJ2ssIn9Z42NIqHSZNr8v7zvpa-8WTyML8dr-SW_6YtjDaWf6tM2ypBb7Wf5ro-WYlcdVz7-NGylSS48LeQWhT80Z5cExUGpF8dYNwz8tiX8Ezfpda7FYXEfM0-MnOwppz3c8nkO9_3zW_ug2jfxlI6cY4VW55ddfGVa7heVL9srvpIh-pefIMop8UuBDIu2OFAe8oOymCcPfhimZ3W4"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Sarah Mitchell</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">342</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">On Track</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Global Marketing</span>
+<span class="text-label-sm text-secondary">Branding, Digital, PR</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a man with short black hair and a beard, wearing a crisp white dress shirt and dark blue tie, smiling warmly against a professional office backdrop with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0W5kAgYHXl9mgcBmj170ivtxA3K-bpAb--NCgBiGgSj4ccHkQqjZndLjgbL8h1zTwceg5et-btkCkglB_8oQIwQzq46EzuejHlXdhxZyELDWAjZiIwmfphEYC8R3lprd9Fj0r343PfGVxOa5BUeYI5VyPLo85PwWNQMGe25OVClNmDlGNNiPH-Mq5qES--hKF0wuWsIDLISzOeo71jPOu7PbjOIhC9z8c5UvivgJsYoF8JNgRWN4ztPfwsuv-4iums9pVqAITTyc"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Michael Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">156</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200">Over Budget</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Customer Success</span>
+<span class="text-label-sm text-secondary">Support, Implementation</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a woman with dark curly hair, wearing a smart navy blue dress, looking directly at the camera with a confident expression in a bright, modern corporate environment with clean white and blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8oV01x5ZvRBQbu4WMpOUePpvngNAsWcPQCfqfwTTf-K1MQu0qeaU_RGnNx0a13L4VnfxuyKDUHy2oDBtcUB00CmA4eWoBZ0p7hZMaFOSXq3PraGQoRkH6J8imEZG_Kjwk_O0e1MQXeeBwcGUQmT74ATavgvnaKYO96Ht3UQdImUTKhQaKqCiHXlNPthY6mttIoCyIwqc2FfgNC-1hGFhZERyxORwPolV6hJI0P-xJEcLZQwmo7gDbz6LgdGW0_Ie_IYXzZ6r4GKU"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Elena Rodriguez</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">210</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">On Track</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Sales &amp; Operations</span>
+<span class="text-label-sm text-secondary">North America, EMEA</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a distinguished middle-aged man with salt-and-pepper hair, wearing a tailored charcoal suit and a light blue shirt, looking trustworthy and professional in a well-lit office with a blurred skyscraper background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC500dosjHgzBBusR6RkCz6lr4yz3OlZ5EvxMpL_E1ADXCEi7XQXv6zJYuc7bjLLKufcYFmdPTQwjBWfGHjPVJ82vASiyyv9PlxfsQ0VTE5wi_0ICU2eT-iUAKJyX_6X3AaiXQ4vAsu2ZjdloFb4pptAC0o1XGrLOXyVRguRuMPMZx5TMsE_XbmXDn7qPOJmhN2lKMAEIgJ8XNW_WAIBtXXusNQLtBXYZGthaW3thWysUeD5q_SK0_z8Bv0tLI1Wi_4Oq4mBNs7w3E"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface">David Wilson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">428</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-50 text-orange-700 border border-orange-200">Warning</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors group border-b-0">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Finance &amp; Legal</span>
+<span class="text-label-sm text-secondary">Corporate Audit</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young man with a focused expression, wearing a slim-fit navy blazer and a button-down shirt, set against a modern office with sleek glass partitions and soft cool-toned lighting, conveying expertise and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHA3f5NrZ4lVxB7Eib9mpgyP0ZIScmncfaYZIpbqnkCRpUE-kQ88ZLFdjYLZ9EfBn8rfFOAsvSZfFlZ6h7CwZChXlv9dMq0a3TMG6k4mgANZc7D5uMR58Tp7ScykfNczUoWyWe6KLOZ5r3oV2GQSgwm6hR0TGSTRAWyF2vZCbr0eJgvdz6QNFRj4IS7TFQ0D52UEc-BBYyi18QhODolyJwGtiNZrrjb6DWLGNcMnjHsWK-_WCP_OuyrlP2o2Ewti7pRDHUGWbxkaU"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface">James Thorne</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">46</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">On Track</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between">
+<span id="dept-count-label" class="text-body-sm text-secondary">Showing 0 departments</span>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Department Insights Side Column -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Insight Card 1: Headcount Distribution -->
+<div class="bg-white border border-outline-variant rounded-lg p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Headcount Dist.</h3>
+<span class="material-symbols-outlined text-outline" data-icon="info">info</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Sales &amp; Ops</span>
+<span class="text-secondary">33.3%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[33.3%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Prod Development</span>
+<span class="text-secondary">26.6%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-[#3b82f6] w-[26.6%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Cust Success</span>
+<span class="text-secondary">16.3%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-[#93c5fd] w-[16.3%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Marketing</span>
+<span class="text-secondary">12.1%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-[#dbeafe] w-[12.1%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Others</span>
+<span class="text-secondary">11.7%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[11.7%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary/5 transition-all">
+                            Full Distribution Report
+                        </button>
+</div>
+<!-- Insight Card 2: Growth Trend Visualization -->
+<div class="bg-white border border-outline-variant rounded-lg p-6 relative overflow-hidden h-64">
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Hiring Trends</h3>
+<p class="text-label-sm font-label-sm text-secondary mb-4">+12% from last quarter</p>
+</div>
+<!-- Mini Chart Visualization using pure CSS/Tailwind -->
+<div class="absolute bottom-0 left-0 right-0 h-40 flex items-end px-4 gap-2">
+<div class="flex-1 bg-primary-container/20 rounded-t h-[30%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[45%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[35%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[60%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary-container/20 rounded-t h-[55%] hover:bg-primary/40 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t h-[75%] hover:bg-primary/60 transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary rounded-t h-[90%] hover:bg-primary-container transition-all cursor-pointer"></div>
+</div>
+</div>
+<!-- Budget Warning Section -->
+<div class="bg-red-50 border border-red-200 rounded-lg p-5">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-red-600" data-icon="warning">warning</span>
+<div>
+<h4 class="font-label-md text-label-md text-red-800">Budget Threshold Warning</h4>
+<p class="text-body-sm text-red-700 mt-1">Marketing department has exceeded its allocated quarterly budget by 12.4%.</p>
+<button class="mt-3 text-label-sm font-bold text-red-800 underline uppercase tracking-tighter">Review Details</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="/static/js/app.js"></script>
+<script>
+async function loadDepartments() {
+    const [deptRes, empRes, jobRes] = await Promise.all([
+        apiFetch('/departments/'),
+        apiFetch('/employees/?limit=500'),
+        apiFetch('/recruitment/jobs?status=open'),
+    ]);
+
+    let empsByDept = {};
+    if (empRes && empRes.ok) {
+        const emps = await empRes.json();
+        emps.forEach(e => {
+            if (e.department_id) empsByDept[e.department_id] = (empsByDept[e.department_id] || 0) + 1;
+        });
+        const total = emps.length;
+        document.getElementById('kpi-dept-headcount').textContent = total.toLocaleString();
+    }
+    if (jobRes && jobRes.ok) {
+        const jobs = await jobRes.json();
+        document.getElementById('kpi-dept-open').textContent = jobs.length;
+    }
+
+    if (!deptRes || !deptRes.ok) return;
+    const depts = await deptRes.json();
+    document.getElementById('kpi-dept-count').textContent = depts.length;
+    document.getElementById('dept-count-label').textContent = `Showing ${depts.length} departments`;
+
+    const tbody = document.getElementById('dept-tbody');
+    if (!depts.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-8 text-center text-secondary text-sm">No departments yet.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = depts.map(d => `
+        <tr class="hover:bg-surface-container-low/30 transition-colors group border-b border-outline-variant">
+            <td class="px-6 py-4">
+                <div class="flex flex-col">
+                    <span class="font-body-md text-body-md font-semibold text-on-surface">${d.name}</span>
+                    <span class="text-label-sm text-secondary">${d.description || '—'}</span>
+                </div>
+            </td>
+            <td class="px-6 py-4">
+                <span class="text-secondary text-sm">${d.manager_id ? 'Manager #' + d.manager_id : 'Unassigned'}</span>
+            </td>
+            <td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">${empsByDept[d.id] || 0}</td>
+            <td class="px-6 py-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">Active</span>
+            </td>
+            <td class="px-6 py-4 text-right">
+                <div class="flex items-center justify-end gap-2">
+                    <button onclick="openEditDept(${d.id},\`${d.name.replaceAll('`','')}\`,\`${(d.description||'').replaceAll('`','')}\`)" class="p-1.5 text-secondary hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">edit</span>
+                    </button>
+                    <button onclick="deleteDept(${d.id},\`${d.name.replaceAll('`','')}\`)" class="p-1.5 text-secondary hover:text-error transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                </div>
+            </td>
+        </tr>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    authGuard();
+    initNav();
+    loadCurrentUser();
+    await loadDepartments();
+});
+
+function openEditDept(id, name, desc) {
+    document.getElementById('edit-dept-id').value = id;
+    document.getElementById('edit-dept-name').value = name;
+    document.getElementById('edit-dept-desc').value = desc;
+    openModal('modal-edit-dept');
+}
+
+async function deleteDept(id, name) {
+    if (!confirm(`Delete department "${name}"?`)) return;
+    const res = await apiFetch(`/departments/${id}`, { method: 'DELETE' });
+    if (res && res.status === 204) { showToast('Department deleted.'); location.reload(); }
+    else showToast('Delete failed.', 'error');
+}
+
+// Form listeners added inside DOMContentLoaded to ensure modals exist in DOM
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('add-dept-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/departments/', { method: 'POST', body: JSON.stringify({ name: fd.get('name'), description: fd.get('description') }) });
+        if (res && res.ok) { showToast('Department created!'); closeModal('modal-add-dept'); e.target.reset(); await loadDepartments(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Create failed.', 'error'); }
+    });
+
+    document.getElementById('edit-dept-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const id = document.getElementById('edit-dept-id').value;
+        const res = await apiFetch(`/departments/${id}`, { method: 'PUT', body: JSON.stringify({ name: fd.get('name'), description: fd.get('description') }) });
+        if (res && res.ok) { showToast('Department updated!'); closeModal('modal-edit-dept'); await loadDepartments(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Update failed.', 'error'); }
+    });
+});
+</script>
+
+<!-- Add Department Modal -->
+<div id="modal-add-dept" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">New Department</h3>
+      <button onclick="closeModal('modal-add-dept')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="add-dept-form" class="space-y-4">
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="dept-name-add">Name *</label>
+        <input id="dept-name-add" name="name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="dept-desc-add">Description</label>
+        <textarea id="dept-desc-add" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-add-dept')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Department Modal -->
+<div id="modal-edit-dept" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Edit Department</h3>
+      <button onclick="closeModal('modal-edit-dept')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="edit-dept-form" class="space-y-4">
+      <input type="hidden" id="edit-dept-id"/>
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="edit-dept-name">Name *</label>
+        <input id="edit-dept-name" name="name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+      <div><label class="block text-xs font-semibold text-secondary mb-1" for="edit-dept-desc">Description</label>
+        <textarea id="edit-dept-desc" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-edit-dept')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body></html>
