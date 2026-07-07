@@ -150,22 +150,37 @@ async function loadAttendance() {
     document.getElementById('stat-hours').textContent = hours.toFixed(1) + 'h';
 
     const today = att.find(a => a.date?.slice(0,10) === todayStr);
+    const btn = document.getElementById('clock-btn');
+    const btnLabel = document.getElementById('clock-btn-label');
     if (today) {
         todayAttendanceId = today.id;
+        const shiftDone = !!today.clock_in && !!today.clock_out;
         isClockedIn = !!today.clock_in && !today.clock_out;
         let todayStatus = 'Not clocked in today';
         if (today.clock_out) todayStatus = `Today: clocked out at ${fmtTime(parseServerUTC(today.clock_out))}`;
         else if (today.clock_in) todayStatus = `Today: clocked in at ${fmtTime(parseServerUTC(today.clock_in))}`;
         document.getElementById('today-status').textContent = todayStatus;
+        if (shiftDone) {
+            btn.disabled = true;
+            btn.className = 'flex items-center gap-2 px-4 py-2 bg-gray-300 text-gray-500 rounded-lg text-sm font-semibold cursor-not-allowed';
+            btnLabel.textContent = 'Shift Complete';
+        } else if (isClockedIn) {
+            btn.disabled = false;
+            btn.className = 'flex items-center gap-2 px-4 py-2 bg-error text-white rounded-lg text-sm font-semibold hover:opacity-90';
+            btnLabel.textContent = 'Clock Out';
+        } else {
+            btn.disabled = false;
+            btn.className = 'flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90';
+            btnLabel.textContent = 'Clock In';
+        }
     } else {
         todayAttendanceId = null;
         isClockedIn = false;
         document.getElementById('today-status').textContent = 'Not clocked in today';
+        btn.disabled = false;
+        btn.className = 'flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90';
+        btnLabel.textContent = 'Clock In';
     }
-    document.getElementById('clock-btn-label').textContent = isClockedIn ? 'Clock Out' : 'Clock In';
-    document.getElementById('clock-btn').className = isClockedIn
-        ? 'flex items-center gap-2 px-4 py-2 bg-error text-white rounded-lg text-sm font-semibold hover:opacity-90'
-        : 'flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90';
 
     const tbody = document.getElementById('att-tbody');
     tbody.innerHTML = att.length ? att.sort((a,b) => b.date > a.date ? 1 : -1).map(a => {
