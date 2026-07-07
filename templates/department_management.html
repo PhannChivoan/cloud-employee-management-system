@@ -7,14 +7,14 @@
 <!-- Page Header -->
 <div class="flex items-center justify-between mb-8">
 <div>
-<h2 class="font-headline-md text-headline-md text-on-surface">Departments</h2>
+<h2 class="text-xl font-bold text-on-surface">Departments</h2>
 <nav class="flex items-center gap-2 mt-1">
-<a class="text-label-sm font-label-sm text-secondary hover:text-primary" href="#">Directory</a>
+<a class="text-xs text-secondary hover:text-primary" href="#">Directory</a>
 <span class="material-symbols-outlined text-[14px] text-outline" data-icon="chevron_right">chevron_right</span>
-<span class="text-label-sm font-label-sm text-primary">Department Management</span>
+<span class="text-xs text-primary">Department Management</span>
 </nav>
 </div>
-<button onclick="openModal('modal-add-dept')" class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm active:scale-95">
+<button onclick="openModal('modal-add-dept')" class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary-container transition-all shadow-sm active:scale-95">
 <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
                     Add Department
                 </button>
@@ -26,8 +26,8 @@
 <span class="material-symbols-outlined text-[28px]" data-icon="domain">domain</span>
 </div>
 <div>
-<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Total Departments</p>
-<p id="kpi-dept-count" class="text-headline-sm font-headline-sm text-on-surface">—</p>
+<p class="text-xs text-secondary uppercase tracking-wider">Total Departments</p>
+<p id="kpi-dept-count" class="text-lg font-bold text-on-surface">—</p>
 </div>
 </div>
 <div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
@@ -35,8 +35,8 @@
 <span class="material-symbols-outlined text-[28px]" data-icon="groups">groups</span>
 </div>
 <div>
-<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Total Headcount</p>
-<p id="kpi-dept-headcount" class="text-headline-sm font-headline-sm text-on-surface">—</p>
+<p class="text-xs text-secondary uppercase tracking-wider">Total Headcount</p>
+<p id="kpi-dept-headcount" class="text-lg font-bold text-on-surface">—</p>
 </div>
 </div>
 <div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
@@ -44,8 +44,8 @@
 <span class="material-symbols-outlined text-[28px]" data-icon="assignment_ind">assignment_ind</span>
 </div>
 <div>
-<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Open Positions</p>
-<p id="kpi-dept-open" class="text-headline-sm font-headline-sm text-on-surface">—</p>
+<p class="text-xs text-secondary uppercase tracking-wider">Open Positions</p>
+<p id="kpi-dept-open" class="text-lg font-bold text-on-surface">—</p>
 </div>
 </div>
 <div class="bg-white border border-outline-variant p-5 rounded-lg flex items-center gap-4">
@@ -53,8 +53,8 @@
 <span class="material-symbols-outlined text-[28px]" data-icon="account_balance_wallet">account_balance_wallet</span>
 </div>
 <div>
-<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Budget Utilization</p>
-<p class="text-headline-sm font-headline-sm text-on-surface">84.2%</p>
+<p class="text-xs text-secondary uppercase tracking-wider">Budget Utilization</p>
+<p class="text-lg font-bold text-on-surface">84.2%</p>
 </div>
 </div>
 </div>
@@ -63,7 +63,7 @@
 <!-- Main Table Section -->
 <div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-lg overflow-hidden flex flex-col">
 <div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/30">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Department Overview</h3>
+<h3 class="text-lg font-bold text-on-surface">Department Overview</h3>
 <div class="flex items-center gap-3">
 <button class="p-2 border border-outline-variant rounded hover:bg-surface-container transition-all">
 <span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
@@ -77,19 +77,19 @@
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-low/50">
-<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant">Department Name</th>
-<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant">Lead</th>
-<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant text-center">Headcount</th>
-<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant">Budget Status</th>
-<th class="px-6 py-4 font-label-md text-label-md text-secondary border-b border-outline-variant text-right">Actions</th>
+<th class="px-6 py-4 text-sm font-medium text-secondary border-b border-outline-variant">Department Name</th>
+<th class="px-6 py-4 text-sm font-medium text-secondary border-b border-outline-variant">Lead</th>
+<th class="px-6 py-4 text-sm font-medium text-secondary border-b border-outline-variant text-center">Headcount</th>
+<th class="px-6 py-4 text-sm font-medium text-secondary border-b border-outline-variant">Budget Status</th>
+<th class="px-6 py-4 text-sm font-medium text-secondary border-b border-outline-variant text-right">Actions</th>
 </tr>
 </thead>
 <tbody id="dept-tbody" class="divide-y divide-outline-variant">
 <tr class="hover:bg-surface-container-low/30 transition-colors group">
 <td class="px-6 py-4">
 <div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Product Development</span>
-<span class="text-label-sm text-secondary">R&amp;D, Design, Engineering</span>
+<span class="text-sm font-semibold text-on-surface">Product Development</span>
+<span class="text-xs text-secondary">R&amp;D, Design, Engineering</span>
 </div>
 </td>
 <td class="px-6 py-4">
@@ -97,10 +97,10 @@
 <div class="w-8 h-8 rounded-full overflow-hidden">
 <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
-<span class="font-body-md text-body-md text-on-surface">Sarah Mitchell</span>
+<span class="text-sm text-on-surface">Sarah Mitchell</span>
 </div>
 </td>
-<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">342</td>
+<td class="px-6 py-4 text-center text-sm text-on-surface">342</td>
 <td class="px-6 py-4">
 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">On Track</span>
 </td>
@@ -114,8 +114,8 @@
 <tr class="hover:bg-surface-container-low/30 transition-colors group">
 <td class="px-6 py-4">
 <div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Global Marketing</span>
-<span class="text-label-sm text-secondary">Branding, Digital, PR</span>
+<span class="text-sm font-semibold text-on-surface">Global Marketing</span>
+<span class="text-xs text-secondary">Branding, Digital, PR</span>
 </div>
 </td>
 <td class="px-6 py-4">
@@ -123,10 +123,10 @@
 <div class="w-8 h-8 rounded-full overflow-hidden">
 <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
-<span class="font-body-md text-body-md text-on-surface">Michael Chen</span>
+<span class="text-sm text-on-surface">Michael Chen</span>
 </div>
 </td>
-<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">156</td>
+<td class="px-6 py-4 text-center text-sm text-on-surface">156</td>
 <td class="px-6 py-4">
 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200">Over Budget</span>
 </td>
@@ -140,8 +140,8 @@
 <tr class="hover:bg-surface-container-low/30 transition-colors group">
 <td class="px-6 py-4">
 <div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Customer Success</span>
-<span class="text-label-sm text-secondary">Support, Implementation</span>
+<span class="text-sm font-semibold text-on-surface">Customer Success</span>
+<span class="text-xs text-secondary">Support, Implementation</span>
 </div>
 </td>
 <td class="px-6 py-4">
@@ -149,10 +149,10 @@
 <div class="w-8 h-8 rounded-full overflow-hidden">
 <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
-<span class="font-body-md text-body-md text-on-surface">Elena Rodriguez</span>
+<span class="text-sm text-on-surface">Elena Rodriguez</span>
 </div>
 </td>
-<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">210</td>
+<td class="px-6 py-4 text-center text-sm text-on-surface">210</td>
 <td class="px-6 py-4">
 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">On Track</span>
 </td>
@@ -166,8 +166,8 @@
 <tr class="hover:bg-surface-container-low/30 transition-colors group">
 <td class="px-6 py-4">
 <div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Sales &amp; Operations</span>
-<span class="text-label-sm text-secondary">North America, EMEA</span>
+<span class="text-sm font-semibold text-on-surface">Sales &amp; Operations</span>
+<span class="text-xs text-secondary">North America, EMEA</span>
 </div>
 </td>
 <td class="px-6 py-4">
@@ -175,10 +175,10 @@
 <div class="w-8 h-8 rounded-full overflow-hidden">
 <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
-<span class="font-body-md text-body-md text-on-surface">David Wilson</span>
+<span class="text-sm text-on-surface">David Wilson</span>
 </div>
 </td>
-<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">428</td>
+<td class="px-6 py-4 text-center text-sm text-on-surface">428</td>
 <td class="px-6 py-4">
 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-50 text-orange-700 border border-orange-200">Warning</span>
 </td>
@@ -192,8 +192,8 @@
 <tr class="hover:bg-surface-container-low/30 transition-colors group border-b-0">
 <td class="px-6 py-4">
 <div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Finance &amp; Legal</span>
-<span class="text-label-sm text-secondary">Corporate Audit</span>
+<span class="text-sm font-semibold text-on-surface">Finance &amp; Legal</span>
+<span class="text-xs text-secondary">Corporate Audit</span>
 </div>
 </td>
 <td class="px-6 py-4">
@@ -201,10 +201,10 @@
 <div class="w-8 h-8 rounded-full overflow-hidden">
 <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
 </div>
-<span class="font-body-md text-body-md text-on-surface">James Thorne</span>
+<span class="text-sm text-on-surface">James Thorne</span>
 </div>
 </td>
-<td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">46</td>
+<td class="px-6 py-4 text-center text-sm text-on-surface">46</td>
 <td class="px-6 py-4">
 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">On Track</span>
 </td>
@@ -219,7 +219,7 @@
 </table>
 </div>
 <div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between">
-<span id="dept-count-label" class="text-body-sm text-secondary">Showing 0 departments</span>
+<span id="dept-count-label" class="text-xs text-secondary">Showing 0 departments</span>
 <div class="flex gap-2">
 <button class="p-2 border border-outline-variant rounded hover:bg-surface-container disabled:opacity-50" disabled="">
 <span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
@@ -235,12 +235,12 @@
 <!-- Insight Card 1: Headcount Distribution -->
 <div class="bg-white border border-outline-variant rounded-lg p-6">
 <div class="flex items-center justify-between mb-6">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Headcount Dist.</h3>
+<h3 class="text-lg font-bold text-on-surface">Headcount Dist.</h3>
 <span class="material-symbols-outlined text-outline" data-icon="info">info</span>
 </div>
 <div class="space-y-4">
 <div>
-<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<div class="flex justify-between text-xs mb-1">
 <span class="text-on-surface">Sales &amp; Ops</span>
 <span class="text-secondary">33.3%</span>
 </div>
@@ -249,7 +249,7 @@
 </div>
 </div>
 <div>
-<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<div class="flex justify-between text-xs mb-1">
 <span class="text-on-surface">Prod Development</span>
 <span class="text-secondary">26.6%</span>
 </div>
@@ -258,7 +258,7 @@
 </div>
 </div>
 <div>
-<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<div class="flex justify-between text-xs mb-1">
 <span class="text-on-surface">Cust Success</span>
 <span class="text-secondary">16.3%</span>
 </div>
@@ -267,7 +267,7 @@
 </div>
 </div>
 <div>
-<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<div class="flex justify-between text-xs mb-1">
 <span class="text-on-surface">Marketing</span>
 <span class="text-secondary">12.1%</span>
 </div>
@@ -276,7 +276,7 @@
 </div>
 </div>
 <div>
-<div class="flex justify-between text-label-sm font-label-sm mb-1">
+<div class="flex justify-between text-xs mb-1">
 <span class="text-on-surface">Others</span>
 <span class="text-secondary">11.7%</span>
 </div>
@@ -285,15 +285,15 @@
 </div>
 </div>
 </div>
-<button class="w-full mt-6 py-2 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary/5 transition-all">
+<button class="w-full mt-6 py-2 border border-primary text-primary text-sm font-medium rounded-lg hover:bg-primary/5 transition-all">
                             Full Distribution Report
                         </button>
 </div>
 <!-- Insight Card 2: Growth Trend Visualization -->
 <div class="bg-white border border-outline-variant rounded-lg p-6 relative overflow-hidden h-64">
 <div class="relative z-10">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Hiring Trends</h3>
-<p class="text-label-sm font-label-sm text-secondary mb-4">+12% from last quarter</p>
+<h3 class="text-lg font-bold text-on-surface">Hiring Trends</h3>
+<p class="text-xs text-secondary mb-4">+12% from last quarter</p>
 </div>
 <!-- Mini Chart Visualization using pure CSS/Tailwind -->
 <div class="absolute bottom-0 left-0 right-0 h-40 flex items-end px-4 gap-2">
@@ -311,9 +311,9 @@
 <div class="flex items-start gap-3">
 <span class="material-symbols-outlined text-red-600" data-icon="warning">warning</span>
 <div>
-<h4 class="font-label-md text-label-md text-red-800">Budget Threshold Warning</h4>
-<p class="text-body-sm text-red-700 mt-1">Marketing department has exceeded its allocated quarterly budget by 12.4%.</p>
-<button class="mt-3 text-label-sm font-bold text-red-800 underline uppercase tracking-tighter">Review Details</button>
+<h4 class="text-sm font-medium text-red-800">Budget Threshold Warning</h4>
+<p class="text-xs text-red-700 mt-1">Marketing department has exceeded its allocated quarterly budget by 12.4%.</p>
+<button class="mt-3 text-xs font-bold text-red-800 underline uppercase tracking-tighter">Review Details</button>
 </div>
 </div>
 </div>
@@ -400,14 +400,14 @@ async function loadDepartments() {
         <tr class="hover:bg-surface-container-low/30 transition-colors group border-b border-outline-variant">
             <td class="px-6 py-4">
                 <div class="flex flex-col">
-                    <span class="font-body-md text-body-md font-semibold text-on-surface">${d.name}</span>
-                    <span class="text-label-sm text-secondary">${d.description || '—'}</span>
+                    <span class="text-sm font-semibold text-on-surface">${d.name}</span>
+                    <span class="text-xs text-secondary">${d.description || '—'}</span>
                 </div>
             </td>
             <td class="px-6 py-4">
                 <span class="text-secondary text-sm">${d.manager_id ? 'Manager #' + d.manager_id : 'Unassigned'}</span>
             </td>
-            <td class="px-6 py-4 text-center font-body-md text-body-md text-on-surface">${empsByDept[d.id] || 0}</td>
+            <td class="px-6 py-4 text-center text-sm text-on-surface">${empsByDept[d.id] || 0}</td>
             <td class="px-6 py-4">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">Active</span>
             </td>

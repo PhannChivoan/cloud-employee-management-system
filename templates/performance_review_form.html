@@ -2,281 +2,111 @@
 {% block title %}Performance Reviews - CloudHRM{% endblock %}
 {% block page_heading %}Performance Reviews{% endblock %}
 
+{% block header_actions %}
+<button onclick="openModal('modal-new-review')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">
+  <span class="material-symbols-outlined text-base">add</span> New Review
+</button>
+{% endblock %}
+
 {% block content %}
-<div class="p-6 space-y-6">
-<style>
-    .active-rating {
-        background-color: #1e3a8a !important;
-        color: #ffffff !important;
-    }
-</style>
-<div class="max-w-container-max mx-auto">
-  <!-- Breadcrumbs & Header -->
-  <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-    <div>
-      <nav class="flex items-center gap-2 text-secondary mb-2">
-        <a class="font-label-md text-label-md hover:text-primary" href="#">Performance</a>
-        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-        <span class="font-label-md text-label-md text-primary font-bold">Review Form</span>
-      </nav>
-      <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Annual Performance Review 2023</h2>
+<div class="p-6 space-y-5">
+
+<!-- KPI cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Total Reviews</p>
+    <p id="kpi-total" class="text-2xl font-bold text-on-surface">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Avg Rating</p>
+    <p id="kpi-avg" class="text-2xl font-bold text-primary">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Active Goals</p>
+    <p id="kpi-goals" class="text-2xl font-bold text-green-600">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Appraisals</p>
+    <p id="kpi-appraisals" class="text-2xl font-bold text-orange-500">—</p>
+  </div>
+</div>
+
+<!-- Reviews + Goals -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+      <h3 class="text-sm font-bold text-on-surface">Performance Reviews</h3>
+      <select id="rev-type-filter" onchange="filterReviews()" class="border border-outline-variant rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+        <option value="">All Types</option>
+        <option value="manager">Manager</option>
+        <option value="self">Self</option>
+        <option value="peer">Peer</option>
+        <option value="360">360°</option>
+      </select>
     </div>
-    <div class="flex gap-3">
-      <button class="px-4 py-2 border border-outline text-on-surface-variant font-label-md text-label-md rounded hover:bg-surface-container transition-colors flex items-center gap-2">
-        <span class="material-symbols-outlined text-[18px]">save</span> Save Draft
-      </button>
-      <button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
-        <span class="material-symbols-outlined text-[18px]">send</span> Submit Review
-      </button>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-surface-container-low text-[11px] text-secondary uppercase tracking-wider border-b border-outline-variant">
+          <tr>
+            <th class="px-4 py-3">Employee</th>
+            <th class="px-4 py-3">Period</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Rating</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3 text-right">Del</th>
+          </tr>
+        </thead>
+        <tbody id="reviews-tbody" class="divide-y divide-outline-variant/50 text-sm">
+          <tr><td colspan="6" class="px-4 py-10 text-center text-secondary">Loading…</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-  <!-- Bento Grid Layout for Sections -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- Employee Info Card (Span 8) -->
-    <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex items-center gap-8 relative overflow-hidden">
-      <div class="absolute top-0 right-0 p-4">
-        <span class="px-3 py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm rounded-full">DRAFT STATUS</span>
-      </div>
-      <div id="perf-subject-avatar" class="w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-3xl font-bold border-4 border-surface-container ring-1 ring-outline-variant">?</div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 flex-1">
-        <div>
-          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Employee Name</p>
-          <p data-user-name class="font-body-lg text-body-lg font-bold">Alice Smith</p>
-        </div>
-        <div>
-          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Role</p>
-          <p class="font-body-md text-body-md">Senior Product Designer</p>
-        </div>
-        <div>
-          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Department</p>
-          <p class="font-body-md text-body-md">Design Ops</p>
-        </div>
-        <div>
-          <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">Review Period</p>
-          <p class="font-body-md text-body-md">Jan 2023 - Dec 2023</p>
-        </div>
-      </div>
-    </div>
-    <!-- Reviewer Info (Span 4) -->
-    <div class="lg:col-span-4 bg-primary text-on-primary p-6 rounded-lg shadow-sm flex flex-col justify-center">
-      <p class="text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest mb-4">Assigned Reviewer</p>
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary font-bold">JD</div>
-        <div>
-          <p data-user-name class="font-body-lg text-body-lg font-bold">John Doe</p>
-          <p class="text-primary-fixed-dim font-body-sm text-body-sm">Manager, Product Design</p>
-        </div>
-      </div>
-    </div>
-    <!-- Section 1: Goals & OKRs (Span 12) -->
-    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
-      <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
-        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">target</span> Section 1: Goals &amp; OKRs
-        </h3>
-        <span class="font-label-md text-label-md text-secondary">3/3 Goals Tracked</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left">
-          <thead class="bg-surface-container-low border-b border-outline-variant">
-            <tr>
-              <th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase">Goal Description</th>
-              <th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase w-48">Status</th>
-              <th class="px-6 py-3 font-label-md text-label-md text-secondary uppercase">Manager's Feedback</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-outline-variant">
-            <tr class="hover:bg-surface-container-low transition-colors group">
-              <td class="px-6 py-gutter">
-                <p class="font-body-md text-body-md font-bold mb-1">Design System Adoption</p>
-                <p class="text-secondary text-body-sm">Increase component library usage across engineering teams by 20% compared to Q4 2022.</p>
-              </td>
-              <td class="px-6 py-gutter">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-green-500"></span>
-                  <span class="px-2 py-0.5 bg-green-100 text-green-800 text-[11px] font-bold rounded">COMPLETED</span>
-                </div>
-              </td>
-              <td class="px-6 py-gutter">
-                <textarea class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm focus:ring-1 focus:ring-primary h-20" placeholder="Enter comments...">Alice demonstrated exceptional cross-functional leadership here. The adoption actually hit 28%.</textarea>
-              </td>
-            </tr>
-            <tr class="hover:bg-surface-container-low transition-colors group">
-              <td class="px-6 py-gutter">
-                <p class="font-body-md text-body-md font-bold mb-1">Product Accessibility Audit</p>
-                <p class="text-secondary text-body-sm">Perform a full audit of the CloudHRM core modules for WCAG 2.1 compliance.</p>
-              </td>
-              <td class="px-6 py-gutter">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                  <span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded">ON TRACK</span>
-                </div>
-              </td>
-              <td class="px-6 py-gutter">
-                <textarea class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm focus:ring-1 focus:ring-primary h-20" placeholder="Enter comments...">Audit for 3/4 modules finished. On track to complete by month end.</textarea>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <!-- Section 2: Core Competencies (Span 7) -->
-    <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
-      <h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-6">
-        <span class="material-symbols-outlined text-primary">verified</span> Section 2: Core Competencies
-      </h3>
-      <div class="space-y-8">
-        <!-- Competency Item -->
-        <div>
-          <div class="flex justify-between items-end mb-3">
-            <div>
-              <p class="font-body-md text-body-md font-bold">Leadership</p>
-              <p class="text-secondary text-body-sm">Ability to guide, inspire, and develop team members.</p>
-            </div>
-            <span class="text-primary font-bold text-headline-sm" id="rating-val-1">4.0</span>
-          </div>
-          <div class="flex gap-2">
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 1)">1</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 2)">2</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 3)">3</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold" onclick="setRating(1, 4)">4</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md hover:bg-surface-container-high transition-colors" onclick="setRating(1, 5)">5</button>
-          </div>
-        </div>
-        <!-- Competency Item -->
-        <div>
-          <div class="flex justify-between items-end mb-3">
-            <div>
-              <p class="font-body-md text-body-md font-bold">Technical Skills</p>
-              <p class="text-secondary text-body-sm">Mastery of design tools and frontend implementation knowledge.</p>
-            </div>
-            <span class="text-primary font-bold text-headline-sm" id="rating-val-2">5.0</span>
-          </div>
-          <div class="flex gap-2">
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">1</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">2</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">3</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">4</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold">5</button>
-          </div>
-        </div>
-        <!-- Competency Item -->
-        <div>
-          <div class="flex justify-between items-end mb-3">
-            <div>
-              <p class="font-body-md text-body-md font-bold">Communication</p>
-              <p class="text-secondary text-body-sm">Clarity of ideas and effectiveness in stakeholder presentations.</p>
-            </div>
-            <span class="text-primary font-bold text-headline-sm" id="rating-val-3">3.0</span>
-          </div>
-          <div class="flex gap-2">
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">1</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">2</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md bg-primary text-white font-bold">3</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">4</button>
-            <button class="flex-1 py-3 border border-outline-variant rounded text-label-md">5</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Section 3: 360-Degree Feedback (Span 5) -->
-    <div class="lg:col-span-5 flex flex-col gap-6">
-      <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex-1">
-        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-4">
-          <span class="material-symbols-outlined text-primary">diversity_3</span> Section 3: 360 Feedback
-        </h3>
-        <div class="space-y-4">
-          <div class="p-4 bg-secondary-container/20 border-l-4 border-secondary rounded">
-            <p class="text-body-sm italic text-on-surface-variant">"Alice has an incredible eye for detail. Her work on the layout system saved our dev team weeks of rework. She could improve on proactive communication during tight deadlines."</p>
-            <p class="text-right text-[11px] font-bold mt-2">— Anonymous Peer (Engineering)</p>
-          </div>
-          <div class="p-4 bg-primary-container/10 border-l-4 border-primary rounded">
-            <p class="text-body-sm italic text-on-surface-variant">"I felt I grew significantly in technical mentoring this year, although I acknowledge I need to step up more in high-level strategic planning."</p>
-            <p class="text-right text-[11px] font-bold mt-2">— Self-Evaluation Snippet</p>
-          </div>
-        </div>
-      </div>
-      <!-- Overall Summary Card (Part of Section 4) -->
-      <div class="bg-surface-container-highest border border-outline-variant rounded-lg p-6">
-        <div class="flex items-center justify-between mb-4">
-          <p class="font-label-md text-label-md text-secondary uppercase tracking-widest">Calculated Performance Index</p>
-          <span class="material-symbols-outlined text-primary">analytics</span>
-        </div>
-        <div class="flex items-baseline gap-2">
-          <h4 class="text-[48px] font-extrabold text-primary leading-none">4.2</h4>
-          <span class="text-secondary font-bold">/ 5.0</span>
-        </div>
-        <p class="mt-2 px-3 py-1 bg-green-200 text-green-900 inline-block rounded font-bold text-[12px]">EXCEEDS EXPECTATIONS</p>
-      </div>
-    </div>
-    <!-- Section 4: Manager's Summary (Span 12) -->
-    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
-      <h3 class="font-headline-sm text-headline-sm flex items-center gap-2 mb-4">
-        <span class="material-symbols-outlined text-primary">rate_review</span> Section 4: Overall Summary &amp; Recommendations
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <label class="block font-label-md text-label-md text-secondary uppercase mb-2">Manager's Recommendations</label>
-          <textarea class="w-full h-40 bg-surface-container-low border border-outline-variant rounded-lg p-4 text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Enter formal performance summary and future growth recommendations..."></textarea>
-        </div>
-        <div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant flex flex-col justify-center">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="material-symbols-outlined text-tertiary-container">info</span>
-            <p class="font-label-md text-label-md font-bold uppercase text-tertiary-container">Promotion Eligibility</p>
-          </div>
-          <p class="text-body-sm text-on-surface-variant mb-4">Promotion recommendations are reviewed each quarter by HR and the direct supervisor.</p>
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
-            <span class="font-body-md text-body-md font-medium">Recommend for Promotion</span>
-          </label>
-        </div>
-      </div>
-    </div>
-    <!-- Section 5: Reviews from API -->
-    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">history</span> Past Performance Reviews
-        </h3>
-        <button onclick="openModal('modal-new-review')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">
-          <span class="material-symbols-outlined text-[16px]">add</span> New Review
-        </button>
-      </div>
-      <div id="reviews-list" class="space-y-3">
-        <p class="text-secondary text-sm text-center py-6">Loading reviews…</p>
-      </div>
-    </div>
 
-    <!-- Section 6: Goals from API -->
-    <div class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-headline-sm text-headline-sm flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">target</span> Performance Goals
-        </h3>
-      </div>
-      <div id="goals-list" class="space-y-3">
-        <p class="text-secondary text-sm text-center py-6">Loading goals…</p>
-      </div>
+  <div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+      <h3 class="text-sm font-bold text-on-surface">Performance Goals</h3>
+      <button onclick="openModal('modal-new-goal')" class="flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-xs font-semibold hover:bg-primary/20">
+        <span class="material-symbols-outlined text-[14px]">add</span> Add Goal
+      </button>
     </div>
-
-    <!-- Bottom Action Footer -->
-    <div class="mt-10 mb-20 flex items-center justify-between border-t border-outline-variant pt-6 lg:col-span-12">
-      <p class="text-secondary text-body-sm max-w-md">Last autosaved: Oct 24, 2023 at 14:32 PM. Reviews are visible to HR and Direct Supervisor only.</p>
-      <div class="flex gap-4">
-        <button class="px-8 py-3 border-2 border-outline-variant text-on-surface font-bold text-label-md rounded-lg hover:bg-surface-container-high transition-all">
-          Discard Draft
-        </button>
-        <button class="px-10 py-3 bg-primary text-on-primary font-bold text-label-md rounded-lg shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all">
-          Submit Final Review
-        </button>
-      </div>
+    <div id="goals-list" class="p-4 space-y-3 max-h-96 overflow-y-auto">
+      <p class="text-sm text-secondary text-center py-6">Loading goals…</p>
     </div>
   </div>
 </div>
 
+<!-- Appraisals -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Appraisal Cycles</h3>
+    <button onclick="openModal('modal-new-appraisal')" class="flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-xs font-semibold hover:bg-primary/20">
+      <span class="material-symbols-outlined text-[14px]">add</span> New Cycle
+    </button>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-[11px] text-secondary uppercase tracking-wider border-b border-outline-variant">
+        <tr>
+          <th class="px-4 py-3">Employee</th>
+          <th class="px-4 py-3">Cycle</th>
+          <th class="px-4 py-3">Period</th>
+          <th class="px-4 py-3">Rating</th>
+          <th class="px-4 py-3">Status</th>
+        </tr>
+      </thead>
+      <tbody id="appraisals-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="5" class="px-4 py-10 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
 <!-- New Review Modal -->
-<div id="modal-new-review" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
-  <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6" onclick="event.stopPropagation()">
+<div id="modal-new-review" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-new-review')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between mb-5">
       <h3 class="text-lg font-bold text-on-surface">Submit Performance Review</h3>
       <button onclick="closeModal('modal-new-review')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
@@ -284,18 +114,18 @@
     <form id="review-form" class="space-y-4">
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label for="rev-employee-id" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
-          <select id="rev-employee-id" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
+          <label for="rev-emp" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+          <select id="rev-emp" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
         </div>
         <div>
-          <label for="rev-reviewer-id" class="block text-xs font-semibold text-secondary mb-1">Reviewer *</label>
-          <select id="rev-reviewer-id" name="reviewer_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
+          <label for="rev-reviewer" class="block text-xs font-semibold text-secondary mb-1">Reviewer *</label>
+          <select id="rev-reviewer" name="reviewer_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div>
           <label for="rev-period" class="block text-xs font-semibold text-secondary mb-1">Review Period</label>
-          <input id="rev-period" name="review_period" type="text" placeholder="e.g. Q1 2024" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+          <input id="rev-period" name="review_period" placeholder="e.g. Q1 2024" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
         </div>
         <div>
           <label for="rev-type" class="block text-xs font-semibold text-secondary mb-1">Review Type</label>
@@ -308,124 +138,263 @@
         </div>
       </div>
       <div>
-        <label for="rev-rating" class="block text-xs font-semibold text-secondary mb-1">Rating (1–5)</label>
-        <input id="rev-rating" name="rating" type="number" min="1" max="5" step="0.1" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        <label for="rev-rating" class="block text-xs font-semibold text-secondary mb-1">Rating: <span id="rev-rating-val" class="text-primary font-bold">3.0</span> / 5</label>
+        <input id="rev-rating" name="rating" type="range" min="1" max="5" step="0.5" value="3" oninput="document.getElementById('rev-rating-val').textContent=parseFloat(this.value).toFixed(1)" class="w-full"/>
       </div>
       <div>
         <label for="rev-feedback" class="block text-xs font-semibold text-secondary mb-1">Feedback</label>
-        <textarea id="rev-feedback" name="feedback" rows="4" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Enter detailed feedback…"></textarea>
+        <textarea id="rev-feedback" name="feedback" rows="4" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="Enter detailed feedback…"></textarea>
       </div>
       <div class="flex gap-3 pt-1">
         <button type="button" onclick="closeModal('modal-new-review')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
-        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Submit Review</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Submit</button>
       </div>
     </form>
   </div>
 </div>
+
+<!-- New Goal Modal -->
+<div id="modal-new-goal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-new-goal')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Add Performance Goal</h3>
+      <button onclick="closeModal('modal-new-goal')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="goal-form" class="space-y-4">
+      <div>
+        <label for="goal-emp" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+        <select id="goal-emp" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
+      </div>
+      <div>
+        <label for="goal-title" class="block text-xs font-semibold text-secondary mb-1">Goal Title *</label>
+        <input id="goal-title" name="title" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      </div>
+      <div>
+        <label for="goal-desc" class="block text-xs font-semibold text-secondary mb-1">Description</label>
+        <textarea id="goal-desc" name="description" rows="2" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+      </div>
+      <div>
+        <label for="goal-due" class="block text-xs font-semibold text-secondary mb-1">Target Date</label>
+        <input id="goal-due" name="target_date" type="date" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-new-goal')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Add Goal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- New Appraisal Modal -->
+<div id="modal-new-appraisal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-new-appraisal')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">New Appraisal Cycle</h3>
+      <button onclick="closeModal('modal-new-appraisal')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="appraisal-form" class="space-y-4">
+      <div>
+        <label for="apr-emp" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+        <select id="apr-emp" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"><option value="">Select…</option></select>
+      </div>
+      <div>
+        <label for="apr-cycle" class="block text-xs font-semibold text-secondary mb-1">Cycle Name *</label>
+        <input id="apr-cycle" name="cycle_name" required placeholder="e.g. H1 2024" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="apr-start" class="block text-xs font-semibold text-secondary mb-1">Start Date</label>
+          <input id="apr-start" name="start_date" type="date" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="apr-end" class="block text-xs font-semibold text-secondary mb-1">End Date</label>
+          <input id="apr-end" name="end_date" type="date" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label for="apr-notes" class="block text-xs font-semibold text-secondary mb-1">Notes</label>
+        <textarea id="apr-notes" name="notes" rows="2" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-new-appraisal')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Create</button>
+      </div>
+    </form>
+  </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-// Micro-interaction for rating buttons
-function setRating(compId, value) {
-    console.log(`Component ${compId} rated: ${value}`);
-    const display = document.getElementById(`rating-val-${compId}`);
-    if (display) display.innerText = value.toFixed(1);
+let allReviews = [];
+let empMap = {};
+
+function filterReviews() {
+    const t = document.getElementById('rev-type-filter').value;
+    renderReviews(t ? allReviews.filter(r => r.review_type === t) : allReviews);
 }
 
-function pageInit(user) {
-    if (user?.employee) {
-        const name = `${user.employee.first_name} ${user.employee.last_name}`;
-        const ini = name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
-        const av = document.getElementById('perf-subject-avatar');
-        if (av) {
-            if (user.employee.photo_url) {
-                const p = user.employee.photo_url.replace(/^uploads\//, '');
-                av.innerHTML = `<img src="/uploads/${p}" class="w-full h-full rounded-full object-cover" alt="${name}"/>`;
-            } else {
-                av.textContent = ini;
-            }
-        }
+function renderReviews(reviews) {
+    const tbody = document.getElementById('reviews-tbody');
+    if (!reviews.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary text-sm">No reviews yet.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = reviews.map(r => {
+        const name = empMap[r.employee_id] || `EMP-${String(r.employee_id).padStart(4,'0')}`;
+        const ratingStr = r.rating ? `${r.rating} ★` : '—';
+        return `<tr class="hover:bg-surface-container-low/40 transition-colors">
+            <td class="px-4 py-3 font-medium text-on-surface text-sm">${name}</td>
+            <td class="px-4 py-3 text-secondary text-sm">${r.review_period || '—'}</td>
+            <td class="px-4 py-3 text-secondary text-sm capitalize">${r.review_type}</td>
+            <td class="px-4 py-3 text-yellow-500 text-sm font-semibold">${ratingStr}</td>
+            <td class="px-4 py-3">${statusBadge(r.status || 'draft')}</td>
+            <td class="px-4 py-3 text-right">
+                <button onclick="deleteReview(${r.id})" class="p-1 text-secondary hover:text-error rounded transition-colors" title="Delete">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+async function deleteReview(id) {
+    if (!confirm('Delete this review?')) return;
+    const res = await apiFetch(`/performance/reviews/${id}`, { method: 'DELETE' });
+    if (res && (res.ok || res.status === 204)) { showToast('Review deleted.'); await loadData(); }
+    else showToast('Delete failed.', 'error');
+}
+
+async function deleteGoal(id) {
+    if (!confirm('Delete this goal?')) return;
+    const res = await apiFetch(`/performance/goals/${id}`, { method: 'DELETE' });
+    if (res && (res.ok || res.status === 204)) { showToast('Goal deleted.'); await loadData(); }
+    else showToast('Delete failed.', 'error');
+}
+
+async function loadData() {
+    const [revRes, goalRes, aprRes, empRes] = await Promise.all([
+        apiFetch('/performance/reviews'),
+        apiFetch('/performance/goals'),
+        apiFetch('/performance/appraisals'),
+        apiFetch('/employees/?limit=500'),
+    ]);
+
+    if (empRes && empRes.ok) {
+        const emps = await empRes.json();
+        empMap = Object.fromEntries(emps.map(e => [e.id, `${e.first_name} ${e.last_name}`]));
+        const opts = '<option value="">Select…</option>' + emps.map(e => `<option value="${e.id}">${e.first_name} ${e.last_name}</option>`).join('');
+        ['rev-emp','rev-reviewer','goal-emp','apr-emp'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = opts;
+        });
     }
 
-    (async () => {
-        // Populate employee dropdowns in review modal
-        const empRes = await apiFetch('/employees/?limit=500');
-        if (empRes && empRes.ok) {
-            const emps = await empRes.json();
-            const opts = emps.map(e => `<option value="${e.id}">${e.first_name} ${e.last_name}</option>`).join('');
-            document.getElementById('rev-employee-id').insertAdjacentHTML('beforeend', opts);
-            document.getElementById('rev-reviewer-id').insertAdjacentHTML('beforeend', opts);
-        }
+    if (revRes && revRes.ok) {
+        allReviews = await revRes.json();
+        document.getElementById('kpi-total').textContent = allReviews.length;
+        const rated = allReviews.filter(r => r.rating);
+        document.getElementById('kpi-avg').textContent = rated.length
+            ? (rated.reduce((s, r) => s + r.rating, 0) / rated.length).toFixed(1)
+            : '—';
+        filterReviews();
+    }
 
-        // Load goals
-        const goalRes = await apiFetch('/performance/goals');
-        if (goalRes && goalRes.ok) {
-            const goals = await goalRes.json();
-            const goalContainer = document.getElementById('goals-list');
-            if (goalContainer && goals.length) {
-                goalContainer.innerHTML = goals.map(g => `
-                    <div class="flex items-start gap-3 p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
-                        <div class="flex-1">
-                            <p class="font-semibold text-sm text-on-surface">${g.title}</p>
-                            <p class="text-xs text-secondary mt-0.5">${g.description || ''}</p>
-                            <div class="mt-2 flex items-center gap-3">
-                                <div class="flex-1 bg-surface-container h-1.5 rounded-full">
-                                    <div class="bg-primary h-full rounded-full" style="width:${g.progress || 0}%"></div>
-                                </div>
-                                <span class="text-xs text-secondary">${g.progress || 0}%</span>
-                            </div>
+    if (goalRes && goalRes.ok) {
+        const goals = await goalRes.json();
+        document.getElementById('kpi-goals').textContent = goals.filter(g => g.status !== 'completed').length;
+        document.getElementById('goals-list').innerHTML = goals.length ? goals.map(g => `
+            <div class="flex items-start gap-3 p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <p class="font-semibold text-sm text-on-surface truncate">${g.title}</p>
+                        ${statusBadge(g.status || 'active')}
+                    </div>
+                    <p class="text-xs text-secondary">${empMap[g.employee_id] || `EMP-${String(g.employee_id).padStart(4,'0')}`} · Due ${fmtDate(g.target_date)}</p>
+                    <div class="mt-2 flex items-center gap-2">
+                        <div class="flex-1 bg-surface-container h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full rounded-full" style="width:${g.progress || 0}%"></div>
                         </div>
-                        <span class="text-xs">${statusBadge(g.status)}</span>
-                    </div>`).join('');
-            }
-        }
+                        <span class="text-xs text-secondary">${g.progress || 0}%</span>
+                    </div>
+                </div>
+                <button onclick="deleteGoal(${g.id})" class="p-1 text-secondary hover:text-error rounded flex-shrink-0" title="Delete goal">
+                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                </button>
+            </div>`).join('')
+            : '<p class="text-sm text-secondary text-center py-6">No goals yet.</p>';
+    }
 
-        // Load reviews
-        const revRes = await apiFetch('/performance/reviews');
-        if (revRes && revRes.ok) {
-            const reviews = await revRes.json();
-            const revContainer = document.getElementById('reviews-list');
-            if (revContainer) {
-                revContainer.innerHTML = reviews.length
-                    ? reviews.map(r => `
-                        <div class="p-3 border border-outline-variant rounded-lg">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="text-sm font-semibold text-on-surface">Review #${r.id}</p>
-                                    <p class="text-xs text-secondary">${r.review_period || ''} · ${r.review_type}</p>
-                                </div>
-                                <div class="flex items-center gap-1 text-yellow-500">
-                                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
-                                    <span class="text-sm font-bold text-on-surface">${r.rating || '—'}</span>
-                                </div>
-                            </div>
-                            <p class="text-xs text-secondary mt-2">${r.feedback || 'No feedback yet.'}</p>
-                        </div>`).join('')
-                    : '<p class="text-secondary text-sm text-center py-6">No reviews yet.</p>';
-            }
-        }
+    if (aprRes && aprRes.ok) {
+        const appraisals = await aprRes.json();
+        document.getElementById('kpi-appraisals').textContent = appraisals.length;
+        document.getElementById('appraisals-tbody').innerHTML = appraisals.length ? appraisals.map(a => `
+            <tr class="hover:bg-surface-container-low/40 transition-colors">
+                <td class="px-4 py-3 font-medium text-sm text-on-surface">${empMap[a.employee_id] || `EMP-${String(a.employee_id).padStart(4,'0')}`}</td>
+                <td class="px-4 py-3 text-sm text-secondary">${a.cycle_name || '—'}</td>
+                <td class="px-4 py-3 text-sm text-secondary">${fmtDate(a.start_date)} – ${fmtDate(a.end_date)}</td>
+                <td class="px-4 py-3 text-sm text-secondary">${a.overall_rating ?? '—'}</td>
+                <td class="px-4 py-3">${statusBadge(a.status || 'active')}</td>
+            </tr>`).join('')
+            : '<tr><td colspan="5" class="px-4 py-10 text-center text-secondary text-sm">No appraisals yet.</td></tr>';
+    }
+}
 
-        // Submit review form
-        document.getElementById('review-form')?.addEventListener('submit', async e => {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            const res = await apiFetch('/performance/reviews', {
-                method: 'POST',
-                body: JSON.stringify({
-                    employee_id: Number.parseInt(fd.get('employee_id')),
-                    reviewer_id: Number.parseInt(fd.get('reviewer_id')),
-                    review_period: fd.get('review_period'),
-                    rating: Number.parseFloat(fd.get('rating')),
-                    feedback: fd.get('feedback'),
-                    review_type: fd.get('review_type') || 'manager',
-                }),
-            });
-            if (res && res.ok) { showToast('Review submitted!'); e.target.reset(); }
-            else showToast('Submit failed.', 'error');
+async function pageInit(user) {
+    await loadData();
+
+    document.getElementById('review-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/performance/reviews', {
+            method: 'POST',
+            body: JSON.stringify({
+                employee_id: Number.parseInt(fd.get('employee_id'), 10),
+                reviewer_id: Number.parseInt(fd.get('reviewer_id'), 10),
+                review_period: fd.get('review_period') || null,
+                rating: Number.parseFloat(document.getElementById('rev-rating').value),
+                feedback: fd.get('feedback') || null,
+                review_type: fd.get('review_type') || 'manager',
+            }),
         });
-    })();
+        if (res && res.ok) { showToast('Review submitted!'); closeModal('modal-new-review'); e.target.reset(); await loadData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Submit failed.', 'error'); }
+    });
+
+    document.getElementById('goal-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/performance/goals', {
+            method: 'POST',
+            body: JSON.stringify({
+                employee_id: Number.parseInt(fd.get('employee_id'), 10),
+                title: fd.get('title'),
+                description: fd.get('description') || null,
+                target_date: fd.get('target_date') || null,
+                status: 'active',
+            }),
+        });
+        if (res && res.ok) { showToast('Goal added!'); closeModal('modal-new-goal'); e.target.reset(); await loadData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed.', 'error'); }
+    });
+
+    document.getElementById('appraisal-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/performance/appraisals', {
+            method: 'POST',
+            body: JSON.stringify({
+                employee_id: Number.parseInt(fd.get('employee_id'), 10),
+                cycle_name: fd.get('cycle_name'),
+                start_date: fd.get('start_date') || null,
+                end_date: fd.get('end_date') || null,
+                notes: fd.get('notes') || null,
+                status: 'active',
+            }),
+        });
+        if (res && res.ok) { showToast('Appraisal cycle created!'); closeModal('modal-new-appraisal'); e.target.reset(); await loadData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed.', 'error'); }
+    });
 }
 </script>
 {% endblock %}

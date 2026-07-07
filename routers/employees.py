@@ -37,6 +37,14 @@ def create_employee(payload: EmployeeCreate, db: Session = Depends(get_db), _: U
     return employee
 
 
+@router.get("/me", response_model=EmployeeResponse)
+def get_my_employee(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    employee = db.query(Employee).filter(Employee.user_id == current_user.id).first()
+    if not employee:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No employee profile linked to your account")
+    return employee
+
+
 @router.get("/{employee_id}", response_model=EmployeeResponse)
 def get_employee(employee_id: int, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
     employee = db.query(Employee).filter(Employee.id == employee_id).first()

@@ -2,281 +2,166 @@
 {% block title %}Leave Management - CloudHRM{% endblock %}
 {% block page_heading %}Leave Management{% endblock %}
 
+{% block header_actions %}
+<div class="flex gap-2">
+  <button onclick="openModal('modal-leave-type')" class="flex items-center gap-1.5 px-4 py-2 border border-outline-variant text-secondary text-sm font-semibold rounded-lg hover:bg-surface-container-low transition-all">
+    <span class="material-symbols-outlined text-base">category</span> Leave Types
+  </button>
+  <button onclick="openModal('modal-leave-req')" class="flex items-center gap-1.5 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-all">
+    <span class="material-symbols-outlined text-base">add</span> Request Leave
+  </button>
+</div>
+{% endblock %}
+
 {% block content %}
-<div class="p-6 space-y-6">
+<div class="p-6 space-y-5">
 
-<!-- Horizontal Tracker: Leave Balances -->
-<section>
-<div class="flex items-center justify-between mb-4">
-<h2 class="font-headline-sm text-headline-sm text-primary">Leave Overview</h2>
-<div class="flex gap-2">
-<button onclick="openModal('modal-leave-type')" class="bg-white border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-low transition-colors">
-<span class="material-symbols-outlined" data-icon="category" style="font-size: 18px;">category</span>
-                        Manage Leave Types
-                    </button>
-<button onclick="openModal('modal-leave-req')" class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
-<span class="material-symbols-outlined" data-icon="add" style="font-size: 18px;">add</span>
-                        Request Leave
-                    </button>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-semibold text-secondary uppercase tracking-wider">Annual Leave Balance</span>
+      <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-blue-600 text-[18px]">beach_access</span></div>
+    </div>
+    <p id="kpi-annual-remaining" class="text-2xl font-bold text-primary">—</p>
+    <div class="mt-3 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+      <div id="kpi-annual-bar" class="h-full bg-primary rounded-full transition-all duration-700" style="width:0%"></div>
+    </div>
+    <p class="mt-1.5 text-xs text-secondary">Entitlement: <span id="kpi-annual-total">—</span> days</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-semibold text-secondary uppercase tracking-wider">Sick Leave Taken</span>
+      <div class="w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-orange-500 text-[18px]">medical_services</span></div>
+    </div>
+    <p id="kpi-sick-taken" class="text-2xl font-bold text-orange-500">—</p>
+    <div class="mt-3 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+      <div id="kpi-sick-bar" class="h-full bg-orange-400 rounded-full" style="width:0%"></div>
+    </div>
+    <p class="mt-1.5 text-xs text-secondary">Allowance: <span id="kpi-sick-total">—</span> days/year</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-semibold text-secondary uppercase tracking-wider">Pending Approval</span>
+      <div class="w-8 h-8 bg-yellow-50 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-yellow-600 text-[18px]">pending_actions</span></div>
+    </div>
+    <p id="kpi-pending-count" class="text-2xl font-bold text-yellow-600">—</p>
+    <p class="mt-3 text-xs text-secondary">Awaiting HR approval</p>
+  </div>
 </div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- Annual Leave -->
-<div class="bg-white border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
-<div class="relative z-10">
-<p class="font-label-md text-secondary uppercase tracking-wider mb-2">Annual Leave Balance</p>
-<div class="flex items-baseline gap-2">
-<span id="kpi-annual-remaining" class="font-headline-lg text-headline-lg text-primary">—</span>
-<span class="font-body-md text-secondary">Days remaining</span>
-</div>
-<div class="mt-4 h-2 w-full bg-surface-container rounded-full overflow-hidden">
-<div id="kpi-annual-bar" class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 0%;"></div>
-</div>
-<p class="mt-2 text-[11px] text-secondary">Total Entitlement: <span id="kpi-annual-total">—</span> Days</p>
-</div>
-<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl text-primary/5 rotate-12 group-hover:rotate-0 transition-transform duration-500" data-icon="beach_access">beach_access</span>
-</div>
-<!-- Sick Leave -->
-<div class="bg-white border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
-<div class="relative z-10">
-<p class="font-label-md text-secondary uppercase tracking-wider mb-2">Sick Leave</p>
-<div class="flex items-baseline gap-2">
-<span id="kpi-sick-taken" class="font-headline-lg text-headline-lg text-tertiary-container">—</span>
-<span class="font-body-md text-secondary">Days taken</span>
-</div>
-<div class="mt-4 h-2 w-full bg-surface-container rounded-full overflow-hidden">
-<div id="kpi-sick-bar" class="h-full bg-tertiary-container rounded-full" style="width: 0%;"></div>
-</div>
-<p class="mt-2 text-[11px] text-secondary">Allowance: <span id="kpi-sick-total">—</span> Days/Year</p>
-</div>
-<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl text-tertiary-container/5 rotate-12 group-hover:rotate-0 transition-transform duration-500" data-icon="medical_services">medical_services</span>
-</div>
-<!-- Pending Requests -->
-<div class="bg-white border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
-<div class="relative z-10">
-<p class="font-label-md text-secondary uppercase tracking-wider mb-2">Pending Requests</p>
-<div class="flex items-baseline gap-2">
-<span id="kpi-pending-count" class="font-headline-lg text-headline-lg text-secondary">—</span>
-<span class="font-body-md text-secondary">Awaiting Approval</span>
-</div>
-<div class="mt-4 flex gap-1">
-<div class="h-2 flex-1 bg-secondary-container rounded-full"></div>
-<div class="h-2 flex-1 bg-secondary-container rounded-full"></div>
-<div class="h-2 flex-1 bg-surface-container rounded-full"></div>
-<div class="h-2 flex-1 bg-surface-container rounded-full"></div>
-</div>
-<p class="mt-2 text-[11px] text-secondary">Next review expected today</p>
-</div>
-<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl text-secondary/5 rotate-12 group-hover:rotate-0 transition-transform duration-500" data-icon="pending_actions">pending_actions</span>
-</div>
-</div>
-</section>
-<!-- Main Layout Grid (Calendar & Recent Requests) -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-<!-- Left: Team Leave Calendar -->
-<section class="lg:col-span-8 space-y-4">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-4">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">Team Leave Calendar</h2>
-<div class="flex bg-surface-container p-1 rounded-lg">
-<button class="px-3 py-1 text-xs font-semibold bg-white rounded shadow-sm">Monthly</button>
-<button class="px-3 py-1 text-xs text-secondary">Weekly</button>
-</div>
-</div>
-<div class="flex items-center gap-2">
-<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
-<span class="font-label-md text-on-surface">October 2023</span>
-<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
-</div>
-</div>
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
-<!-- Calendar Header -->
-<div class="grid grid-cols-7 border-b border-outline-variant bg-surface-container-low">
-<div class="py-3 text-center font-label-md text-secondary">Mon</div>
-<div class="py-3 text-center font-label-md text-secondary">Tue</div>
-<div class="py-3 text-center font-label-md text-secondary">Wed</div>
-<div class="py-3 text-center font-label-md text-secondary">Thu</div>
-<div class="py-3 text-center font-label-md text-secondary">Fri</div>
-<div class="py-3 text-center font-label-md text-secondary">Sat</div>
-<div class="py-3 text-center font-label-md text-secondary">Sun</div>
-</div>
-<!-- Calendar Body -->
-<div class="grid grid-cols-7 auto-rows-[120px]">
-<!-- Generating partial days for visualization -->
-<div class="border-r border-b border-outline-variant/30 p-2 text-secondary opacity-30 text-xs">25</div>
-<div class="border-r border-b border-outline-variant/30 p-2 text-secondary opacity-30 text-xs">26</div>
-<div class="border-r border-b border-outline-variant/30 p-2 text-secondary opacity-30 text-xs">27</div>
-<div class="border-r border-b border-outline-variant/30 p-2 text-secondary opacity-30 text-xs">28</div>
-<div class="border-r border-b border-outline-variant/30 p-2 text-secondary opacity-30 text-xs">29</div>
-<div class="border-r border-b border-outline-variant/30 p-2 text-secondary opacity-30 text-xs">30</div>
-<!-- Oct 1st -->
-<div class="border-b border-outline-variant/30 p-2 text-on-surface text-xs font-semibold bg-surface-container-lowest">01</div>
-<!-- Week 1-4 Simplified -->
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest">
-<span class="text-xs">02</span>
-<div class="mt-2 space-y-1">
-<div class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold border-l-2 border-primary truncate">Sarah W.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest">
-<span class="text-xs">03</span>
-<div class="mt-2 space-y-1">
-<div class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold border-l-2 border-primary truncate">Sarah W.</div>
-<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded text-[10px] font-bold border-l-2 border-tertiary truncate">Mark T.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest">
-<span class="text-xs">04</span>
-<div class="mt-2 space-y-1">
-<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded text-[10px] font-bold border-l-2 border-tertiary truncate">Mark T.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest">
-<span class="text-xs">05</span>
-<div class="mt-2 space-y-1">
-<div class="bg-secondary-container text-primary px-2 py-1 rounded text-[10px] font-bold border-l-2 border-primary-container truncate">James L.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest ring-2 ring-primary ring-inset">
-<span class="text-xs font-bold text-primary">06</span>
-<div class="mt-2 space-y-1">
-<div class="bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold border-l-2 border-error truncate">Public Hol.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-low text-xs">07</div>
-<div class="border-b border-outline-variant/30 p-2 bg-surface-container-low text-xs">08</div>
-<!-- Continued... -->
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">09</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">10</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest">
-<span class="text-xs">11</span>
-<div class="mt-2 space-y-1">
-<div class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold border-l-2 border-primary truncate">Emily R.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">12</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">13</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-low text-xs">14</div>
-<div class="border-b border-outline-variant/30 p-2 bg-surface-container-low text-xs">15</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">16</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">17</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">18</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest text-xs">19</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-lowest">
-<span class="text-xs">20</span>
-<div class="mt-2 space-y-1">
-<div class="bg-secondary-container text-primary px-2 py-1 rounded text-[10px] font-bold border-l-2 border-primary-container truncate">David G.</div>
-</div>
-</div>
-<div class="border-r border-b border-outline-variant/30 p-2 bg-surface-container-low text-xs">21</div>
-<div class="border-b border-outline-variant/30 p-2 bg-surface-container-low text-xs">22</div>
-</div>
-</div>
-<div class="flex gap-4 items-center px-2">
-<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-primary"></span><span class="text-[11px] text-secondary">Annual Leave</span></div>
-<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-tertiary-container"></span><span class="text-[11px] text-secondary">Sick Leave</span></div>
-<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-primary-container"></span><span class="text-[11px] text-secondary">Unpaid</span></div>
-<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-error"></span><span class="text-[11px] text-secondary">Holiday</span></div>
-</div>
-</section>
-<!-- Right: Recent Requests -->
-<section class="lg:col-span-4 space-y-4">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">Pending Requests</h2>
-<div id="pending-cards" class="space-y-4">
-<p class="text-secondary text-sm text-center py-6">Loading…</p>
-</div>
-</section>
-</div>
-<!-- Bottom Section: Leave History -->
-<section class="bg-white border border-outline-variant rounded-xl overflow-hidden">
-<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
-<h3 class="font-headline-sm text-[18px] text-on-surface">All Leave Requests</h3>
-<div class="flex gap-2">
-<button onclick="openModal('modal-leave-req')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">
-  <span class="material-symbols-outlined text-[16px]">add</span> Request Leave
-</button>
-</div>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-left">
-<thead class="bg-surface-container-low border-b border-outline-variant">
-<tr>
-<th class="px-6 py-3 text-xs font-semibold text-secondary uppercase tracking-wider">Employee</th>
-<th class="px-6 py-3 text-xs font-semibold text-secondary uppercase tracking-wider">Type</th>
-<th class="px-6 py-3 text-xs font-semibold text-secondary uppercase tracking-wider">Period</th>
-<th class="px-6 py-3 text-xs font-semibold text-secondary uppercase tracking-wider">Days</th>
-<th class="px-6 py-3 text-xs font-semibold text-secondary uppercase tracking-wider">Status</th>
-<th class="px-6 py-3 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Actions</th>
-</tr>
-</thead>
-<tbody id="leave-history-tbody" class="divide-y divide-outline-variant">
-<tr><td colspan="6" class="px-6 py-8 text-center text-secondary text-sm">Loading leave requests…</td></tr>
-</tbody>
-</table>
-</div>
-</section>
 
+<!-- Pending Requests + All Requests -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+  <!-- Pending cards -->
+  <div>
+    <h3 class="text-sm font-bold text-on-surface mb-3">Pending Requests</h3>
+    <div id="pending-cards" class="space-y-3">
+      <p class="text-sm text-secondary text-center py-6 bg-white border border-outline-variant rounded-xl">Loading…</p>
+    </div>
+  </div>
+
+  <!-- All requests table -->
+  <div class="lg:col-span-2 bg-white border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+      <h3 class="text-sm font-bold text-on-surface">All Leave Requests</h3>
+      <div class="flex gap-2">
+        <select id="status-filter" onchange="filterRequests()" class="border border-outline-variant rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider border-b border-outline-variant">
+          <tr>
+            <th class="px-4 py-3">Employee</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Period</th>
+            <th class="px-4 py-3">Days</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="leave-history-tbody" class="divide-y divide-outline-variant/50 text-sm">
+          <tr><td colspan="6" class="px-4 py-10 text-center text-secondary">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 </div>
 
 <!-- Leave Request Modal -->
-<div id="modal-leave-req" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+<div id="modal-leave-req" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-leave-req')">
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between mb-5">
-      <h3 class="text-lg font-bold text-on-surface">Apply for Leave</h3>
+      <h3 class="text-lg font-bold text-on-surface">Request Leave</h3>
       <button onclick="closeModal('modal-leave-req')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
     </div>
     <form id="leave-req-form" class="space-y-4">
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="leave-type-sel">Leave Type *</label>
+      <div>
+        <label for="leave-type-sel" class="block text-xs font-semibold text-secondary mb-1">Leave Type *</label>
         <select id="leave-type-sel" name="leave_type_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
           <option value="">Loading…</option>
-        </select></div>
-      <div class="grid grid-cols-2 gap-4">
-        <div><label class="block text-xs font-semibold text-secondary mb-1" for="leave-start">Start Date *</label>
-          <input id="leave-start" name="start_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-        <div><label class="block text-xs font-semibold text-secondary mb-1" for="leave-end">End Date *</label>
-          <input id="leave-end" name="end_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
+        </select>
       </div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="leave-reason">Reason</label>
-        <textarea id="leave-reason" name="reason" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Optional reason…"></textarea></div>
+      <div>
+        <label for="leave-emp-sel" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+        <select id="leave-emp-sel" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">Select employee…</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="leave-start" class="block text-xs font-semibold text-secondary mb-1">Start Date *</label>
+          <input id="leave-start" name="start_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="leave-end" class="block text-xs font-semibold text-secondary mb-1">End Date *</label>
+          <input id="leave-end" name="end_date" type="date" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label for="leave-reason" class="block text-xs font-semibold text-secondary mb-1">Reason</label>
+        <textarea id="leave-reason" name="reason" rows="3" placeholder="Optional…" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+      </div>
       <div class="flex gap-3 pt-1">
         <button type="button" onclick="closeModal('modal-leave-req')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
-        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Submit Request</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Submit</button>
       </div>
     </form>
   </div>
 </div>
 
 <!-- Manage Leave Types Modal -->
-<div id="modal-leave-type" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
-  <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6" onclick="event.stopPropagation()">
+<div id="modal-leave-type" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-leave-type')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between mb-5">
       <h3 class="text-lg font-bold text-on-surface">Manage Leave Types</h3>
       <button onclick="closeModal('modal-leave-type')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
     </div>
-
-    <!-- Existing types list -->
-    <div id="leave-type-list" class="space-y-2 mb-5 max-h-48 overflow-y-auto">
+    <div id="leave-type-list" class="space-y-2 mb-5 max-h-52 overflow-y-auto">
       <p class="text-sm text-secondary text-center py-4">Loading…</p>
     </div>
-
-    <!-- New type form -->
-    <form id="leave-type-form" class="space-y-4 pt-4 border-t border-outline-variant">
+    <form id="leave-type-form" class="space-y-3 pt-4 border-t border-outline-variant">
       <p class="text-xs font-semibold text-secondary uppercase tracking-wider">Add New Leave Type</p>
-      <div>
-        <label class="block text-xs font-semibold text-secondary mb-1" for="lt-name">Name *</label>
-        <input id="lt-name" name="name" type="text" required placeholder="e.g. Annual Leave" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="lt-name" class="block text-xs font-semibold text-secondary mb-1">Name *</label>
+          <input id="lt-name" name="name" required placeholder="e.g. Annual Leave" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="lt-days" class="block text-xs font-semibold text-secondary mb-1">Max Days / Year</label>
+          <input id="lt-days" name="max_days_per_year" type="number" min="0" placeholder="Unlimited" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
       </div>
-      <div>
-        <label class="block text-xs font-semibold text-secondary mb-1" for="lt-days">Max Days / Year</label>
-        <input id="lt-days" name="max_days_per_year" type="number" min="0" placeholder="Leave blank for unlimited" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-secondary mb-1" for="lt-reason">Description / Reason</label>
-        <textarea id="lt-reason" name="description" rows="2" placeholder="What this leave type is for…" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
-      </div>
-      <div class="flex gap-3 pt-1">
+      <div class="flex gap-3">
         <button type="button" onclick="closeModal('modal-leave-type')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Close</button>
-        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Add Leave Type</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Add Type</button>
       </div>
     </form>
   </div>
@@ -285,85 +170,54 @@
 
 {% block scripts %}
 <script>
-function pageInit(user) {
-    loadLeaveData();
+let allRequests = [];
+let typeMap = {};
+let empMap = {};
+let myEmpId = null;
 
-    document.querySelectorAll('button').forEach(btn => {
-        if (btn.textContent.trim().includes('Apply for Leave') || btn.textContent.trim().includes('New Request')) {
-            btn.addEventListener('click', () => openModal('modal-leave-req'));
-        }
-    });
-
-    document.getElementById('leave-req-form')?.addEventListener('submit', async e => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const meRes = await apiFetch('/auth/me');
-        if (!meRes || !meRes.ok) return;
-        const me = await meRes.json();
-        if (!me.employee) { showToast('No employee profile found for your account.', 'error'); return; }
-        const days = Math.ceil((new Date(fd.get('end_date')) - new Date(fd.get('start_date'))) / 86400000) + 1;
-        const res = await apiFetch('/leave/requests', {
-            method: 'POST',
-            body: JSON.stringify({
-                employee_id: me.employee.id,
-                leave_type_id: Number.parseInt(fd.get('leave_type_id')),
-                start_date: fd.get('start_date'),
-                end_date: fd.get('end_date'),
-                days_count: days,
-                reason: fd.get('reason'),
-            }),
-        });
-        if (res && res.ok) { showToast('Leave request submitted!'); closeModal('modal-leave-req'); loadLeaveData(); }
-        else { const err = await res?.json(); showToast(err?.detail || 'Submit failed.', 'error'); }
-    });
-
-    // ── New: Leave Type creation form ──────────────────────
-    document.getElementById('leave-type-form')?.addEventListener('submit', async e => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const maxDaysRaw = fd.get('max_days_per_year');
-        const payload = {
-            name: fd.get('name'),
-            // omit max_days_per_year entirely if left blank, rather than sending
-            // an empty string / 0, so it's treated as "unlimited" server-side
-            ...(maxDaysRaw ? { max_days_per_year: Number.parseInt(maxDaysRaw, 10) } : {}),
-            description: fd.get('description') || undefined,
-        };
-        const res = await apiFetch('/leave/types', {
-            method: 'POST',
-            body: JSON.stringify(payload),
-        });
-        if (res && res.ok) {
-            showToast('Leave type added!');
-            e.target.reset();
-            loadLeaveData(); // refreshes both the management list and the request-form dropdown
-        } else {
-            const err = await res?.json();
-            showToast(err?.detail || 'Could not add leave type.', 'error');
-        }
-    });
+function filterRequests() {
+    const statusVal = document.getElementById('status-filter').value;
+    const filtered = statusVal ? allRequests.filter(r => r.status === statusVal) : allRequests;
+    renderTable(filtered);
 }
 
-// ── New: render the existing leave types inside the management modal ──
+function renderTable(reqs) {
+    const tbody = document.getElementById('leave-history-tbody');
+    if (!reqs.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary text-sm">No leave requests found.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = reqs.map(r => {
+        const emp = empMap[r.employee_id];
+        const name = emp ? `${emp.first_name} ${emp.last_name}` : `EMP-${String(r.employee_id).padStart(4,'0')}`;
+        const typeName = typeMap[r.leave_type_id]?.name || '—';
+        const actions = r.status === 'pending'
+            ? `<button onclick="approveLeave(${r.id})" class="px-2 py-1 bg-primary text-white text-xs rounded font-semibold mr-1 hover:opacity-90">Approve</button>
+               <button onclick="rejectLeave(${r.id})" class="px-2 py-1 border border-outline-variant text-secondary text-xs rounded hover:bg-surface-container">Reject</button>`
+            : `<button onclick="deleteLeave(${r.id})" class="px-2 py-1 border border-error/30 text-error text-xs rounded hover:bg-error/5">Delete</button>`;
+        return `<tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-4 py-3 font-medium text-sm text-on-surface">${name}</td>
+            <td class="px-4 py-3 text-sm text-secondary">${typeName}</td>
+            <td class="px-4 py-3 text-sm text-secondary">${fmtDate(r.start_date)} – ${fmtDate(r.end_date)}</td>
+            <td class="px-4 py-3 text-sm text-secondary">${r.days_count ?? '—'}</td>
+            <td class="px-4 py-3">${statusBadge(r.status)}</td>
+            <td class="px-4 py-3 text-right">${actions}</td>
+        </tr>`;
+    }).join('');
+}
+
 function renderLeaveTypeList(types) {
     const el = document.getElementById('leave-type-list');
     if (!el) return;
     el.innerHTML = types.length ? types.map(t => `
-        <div class="flex items-center justify-between px-3 py-2 bg-surface-container-low rounded-lg">
+        <div class="flex items-center justify-between px-3 py-2.5 bg-surface-container-low rounded-lg">
             <div>
                 <p class="text-sm font-semibold text-on-surface">${t.name}</p>
-                <p class="text-[11px] text-secondary">${t.max_days_per_year != null ? t.max_days_per_year + ' days/year' : 'Unlimited'}${t.description ? ' · ' + t.description : ''}</p>
+                <p class="text-xs text-secondary">${t.max_days_per_year != null ? t.max_days_per_year + ' days/year' : 'Unlimited'}</p>
             </div>
-            <button onclick="deleteLeaveType(${t.id})" class="text-error text-xs font-semibold hover:underline">Remove</button>
+            <button onclick="deleteLeaveType(${t.id})" class="text-error text-xs font-semibold hover:underline ml-3">Remove</button>
         </div>`).join('')
-        : '<p class="text-sm text-secondary text-center py-4">No leave types yet. Add one below.</p>';
-}
-
-async function deleteLeaveType(id) {
-    if (!confirm('Remove this leave type? This cannot be undone.')) return;
-    const res = await apiFetch(`/leave/types/${id}`, { method: 'DELETE' });
-    if (res && res.status === 204) { showToast('Leave type removed.'); loadLeaveData(); }
-    else { const e = await res?.json(); showToast(e?.detail || 'Could not remove leave type.', 'error'); }
+        : '<p class="text-sm text-secondary text-center py-4">No leave types yet.</p>';
 }
 
 async function loadLeaveData() {
@@ -375,42 +229,33 @@ async function loadLeaveData() {
         apiFetch('/auth/me'),
     ]);
 
-    let typeMap = {};
     if (typeRes && typeRes.ok) {
         const types = await typeRes.json();
-        types.forEach(t => { typeMap[t.id] = t; });
+        typeMap = Object.fromEntries(types.map(t => [t.id, t]));
 
-        // NOTE: field name fixed from `days_allowed` -> `max_days_per_year` to
-        // match the LeaveTypeResponse schema. If your model actually uses a
-        // different field name, update both this fetch handler and the
-        // leave-type-form payload above to match.
-        const sel = document.getElementById('leave-type-sel');
-        if (sel) sel.innerHTML = types.length
+        const typeSel = document.getElementById('leave-type-sel');
+        if (typeSel) typeSel.innerHTML = types.length
             ? types.map(t => `<option value="${t.id}">${t.name}${t.max_days_per_year != null ? ' (' + t.max_days_per_year + ' days)' : ''}</option>`).join('')
             : '<option value="">No leave types configured</option>';
 
         renderLeaveTypeList(types);
 
-        // Update KPI cards from leave types
         const annual = types.find(t => t.name.toLowerCase().includes('annual'));
         const sick = types.find(t => t.name.toLowerCase().includes('sick'));
-        if (sick) {
-            const sickEl = document.getElementById('kpi-sick-total');
-            if (sickEl) sickEl.textContent = sick.max_days_per_year ?? '∞';
-        }
-        if (annual) {
-            const annualEl = document.getElementById('kpi-annual-total');
-            if (annualEl) annualEl.textContent = annual.max_days_per_year ?? '∞';
-        }
+        if (annual) document.getElementById('kpi-annual-total').textContent = annual.max_days_per_year ?? '∞';
+        if (sick) document.getElementById('kpi-sick-total').textContent = sick.max_days_per_year ?? '∞';
     }
 
-    let empMap = {};
     if (empRes && empRes.ok) {
         const emps = await empRes.json();
-        emps.forEach(e => { empMap[e.id] = e; });
+        empMap = Object.fromEntries(emps.map(e => [e.id, e]));
+        const empSel = document.getElementById('leave-emp-sel');
+        if (empSel) {
+            empSel.innerHTML = '<option value="">Select employee…</option>' +
+                emps.map(e => `<option value="${e.id}">${e.first_name} ${e.last_name}</option>`).join('');
+        }
     }
 
-    // My leave balances
     if (balRes && balRes.ok && meRes && meRes.ok) {
         const me = await meRes.json();
         const bals = await balRes.json();
@@ -420,110 +265,71 @@ async function loadLeaveData() {
                 const t = typeMap[b.leave_type_id];
                 if (!t) return;
                 if (t.name.toLowerCase().includes('annual')) {
-                    const total = t.max_days_per_year || b.total_days;
+                    const total = t.max_days_per_year || b.total_days || 21;
                     const rem = b.remaining_days ?? (total - (b.used_days || 0));
                     document.getElementById('kpi-annual-remaining').textContent = rem;
-                    if (total) {
-                        const pct = Math.round(rem / total * 100);
-                        const bar = document.getElementById('kpi-annual-bar');
-                        if (bar) bar.style.width = pct + '%';
-                    }
+                    document.getElementById('kpi-annual-bar').style.width = Math.round(rem / total * 100) + '%';
                 }
                 if (t.name.toLowerCase().includes('sick')) {
-                    const total = t.max_days_per_year || b.total_days;
+                    const total = t.max_days_per_year || b.total_days || 14;
                     const used = b.used_days || 0;
                     document.getElementById('kpi-sick-taken').textContent = used;
-                    if (total) {
-                        const pct = Math.round(used / total * 100);
-                        const bar = document.getElementById('kpi-sick-bar');
-                        if (bar) bar.style.width = pct + '%';
-                    }
+                    document.getElementById('kpi-sick-bar').style.width = Math.round(used / total * 100) + '%';
                 }
             });
         }
     }
 
     if (reqRes && reqRes.ok) {
-        const reqs = await reqRes.json();
-        const pending = reqs.filter(r => r.status === 'pending');
-        document.getElementById('kpi-pending-count').textContent = String(pending.length).padStart(2, '0');
+        allRequests = await reqRes.json();
+        const pending = allRequests.filter(r => r.status === 'pending');
+        document.getElementById('kpi-pending-count').textContent = pending.length;
 
-        // Pending request cards
+        // Pending cards
         const cardsEl = document.getElementById('pending-cards');
-        if (cardsEl) {
-            cardsEl.innerHTML = pending.length ? pending.slice(0, 5).map(r => {
-                const emp = empMap[r.employee_id];
-                const name = emp ? `${emp.first_name} ${emp.last_name}` : `EMP-${String(r.employee_id).padStart(4,'0')}`;
-                const ini = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-                const typeName = typeMap[r.leave_type_id]?.name || 'Leave';
-                return `<div class="bg-white border border-outline-variant rounded-xl p-4 shadow-sm">
-                    <div class="flex items-start justify-between mb-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">${ini}</div>
-                            <div>
-                                <p class="font-label-md text-on-surface">${name}</p>
-                                <p class="text-[10px] text-secondary">${emp?.job_title || '—'}</p>
-                            </div>
-                        </div>
-                        <span class="bg-secondary-container text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${typeName}</span>
+        cardsEl.innerHTML = pending.length ? pending.slice(0, 6).map(r => {
+            const emp = empMap[r.employee_id];
+            const name = emp ? `${emp.first_name} ${emp.last_name}` : `EMP-${String(r.employee_id).padStart(4,'0')}`;
+            const ini = initials(name);
+            const photo = emp?.photo_url
+                ? `<img src="/uploads/${emp.photo_url.replace(/^uploads\//,'')}" class="w-10 h-10 rounded-full object-cover" alt="${name}">`
+                : `<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">${ini}</div>`;
+            const typeName = typeMap[r.leave_type_id]?.name || 'Leave';
+            return `<div class="bg-white border border-outline-variant rounded-xl p-4">
+                <div class="flex items-center gap-3 mb-3">
+                    ${photo}
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-sm text-on-surface truncate">${name}</p>
+                        <p class="text-xs text-secondary">${emp?.job_title || '—'}</p>
                     </div>
-                    <div class="space-y-1 mb-3">
-                        <div class="flex items-center gap-2 text-xs text-secondary">
-                            <span class="material-symbols-outlined text-[16px]">calendar_month</span>
-                            <span>${fmtDate(r.start_date)} – ${fmtDate(r.end_date)} (${r.days_count} days)</span>
-                        </div>
-                        ${r.reason ? `<div class="flex items-center gap-2 text-xs text-secondary">
-                            <span class="material-symbols-outlined text-[16px]">notes</span>
-                            <span class="italic truncate">"${r.reason}"</span>
-                        </div>` : ''}
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="approveLeave(${r.id})" class="flex-1 py-2 bg-primary text-on-primary rounded-lg text-xs font-bold hover:opacity-90">Approve</button>
-                        <button onclick="rejectLeave(${r.id})" class="flex-1 py-2 border border-outline-variant text-secondary rounded-lg text-xs font-bold hover:bg-surface-container">Deny</button>
-                    </div>
-                </div>`;
-            }).join('') : '<p class="text-secondary text-sm text-center py-6 bg-white border border-outline-variant rounded-xl">No pending leave requests.</p>';
-        }
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary uppercase">${typeName}</span>
+                </div>
+                <div class="text-xs text-secondary mb-3 space-y-1">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">calendar_month</span>${fmtDate(r.start_date)} – ${fmtDate(r.end_date)} · ${r.days_count ?? '?'} day(s)</div>
+                    ${r.reason ? `<div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">notes</span><span class="italic truncate">"${r.reason}"</span></div>` : ''}
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="approveLeave(${r.id})" class="flex-1 py-1.5 bg-primary text-white rounded-lg text-xs font-bold hover:opacity-90">Approve</button>
+                    <button onclick="rejectLeave(${r.id})" class="flex-1 py-1.5 border border-outline-variant text-secondary rounded-lg text-xs font-bold hover:bg-surface-container">Deny</button>
+                </div>
+            </div>`;
+        }).join('')
+        : '<p class="text-sm text-secondary text-center py-8 bg-white border border-outline-variant rounded-xl">No pending requests.</p>';
 
-        // History table
-        const tbody = document.getElementById('leave-history-tbody');
-        if (tbody) {
-            if (!reqs.length) {
-                tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-secondary text-sm">No leave requests yet.</td></tr>';
-            } else {
-                tbody.innerHTML = reqs.map(r => {
-                    const emp = empMap[r.employee_id];
-                    const name = emp ? `${emp.first_name} ${emp.last_name}` : `EMP-${String(r.employee_id).padStart(4,'0')}`;
-                    const typeName = typeMap[r.leave_type_id]?.name || '—';
-                    return `<tr class="hover:bg-surface-container-low transition-colors">
-                        <td class="px-6 py-3 text-sm font-medium text-on-surface">${name}</td>
-                        <td class="px-6 py-3 text-sm text-secondary">${typeName}</td>
-                        <td class="px-6 py-3 text-sm text-secondary">${fmtDate(r.start_date)} – ${fmtDate(r.end_date)}</td>
-                        <td class="px-6 py-3 text-sm text-secondary">${r.days_count} day(s)</td>
-                        <td class="px-6 py-3">${statusBadge(r.status)}</td>
-                        <td class="px-6 py-3 text-right">
-                            ${r.status === 'pending' ? `
-                            <button onclick="approveLeave(${r.id})" class="px-2 py-1 bg-primary text-white text-xs rounded mr-1 hover:opacity-90">Approve</button>
-                            <button onclick="rejectLeave(${r.id})" class="px-2 py-1 border border-outline-variant text-secondary text-xs rounded hover:bg-surface-container">Reject</button>
-                            ` : `<button onclick="deleteLeave(${r.id})" class="px-2 py-1 border border-error/30 text-error text-xs rounded hover:bg-error/5">Delete</button>`}
-                        </td>
-                    </tr>`;
-                }).join('');
-            }
-        }
+        filterRequests();
     }
 }
 
 async function approveLeave(id) {
-    const res = await apiFetch(`/leave/requests/${id}/approve`, { method: 'PUT', body: JSON.stringify({ approved_by: 1 }) });
+    const res = await apiFetch(`/leave/requests/${id}/approve`, { method: 'PUT', body: JSON.stringify({ approved_by: myEmpId }) });
     if (res && res.ok) { showToast('Leave approved!'); loadLeaveData(); }
     else { const e = await res?.json(); showToast(e?.detail || 'Approval failed.', 'error'); }
 }
 
 async function rejectLeave(id) {
-    const reason = prompt('Rejection reason:');
+    const reason = prompt('Rejection reason (optional):');
     if (reason === null) return;
-    const res = await apiFetch(`/leave/requests/${id}/reject`, { method: 'PUT', body: JSON.stringify({ approved_by: 1, rejection_reason: reason }) });
+    const res = await apiFetch(`/leave/requests/${id}/reject`, { method: 'PUT', body: JSON.stringify({ approved_by: myEmpId, rejection_reason: reason }) });
     if (res && res.ok) { showToast('Leave rejected.'); loadLeaveData(); }
     else { const e = await res?.json(); showToast(e?.detail || 'Rejection failed.', 'error'); }
 }
@@ -531,8 +337,55 @@ async function rejectLeave(id) {
 async function deleteLeave(id) {
     if (!confirm('Delete this leave request?')) return;
     const res = await apiFetch(`/leave/requests/${id}`, { method: 'DELETE' });
-    if (res && res.status === 204) { showToast('Leave request deleted.'); loadLeaveData(); }
+    if (res && res.status === 204) { showToast('Deleted.'); loadLeaveData(); }
     else showToast('Delete failed.', 'error');
+}
+
+async function deleteLeaveType(id) {
+    if (!confirm('Remove this leave type?')) return;
+    const res = await apiFetch(`/leave/types/${id}`, { method: 'DELETE' });
+    if (res && (res.ok || res.status === 204)) { showToast('Leave type removed.'); loadLeaveData(); }
+    else { const e = await res?.json(); showToast(e?.detail || 'Could not remove.', 'error'); }
+}
+
+async function pageInit(user) {
+    myEmpId = user?.employee?.id ?? null;
+    loadLeaveData();
+
+    document.getElementById('leave-req-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const startDate = fd.get('start_date');
+        const endDate = fd.get('end_date');
+        const days = Math.ceil((new Date(endDate) - new Date(startDate)) / 86400000) + 1;
+        const res = await apiFetch('/leave/requests', {
+            method: 'POST',
+            body: JSON.stringify({
+                employee_id: Number.parseInt(fd.get('employee_id'), 10),
+                leave_type_id: Number.parseInt(fd.get('leave_type_id'), 10),
+                start_date: startDate,
+                end_date: endDate,
+                days_count: days,
+                reason: fd.get('reason') || null,
+            }),
+        });
+        if (res && res.ok) { showToast('Leave request submitted!'); closeModal('modal-leave-req'); e.target.reset(); loadLeaveData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Submit failed.', 'error'); }
+    });
+
+    document.getElementById('leave-type-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const maxDaysRaw = fd.get('max_days_per_year');
+        const payload = {
+            name: fd.get('name'),
+            is_paid: true,
+            ...(maxDaysRaw ? { max_days_per_year: Number.parseInt(maxDaysRaw, 10) } : {}),
+        };
+        const res = await apiFetch('/leave/types', { method: 'POST', body: JSON.stringify(payload) });
+        if (res && res.ok) { showToast('Leave type added!'); e.target.reset(); loadLeaveData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed.', 'error'); }
+    });
 }
 </script>
 {% endblock %}

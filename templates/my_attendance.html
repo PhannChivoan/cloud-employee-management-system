@@ -102,21 +102,31 @@ function localLastDayOfMonth(yr, mo) {
 }
 
 async function clockAction() {
-    if (!myEmpId) return;
-    if (isClockedIn) {
-        const res = await apiFetch('/attendance/clock-out', {
-            method: 'POST',
-            body: JSON.stringify({ employee_id: myEmpId }),
-        });
-        if (res && res.ok) { showToast('Clocked out!'); loadAttendance(); }
-        else { const e = await res?.json(); showToast(e?.detail || 'Clock-out failed.', 'error'); }
-    } else {
-        const res = await apiFetch('/attendance/clock-in', {
-            method: 'POST',
-            body: JSON.stringify({ employee_id: myEmpId }),
-        });
-        if (res && res.ok) { showToast('Clocked in!'); loadAttendance(); }
-        else { const e = await res?.json(); showToast(e?.detail || 'Clock-in failed.', 'error'); }
+    if (!myEmpId) { showToast('No employee profile linked to your account.', 'error'); return; }
+    const btn = document.getElementById('clock-btn');
+    if (btn) btn.disabled = true;
+    try {
+        if (isClockedIn) {
+            const res = await apiFetch('/attendance/clock-out', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
+            if (res && res.ok) { showToast('Clocked out!'); loadAttendance(); }
+            else {
+                let msg = 'Clock-out failed.';
+                try { const e = await res.json(); msg = e?.detail || msg; } catch(_) {}
+                showToast(msg, 'error');
+            }
+        } else {
+            const res = await apiFetch('/attendance/clock-in', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
+            if (res && res.ok) { showToast('Clocked in!'); loadAttendance(); }
+            else {
+                let msg = 'Clock-in failed.';
+                try { const e = await res.json(); msg = e?.detail || msg; } catch(_) {}
+                showToast(msg, 'error');
+            }
+        }
+    } catch(err) {
+        showToast('Network error: ' + err.message, 'error');
+    } finally {
+        if (btn) btn.disabled = false;
     }
 }
 
@@ -169,7 +179,7 @@ async function loadAttendance() {
             <td class="px-5 py-3">${fmtTime(outT)}</td>
             <td class="px-5 py-3">${hrs ? hrs.toFixed(1)+'h' : '—'}</td>
             <td class="px-5 py-3">${statusBadge(a.status || 'present')}</td>
-            <td class="px-5 py-3 text-secondary text-xs">${a.notes || '—'}</td>
+            <td class="px-5 py-3 text-secondary text-xs">${a.note || '—'}</td>
         </tr>`;
     }).join('')
         : '<tr><td colspan="6" class="px-5 py-8 text-center text-secondary">No records for this month.</td></tr>';

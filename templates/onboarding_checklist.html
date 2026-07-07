@@ -2,332 +2,134 @@
 {% block title %}Onboarding - CloudHRM{% endblock %}
 {% block page_heading %}Onboarding{% endblock %}
 
+{% block header_actions %}
+<button onclick="openModal('modal-add-task')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">
+  <span class="material-symbols-outlined text-base">add_task</span> Add Task
+</button>
+{% endblock %}
+
 {% block content %}
-<div class="p-6 space-y-6">
-<!-- PAGE HEADER & ACTION BAR -->
-<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-<div>
-<nav class="flex items-center text-label-sm text-secondary mb-1 space-x-2">
-<span class="hover:text-primary cursor-pointer">Onboarding</span>
-<span class="material-symbols-outlined text-[12px]">chevron_right</span>
-<span class="text-on-surface font-bold">New Hire Profile</span>
-</nav>
-<h2 class="font-headline-md text-headline-md text-primary">Onboarding Checklist: Aria Sterling</h2>
-</div>
-<div class="flex items-center space-x-3">
-<button class="flex items-center px-4 py-2 bg-surface border border-outline-variant text-secondary rounded hover:bg-surface-container-high transition-all text-body-sm font-medium">
-<span class="material-symbols-outlined text-sm mr-2">send</span> Send Reminder
-                    </button>
-<button class="flex items-center px-4 py-2 bg-surface border border-outline-variant text-secondary rounded hover:bg-surface-container-high transition-all text-body-sm font-medium">
-<span class="material-symbols-outlined text-sm mr-2">edit</span> Edit Checklist
-                    </button>
-<button class="flex items-center px-4 py-2 bg-primary text-on-primary rounded shadow-sm hover:opacity-90 transition-all text-body-sm font-medium">
-<span class="material-symbols-outlined text-sm mr-2">ios_share</span> Export Status
-                    </button>
-</div>
-</div>
-<!-- ASYMMETRIC GRID LAYOUT -->
-<div class="grid grid-cols-12 gap-6">
-<!-- COLUMN 1: Main Checklist & Status (8 Cols) -->
-<div class="col-span-12 lg:col-span-8 space-y-6">
-<!-- Onboarding Status Overview Card -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm overflow-hidden relative">
-<!-- Decorative background element -->
-<div class="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
-<span class="material-symbols-outlined text-[120px] text-primary">analytics</span>
-</div>
-<div class="flex items-start justify-between relative z-10">
-<div class="flex items-center space-x-5">
-<div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container relative">
-<span class="material-symbols-outlined text-3xl">person</span>
-<div class="absolute -bottom-1 -right-1 bg-green-500 w-4 h-4 rounded-full border-2 border-surface"></div>
-</div>
-<div>
-<h3 id="onb-emp-name" class="font-headline-sm text-headline-sm text-on-surface">Loading…</h3>
-<p id="onb-emp-title" class="text-body-md text-secondary">—</p>
-<div class="flex items-center mt-2 space-x-4">
-<div class="flex items-center text-label-md text-secondary">
-<span class="material-symbols-outlined text-sm mr-1">calendar_month</span>
-Start Date: <span id="onb-emp-start" class="ml-1">—</span>
-</div>
-</div>
-</div>
-</div>
-<div class="text-right">
-<p class="text-label-sm font-bold text-primary uppercase tracking-tighter mb-1">Completion Progress</p>
-<div class="flex items-end space-x-2">
-<span id="onb-pct" class="font-headline-lg text-headline-lg text-primary">—</span>
-<span class="text-secondary body-sm mb-1.5">/ 100%</span>
-</div>
-<div class="w-48 h-1.5 bg-surface-variant rounded-full mt-2 overflow-hidden">
-<div id="onb-pct-bar" class="h-full bg-primary" style="width: 0%;"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Checklist Categories Section -->
-<div class="space-y-4">
-<!-- Category Header Tabs -->
-<div class="flex items-center border-b border-outline-variant">
-<button class="px-6 py-3 text-primary border-b-2 border-primary font-bold text-body-sm flex items-center">
-<span class="material-symbols-outlined text-sm mr-2" style="font-variation-settings: 'FILL' 1;">list_alt</span> Checklist Tasks
-                            </button>
-<button class="px-6 py-3 text-secondary hover:text-primary transition-colors font-medium text-body-sm flex items-center">
-<span class="material-symbols-outlined text-sm mr-2">description</span> Document Verification
-                            </button>
-</div>
-<!-- Phase: Pre-boarding -->
-<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
-<div class="px-6 py-4 bg-surface-container flex items-center justify-between">
-<div class="flex items-center space-x-3">
-<span class="material-symbols-outlined text-secondary">inventory_2</span>
-<h4 class="font-bold text-body-md text-on-surface">Phase 1: Pre-boarding</h4>
-<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Completed</span>
-</div>
-<span class="text-label-sm text-secondary">4 of 4 tasks</span>
-</div>
-<table class="w-full text-left">
-<tbody class="divide-y divide-outline-variant">
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="p-4 w-12">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-</td>
-<td class="p-4">
-<p class="text-body-md font-medium text-on-surface line-through opacity-60">Offer letter signed and received</p>
-<p class="text-[11px] text-secondary">System Auto-Verify</p>
-</td>
-<td class="p-4 text-right">
-<div class="flex items-center justify-end">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<span class="text-label-sm text-secondary">Recruiting Team</span>
-</div>
-</td>
-</tr>
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="p-4 w-12">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-</td>
-<td class="p-4">
-<p class="text-body-md font-medium text-on-surface line-through opacity-60">Background check clearance</p>
-<p class="text-[11px] text-secondary">Third-party Checkr integration</p>
-</td>
-<td class="p-4 text-right">
-<span class="text-label-sm text-secondary">Compliance</span>
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<!-- Phase: First Day -->
-<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
-<div class="px-6 py-4 bg-surface-container flex items-center justify-between">
-<div class="flex items-center space-x-3">
-<span class="material-symbols-outlined text-primary">event_upcoming</span>
-<h4 class="font-bold text-body-md text-on-surface">Phase 2: First Day</h4>
-<span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">In Progress</span>
-</div>
-<span class="text-label-sm text-secondary">2 of 5 tasks</span>
-</div>
-<table class="w-full text-left">
-<tbody class="divide-y divide-outline-variant">
-<tr class="hover:bg-surface-container-low transition-colors bg-secondary-container/10">
-<td class="p-4 w-12">
-<div class="w-6 h-6 border-2 border-primary rounded-full flex items-center justify-center cursor-pointer">
-<div class="w-3 h-3 bg-primary rounded-sm opacity-0 hover:opacity-40 transition-opacity"></div>
-</div>
-</td>
-<td class="p-4">
-<p class="text-body-md font-bold text-on-surface">Hardware setup &amp; VPN Access</p>
-<p class="text-[11px] text-secondary">MacBook Pro M2, Monitor, Keycard</p>
-</td>
-<td class="p-4 text-right">
-<div class="flex items-center justify-end">
-<span class="bg-surface-variant text-on-surface-variant text-[10px] font-bold px-2 py-1 rounded mr-3">URGENT</span>
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<span class="text-label-sm font-medium text-on-surface">IT Helpdesk</span>
-</div>
-</td>
-</tr>
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="p-4 w-12">
-<div class="w-6 h-6 border-2 border-outline-variant rounded-full flex items-center justify-center"></div>
-</td>
-<td class="p-4">
-<p class="text-body-md font-medium text-on-surface">Team lunch &amp; Introduction</p>
-<p class="text-[11px] text-secondary">Scheduled for 12:30 PM (Virtual)</p>
-</td>
-<td class="p-4 text-right">
-<div class="flex items-center justify-end">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<span class="text-label-sm text-secondary">Manager</span>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="p-4 bg-surface text-center">
-<button onclick="openModal('modal-add-task')" class="text-label-md font-bold text-primary hover:underline flex items-center mx-auto">
-<span class="material-symbols-outlined text-sm mr-1">add</span> Add New Task
-                                </button>
-</div>
-</section>
-<!-- Document Verification Mini-Section -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between">
-<div class="flex items-center space-x-3">
-<div class="w-10 h-10 rounded bg-red-50 flex items-center justify-center text-red-600">
-<span class="material-symbols-outlined">picture_as_pdf</span>
-</div>
-<div>
-<p class="text-body-sm font-bold">Tax Form W-4</p>
-<p class="text-[10px] text-secondary">Awaiting Signature</p>
-</div>
-</div>
-<button class="text-primary font-bold text-[11px] hover:underline px-3 py-1 bg-primary/5 rounded">Request</button>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between border-l-4 border-l-green-500">
-<div class="flex items-center space-x-3">
-<div class="w-10 h-10 rounded bg-green-50 flex items-center justify-center text-green-600">
-<span class="material-symbols-outlined">verified</span>
-</div>
-<div>
-<p class="text-body-sm font-bold">ID Verification</p>
-<p class="text-[10px] text-green-600">Verified by Admin</p>
-</div>
-</div>
-<button class="text-secondary font-bold text-[11px] hover:underline px-3 py-1">View</button>
-</div>
-</div>
-</div>
-</div>
-<!-- COLUMN 2: Sidebar Widgets (4 Cols) -->
-<div class="col-span-12 lg:col-span-4 space-y-6">
-<!-- Milestones Timeline Widget -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
-<div class="flex items-center justify-between mb-6">
-<h4 class="font-bold text-body-md text-on-surface">Key Milestones</h4>
-<span class="material-symbols-outlined text-outline">calendar_today</span>
-</div>
-<div class="relative space-y-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
-<!-- Milestone 1 (Completed) -->
-<div class="relative pl-8">
-<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-white z-10 border-4 border-surface-container-lowest">
-<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'wght' 700;">check</span>
-</div>
-<p class="text-label-md font-bold text-primary">Onboarding Kick-off</p>
-<p class="text-[11px] text-secondary mt-0.5">Oct 12 • 09:00 AM</p>
-</div>
-<!-- Milestone 2 (Active) -->
-<div class="relative pl-8">
-<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white z-10 border-4 border-surface-container-lowest">
-<div class="w-1.5 h-1.5 bg-white rounded-full animate-ping"></div>
-</div>
-<p class="text-label-md font-bold text-on-surface">Orientation Session</p>
-<p class="text-[11px] text-secondary mt-0.5">Today • 02:00 PM</p>
-<div class="mt-2 p-3 bg-surface border border-outline-variant rounded">
-<p class="text-[10px] text-secondary uppercase font-bold mb-1">Participants</p>
-<div class="flex -space-x-2">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div class="w-6 h-6 rounded-full border-2 border-surface bg-primary-container text-on-primary-container text-[8px] flex items-center justify-center font-bold">+3</div>
-</div>
-</div>
-</div>
-<!-- Milestone 3 (Pending) -->
-<div class="relative pl-8">
-<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-outline z-10 border-4 border-surface-container-lowest">
-<span class="material-symbols-outlined text-[14px]">more_horiz</span>
-</div>
-<p class="text-label-md font-bold text-secondary">First Project Sync</p>
-<p class="text-[11px] text-secondary mt-0.5">Oct 15 • 11:00 AM</p>
-</div>
-</div>
-</div>
-<!-- Quick Actions / HR Contacts -->
-<div class="bg-primary-container text-on-primary-container rounded-lg p-6 overflow-hidden relative">
-<div class="absolute -bottom-8 -right-8 w-24 h-24 bg-white/5 rounded-full pointer-events-none"></div>
-<h4 class="font-bold text-body-md mb-4 flex items-center">
-<span class="material-symbols-outlined text-sm mr-2">contact_support</span>
-                            Support Contacts
-                        </h4>
-<div class="space-y-4 relative z-10">
-<div class="flex items-center space-x-3">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<p class="text-label-md font-bold leading-none">Sarah Jenkins</p>
-<p class="text-[10px] opacity-70">Primary HR Buddy</p>
-</div>
-<button class="ml-auto w-7 h-7 flex items-center justify-center bg-white/10 rounded hover:bg-white/20 transition-colors">
-<span class="material-symbols-outlined text-sm">chat</span>
-</button>
-</div>
-<div class="flex items-center space-x-3">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<p class="text-label-md font-bold leading-none">Mark Thorne</p>
-<p class="text-[10px] opacity-70">IT Infrastructure Lead</p>
-</div>
-<button class="ml-auto w-7 h-7 flex items-center justify-center bg-white/10 rounded hover:bg-white/20 transition-colors">
-<span class="material-symbols-outlined text-sm">mail</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Stats Card -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
-<p class="text-label-sm font-bold text-secondary uppercase tracking-wider mb-4">Onboarding Health</p>
-<div class="grid grid-cols-2 gap-4">
-<div class="text-center p-3 bg-surface rounded border border-outline-variant">
-<p id="onb-days-elapsed" class="text-headline-sm font-bold text-primary">—</p>
-<p class="text-[10px] text-secondary font-medium">Days Elapsed</p>
-</div>
-<div class="text-center p-3 bg-surface rounded border border-outline-variant">
-<p id="onb-overdue" class="text-headline-sm font-bold text-error">—</p>
-<p class="text-[10px] text-secondary font-medium">Overdue Task</p>
-</div>
-</div>
-<button class="w-full mt-4 py-2 text-label-md font-bold text-primary bg-primary/5 rounded hover:bg-primary/10 transition-colors">
-                            View Detailed Analytics
-                        </button>
-</div>
-</div>
-</div>
+<div class="p-6 space-y-5">
+
+<!-- Employee selector (admin/hr) + header card -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 flex flex-col md:flex-row md:items-center gap-5">
+  <div id="onb-avatar" class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl font-bold flex-shrink-0">?</div>
+  <div class="flex-1">
+    <div class="flex flex-wrap items-center gap-3 mb-1">
+      <h3 id="onb-emp-name" class="text-lg font-bold text-on-surface">Loading…</h3>
+      <span id="onb-status-badge"></span>
+    </div>
+    <p id="onb-emp-title" class="text-sm text-secondary">—</p>
+    <div class="flex flex-wrap gap-4 mt-2 text-xs text-secondary">
+      <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span>Start: <span id="onb-emp-start" class="font-semibold text-on-surface ml-1">—</span></span>
+      <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Days elapsed: <span id="onb-days-elapsed" class="font-semibold text-on-surface ml-1">—</span></span>
+    </div>
+  </div>
+  <div class="text-right flex-shrink-0">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Completion</p>
+    <p id="onb-pct" class="text-3xl font-bold text-primary">—</p>
+    <div class="w-40 h-2 bg-surface-container rounded-full mt-2 overflow-hidden ml-auto">
+      <div id="onb-pct-bar" class="h-full bg-primary rounded-full transition-all duration-700" style="width:0%"></div>
+    </div>
+  </div>
 </div>
 
-<!-- FAB -->
-<button onclick="openModal('modal-add-task')" class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
-<span class="material-symbols-outlined text-2xl">add_task</span>
-</button>
+<!-- Employee picker (visible for admin/hr) -->
+<div id="emp-picker-row" class="hidden items-center gap-3">
+  <label for="onb-emp-sel" class="text-sm font-semibold text-secondary">View employee:</label>
+  <select id="onb-emp-sel" onchange="loadEmployeeOnboarding(this.value)" class="border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+    <option value="">Select employee…</option>
+  </select>
+</div>
+
+<!-- KPI row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-on-surface" id="kpi-total">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Total Tasks</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-green-600" id="kpi-done">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Completed</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-primary" id="kpi-pending">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Pending</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-error" id="kpi-overdue">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Overdue</p>
+  </div>
+</div>
+
+<!-- Task table -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Tasks</h3>
+    <div class="flex gap-2">
+      <select id="cat-filter" onchange="filterTasks()" class="border border-outline-variant rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+        <option value="">All Categories</option>
+      </select>
+      <select id="status-filter-onb" onchange="filterTasks()" class="border border-outline-variant rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+        <option value="overdue">Overdue</option>
+      </select>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider border-b border-outline-variant">
+        <tr>
+          <th class="px-4 py-3 w-10"></th>
+          <th class="px-4 py-3">Task</th>
+          <th class="px-4 py-3">Category</th>
+          <th class="px-4 py-3">Due Date</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="task-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="6" class="px-4 py-10 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
 
 <!-- Add Task Modal -->
-<div id="modal-add-task" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
+<div id="modal-add-task" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-add-task')">
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between mb-5">
       <h3 class="text-lg font-bold text-on-surface">Add Onboarding Task</h3>
       <button onclick="closeModal('modal-add-task')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
     </div>
     <form id="add-task-form" class="space-y-4">
-      <div>
-        <label for="task-employee-id" class="block text-xs font-semibold text-secondary mb-1">Employee ID *</label>
-        <input id="task-employee-id" name="employee_id" type="number" min="1" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      <div id="modal-emp-field">
+        <label for="task-employee-sel" class="block text-xs font-semibold text-secondary mb-1">Employee *</label>
+        <select id="task-employee-sel" name="employee_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">Select employee…</option>
+        </select>
       </div>
       <div>
-        <label for="task-name" class="block text-xs font-semibold text-secondary mb-1">Task Name *</label>
-        <input id="task-name" name="task_name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        <label for="task-name-inp" class="block text-xs font-semibold text-secondary mb-1">Task Name *</label>
+        <input id="task-name-inp" name="task_name" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
       </div>
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="task-category" class="block text-xs font-semibold text-secondary mb-1">Category</label>
-          <input id="task-category" name="category" placeholder="e.g. IT, HR" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+          <label for="task-cat-inp" class="block text-xs font-semibold text-secondary mb-1">Category</label>
+          <input id="task-cat-inp" name="category" placeholder="e.g. IT, HR, Legal" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
         </div>
         <div>
-          <label for="task-due" class="block text-xs font-semibold text-secondary mb-1">Due Date</label>
-          <input id="task-due" name="due_date" type="date" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+          <label for="task-due-inp" class="block text-xs font-semibold text-secondary mb-1">Due Date</label>
+          <input id="task-due-inp" name="due_date" type="date" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
         </div>
       </div>
       <div>
-        <label for="task-notes" class="block text-xs font-semibold text-secondary mb-1">Notes</label>
-        <textarea id="task-notes" name="notes" rows="2" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea>
+        <label for="task-desc-inp" class="block text-xs font-semibold text-secondary mb-1">Description</label>
+        <textarea id="task-desc-inp" name="description" rows="2" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
       </div>
       <div class="flex gap-3 pt-1">
         <button type="button" onclick="closeModal('modal-add-task')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
@@ -340,57 +142,53 @@ Start Date: <span id="onb-emp-start" class="ml-1">—</span>
 
 {% block scripts %}
 <script>
-// Micro-interaction for checklist toggle
-document.querySelectorAll('.material-symbols-outlined.cursor-pointer').forEach(icon => {
-    icon.addEventListener('click', function() {
-        if(this.innerText === 'check_circle') {
-            this.innerText = 'radio_button_unchecked';
-            this.style.fontVariationSettings = "'FILL' 0";
-            this.closest('tr').classList.remove('opacity-60');
-        } else {
-            this.innerText = 'check_circle';
-            this.style.fontVariationSettings = "'FILL' 1";
-            this.closest('tr').classList.add('opacity-60');
-        }
-    });
-});
+let allTasks = [];
+let currentEmpId = null;
+let isAdminView = false;
 
-async function loadTasks() {
-    const res = await apiFetch('/onboarding/tasks');
-    if (!res || !res.ok) return;
-    const tasks = await res.json();
-
-    // Calculate overdue
+function filterTasks() {
+    const cat = document.getElementById('cat-filter').value;
+    const status = document.getElementById('status-filter-onb').value;
     const today = new Date(); today.setHours(0,0,0,0);
-    const overdue = tasks.filter(t => !t.is_completed && t.due_date && new Date(t.due_date) < today).length;
-    const overdueEl = document.getElementById('onb-overdue');
-    if (overdueEl) overdueEl.textContent = String(overdue).padStart(2,'0');
+    const filtered = allTasks.filter(t => {
+        if (cat && t.category !== cat) return false;
+        if (status === 'completed' && !t.is_completed) return false;
+        if (status === 'pending' && (t.is_completed || (t.due_date && new Date(t.due_date) < today))) return false;
+        if (status === 'overdue' && (t.is_completed || !t.due_date || new Date(t.due_date) >= today)) return false;
+        return true;
+    });
+    renderTasks(filtered);
+}
 
-    // Find the last tbody on the page
-    const tbodies = document.querySelectorAll('tbody');
-    const tbody = tbodies[tbodies.length - 1];
-    if (!tbody) return;
-
+function renderTasks(tasks) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const tbody = document.getElementById('task-tbody');
     if (!tasks.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-secondary text-sm">No tasks yet. Click + to add.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary text-sm">No tasks found.</td></tr>';
         return;
     }
-
-    tbody.innerHTML = tasks.map(t => `
-        <tr class="hover:bg-surface-container-low transition-colors border-b border-outline-variant ${t.is_completed ? 'opacity-60' : ''}">
+    tbody.innerHTML = tasks.map(t => {
+        const isOverdue = !t.is_completed && t.due_date && new Date(t.due_date) < today;
+        const statusStr = t.is_completed ? 'completed' : isOverdue ? 'overdue' : 'pending';
+        const checkIcon = t.is_completed
+            ? `<span class="material-symbols-outlined text-primary cursor-pointer" style="font-variation-settings:'FILL' 1" onclick="toggleTask(${t.id},true)">check_circle</span>`
+            : `<span class="material-symbols-outlined text-outline-variant cursor-pointer hover:text-primary transition-colors" onclick="toggleTask(${t.id},false)">radio_button_unchecked</span>`;
+        return `<tr class="hover:bg-surface-container-low/40 transition-colors ${t.is_completed ? 'opacity-60' : ''}">
+            <td class="px-4 py-3">${checkIcon}</td>
             <td class="px-4 py-3">
-                <span class="material-symbols-outlined text-[20px] cursor-pointer ${t.is_completed ? 'text-primary' : 'text-outline'}"
-                      onclick="toggleTask(${t.id}, ${t.is_completed})"
-                      style="${t.is_completed ? "font-variation-settings:'FILL' 1" : ''}">
-                    check_circle
-                </span>
+                <p class="font-medium text-on-surface ${t.is_completed ? 'line-through' : ''}">${t.task_name}</p>
+                ${t.description ? `<p class="text-xs text-secondary mt-0.5">${t.description}</p>` : ''}
             </td>
-            <td class="px-4 py-3 text-sm font-medium text-on-surface ${t.is_completed ? 'line-through text-secondary' : ''}">${t.task_name}</td>
-            <td class="px-4 py-3 text-sm text-secondary">${t.category || '—'}</td>
-            <td class="px-4 py-3 text-sm text-secondary">${fmtDate(t.due_date)}</td>
-            <td class="px-4 py-3">${statusBadge(t.is_completed ? 'completed' : 'pending')}</td>
-            <td class="px-4 py-3 text-sm text-secondary">EMP-${String(t.employee_id).padStart(4,'0')}</td>
-        </tr>`).join('');
+            <td class="px-4 py-3 text-secondary">${t.category || '—'}</td>
+            <td class="px-4 py-3 text-secondary ${isOverdue ? 'text-error font-semibold' : ''}">${fmtDate(t.due_date)}</td>
+            <td class="px-4 py-3">${statusBadge(statusStr)}</td>
+            <td class="px-4 py-3 text-right">
+                <button onclick="deleteTask(${t.id})" class="p-1.5 text-secondary hover:text-error rounded transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+            </td>
+        </tr>`;
+    }).join('');
 }
 
 async function toggleTask(id, currentlyDone) {
@@ -398,57 +196,132 @@ async function toggleTask(id, currentlyDone) {
     if (!currentlyDone) {
         res = await apiFetch(`/onboarding/tasks/${id}/complete`, { method: 'PUT' });
     } else {
-        res = await apiFetch(`/onboarding/tasks/${id}`, {
-            method: 'PUT',
-            body: JSON.stringify({ is_completed: false }),
-        });
+        res = await apiFetch(`/onboarding/tasks/${id}`, { method: 'PUT', body: JSON.stringify({ is_completed: false }) });
     }
-    if (res && res.ok) await loadTasks();
+    if (res && res.ok) { showToast(currentlyDone ? 'Marked pending.' : 'Task completed!'); await loadTasks(); }
     else showToast('Update failed.', 'error');
 }
 
-async function pageInit(user) {
-    // Load current employee info for header card
-    const meRes = await apiFetch('/auth/me');
-    if (meRes && meRes.ok) {
-        const me = await meRes.json();
-        if (me.employee) {
-            const emp = me.employee;
-            document.getElementById('onb-emp-name').textContent = `${emp.first_name} ${emp.last_name}`;
-            document.getElementById('onb-emp-title').textContent = emp.job_title || '—';
-            document.getElementById('onb-emp-start').textContent = emp.start_date ? fmtDate(emp.start_date) : '—';
-            if (emp.start_date) {
-                const days = Math.floor((Date.now() - new Date(emp.start_date)) / 86400000);
-                document.getElementById('onb-days-elapsed').textContent = String(Math.max(0, days)).padStart(2, '0');
-            }
-            // Load progress for this employee
-            const progRes = await apiFetch(`/onboarding/tasks/employee/${emp.id}/progress`);
-            if (progRes && progRes.ok) {
-                const prog = await progRes.json();
-                const pct = prog.completion_percentage || 0;
-                document.getElementById('onb-pct').textContent = pct + '%';
-                document.getElementById('onb-pct-bar').style.width = pct + '%';
-            }
+async function deleteTask(id) {
+    if (!confirm('Delete this task?')) return;
+    const res = await apiFetch(`/onboarding/tasks/${id}`, { method: 'DELETE' });
+    if (res && (res.ok || res.status === 204)) { showToast('Task deleted.'); await loadTasks(); }
+    else showToast('Delete failed.', 'error');
+}
+
+async function loadEmployeeOnboarding(empId) {
+    if (!empId) return;
+    currentEmpId = Number(empId);
+
+    // Load employee details
+    const empRes = await apiFetch(`/employees/${empId}`);
+    if (empRes && empRes.ok) {
+        const emp = await empRes.json();
+        const name = `${emp.first_name} ${emp.last_name}`;
+        const ini = initials(name);
+        document.getElementById('onb-emp-name').textContent = name;
+        document.getElementById('onb-emp-title').textContent = emp.job_title || '—';
+        document.getElementById('onb-emp-start').textContent = emp.start_date ? fmtDate(emp.start_date) : '—';
+        if (emp.start_date) {
+            const days = Math.floor((Date.now() - new Date(emp.start_date)) / 86400000);
+            document.getElementById('onb-days-elapsed').textContent = Math.max(0, days) + ' days';
+        }
+        const av = document.getElementById('onb-avatar');
+        if (emp.photo_url) {
+            av.innerHTML = `<img src="/uploads/${emp.photo_url.replace(/^uploads\//,'')}" class="w-full h-full rounded-full object-cover" alt="${name}">`;
+        } else {
+            av.textContent = ini;
         }
     }
 
+    // Load progress
+    const progRes = await apiFetch(`/onboarding/tasks/employee/${empId}/progress`);
+    if (progRes && progRes.ok) {
+        const prog = await progRes.json();
+        const pct = prog.completion_percentage ?? 0;
+        document.getElementById('onb-pct').textContent = pct + '%';
+        document.getElementById('onb-pct-bar').style.width = pct + '%';
+    }
+
     await loadTasks();
+}
+
+async function loadTasks() {
+    const url = currentEmpId ? `/onboarding/tasks?employee_id=${currentEmpId}` : '/onboarding/tasks';
+    const res = await apiFetch(url);
+    if (!res || !res.ok) return;
+    allTasks = await res.json();
+
+    const today = new Date(); today.setHours(0,0,0,0);
+    const done = allTasks.filter(t => t.is_completed).length;
+    const overdue = allTasks.filter(t => !t.is_completed && t.due_date && new Date(t.due_date) < today).length;
+    document.getElementById('kpi-total').textContent = allTasks.length;
+    document.getElementById('kpi-done').textContent = done;
+    document.getElementById('kpi-pending').textContent = allTasks.length - done;
+    document.getElementById('kpi-overdue').textContent = overdue;
+
+    // Populate category filter
+    const cats = [...new Set(allTasks.map(t => t.category).filter(Boolean))];
+    const catSel = document.getElementById('cat-filter');
+    catSel.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    filterTasks();
+}
+
+async function pageInit(user) {
+    const isHrAdmin = user.role === 'admin' || user.role === 'hr';
+
+    // Load employee list for admin/HR picker
+    if (isHrAdmin) {
+        isAdminView = true;
+        document.getElementById('emp-picker-row').classList.remove('hidden');
+        document.getElementById('emp-picker-row').classList.add('flex');
+
+        const empRes = await apiFetch('/employees/?limit=500');
+        if (empRes && empRes.ok) {
+            const emps = await empRes.json();
+            const opts = emps.map(e => `<option value="${e.id}">${e.first_name} ${e.last_name}</option>`).join('');
+            document.getElementById('onb-emp-sel').innerHTML = '<option value="">Select employee…</option>' + opts;
+            document.getElementById('task-employee-sel').innerHTML = '<option value="">Select employee…</option>' + opts;
+
+            if (emps.length) {
+                document.getElementById('onb-emp-sel').value = emps[0].id;
+                await loadEmployeeOnboarding(emps[0].id);
+            }
+        }
+    } else {
+        // Employee sees their own onboarding
+        document.getElementById('modal-emp-field').classList.add('hidden');
+        if (user.employee) {
+            document.getElementById('task-employee-sel').value = user.employee.id;
+            await loadEmployeeOnboarding(user.employee.id);
+        }
+    }
 
     document.getElementById('add-task-form')?.addEventListener('submit', async e => {
         e.preventDefault();
         const fd = new FormData(e.target);
+        const empIdVal = isAdminView ? fd.get('employee_id') : (user.employee?.id);
+        if (!empIdVal) { showToast('Select an employee.', 'error'); return; }
         const res = await apiFetch('/onboarding/tasks', {
             method: 'POST',
             body: JSON.stringify({
-                employee_id: Number.parseInt(fd.get('employee_id')),
+                employee_id: Number.parseInt(empIdVal),
                 task_name: fd.get('task_name'),
                 category: fd.get('category') || null,
                 due_date: fd.get('due_date') || null,
-                notes: fd.get('notes') || null,
+                description: fd.get('description') || null,
             }),
         });
-        if (res && res.ok) { showToast('Task added!'); closeModal('modal-add-task'); e.target.reset(); await loadTasks(); }
-        else showToast('Failed to add task.', 'error');
+        if (res && res.ok) {
+            showToast('Task added!');
+            closeModal('modal-add-task');
+            e.target.reset();
+            await loadTasks();
+        } else {
+            const err = await res?.json();
+            showToast(err?.detail || 'Failed to add task.', 'error');
+        }
     });
 }
 </script>

@@ -7,23 +7,27 @@
 
 <!-- Profile Header Card -->
 <div class="bg-white border border-outline-variant rounded-xl p-6 flex items-center gap-6">
-  <div class="relative">
-    <div id="profile-avatar" class="w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-3xl font-bold">?</div>
-    <button onclick="document.getElementById('photo-input').click()" class="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center hover:opacity-80">
+  <div class="relative flex-shrink-0">
+    <div id="profile-avatar" class="w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-3xl font-bold overflow-hidden">?</div>
+    <button onclick="document.getElementById('photo-input').click()" class="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center hover:opacity-80 shadow">
       <span class="material-symbols-outlined text-sm">edit</span>
     </button>
     <input type="file" id="photo-input" accept="image/*" class="hidden"/>
   </div>
-  <div class="flex-1">
+  <div class="flex-1 min-w-0">
     <h2 id="profile-full-name" class="text-2xl font-bold text-on-surface">—</h2>
     <p id="profile-job-title" class="text-secondary mt-1">—</p>
     <div class="flex items-center gap-4 mt-3 flex-wrap">
-      <span id="profile-dept" class="flex items-center gap-1.5 text-sm text-secondary"><span class="material-symbols-outlined text-base">corporate_fare</span>—</span>
-      <span id="profile-start" class="flex items-center gap-1.5 text-sm text-secondary"><span class="material-symbols-outlined text-base">calendar_today</span>—</span>
+      <span id="profile-dept" class="flex items-center gap-1.5 text-sm text-secondary">
+        <span class="material-symbols-outlined text-base">corporate_fare</span>—
+      </span>
+      <span id="profile-start" class="flex items-center gap-1.5 text-sm text-secondary">
+        <span class="material-symbols-outlined text-base">calendar_today</span>—
+      </span>
       <span id="profile-status-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700">Active</span>
     </div>
   </div>
-  <div class="text-right">
+  <div class="text-right flex-shrink-0">
     <p class="text-xs text-secondary uppercase tracking-wider mb-1">Employee ID</p>
     <p id="profile-emp-id" class="text-lg font-bold text-primary">—</p>
     <p class="text-xs text-secondary uppercase tracking-wider mt-3 mb-1">Role</p>
@@ -31,7 +35,7 @@
   </div>
 </div>
 
-<!-- Edit Profile Form -->
+<!-- Personal Information (editable) -->
 <div class="bg-white border border-outline-variant rounded-xl p-6">
   <div class="flex items-center justify-between mb-5">
     <h3 class="text-lg font-bold text-on-surface">Personal Information</h3>
@@ -39,7 +43,7 @@
       <span class="material-symbols-outlined text-base">edit</span> Edit
     </button>
   </div>
-  <form id="profile-form" class="grid grid-cols-2 gap-4">
+  <form id="profile-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <label class="block text-xs font-semibold text-secondary mb-1">First Name</label>
       <input id="pf-first-name" name="first_name" disabled class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none disabled:bg-surface-container-low"/>
@@ -56,34 +60,91 @@
       <label class="block text-xs font-semibold text-secondary mb-1">Phone</label>
       <input id="pf-phone" name="phone" disabled class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none disabled:bg-surface-container-low"/>
     </div>
-    <div>
-      <label class="block text-xs font-semibold text-secondary mb-1">Job Title</label>
-      <input id="pf-job-title" disabled class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm bg-surface-container-low text-secondary outline-none cursor-not-allowed" title="Contact HR to change your job title"/>
+    <div class="md:col-span-2">
+      <label class="block text-xs font-semibold text-secondary mb-1">Address</label>
+      <textarea id="pf-address" name="address" rows="2" disabled class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none disabled:bg-surface-container-low resize-none"></textarea>
     </div>
-    <div>
-      <label class="block text-xs font-semibold text-secondary mb-1">Employment Type</label>
-      <input id="pf-emp-type" disabled class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm bg-surface-container-low text-secondary outline-none cursor-not-allowed"/>
-    </div>
-    <div id="save-row" class="col-span-2 hidden flex gap-3 pt-2">
+    <div id="save-row" class="md:col-span-2 hidden flex gap-3 pt-2">
       <button type="button" onclick="toggleEdit(false)" class="px-6 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary hover:bg-surface-container-low">Cancel</button>
       <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Save Changes</button>
     </div>
   </form>
 </div>
 
+<!-- Employment Details (read-only — set by HR/Admin) -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+  <div class="flex items-center gap-2 mb-5">
+    <h3 class="text-lg font-bold text-on-surface">Employment Details</h3>
+    <span class="text-xs text-secondary bg-surface-container-low px-2 py-0.5 rounded-full">Set by HR/Admin</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Job Title</p>
+      <p id="det-job-title" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Department</p>
+      <p id="det-department" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Manager</p>
+      <p id="det-manager" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Start Date</p>
+      <p id="det-start-date" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Employment Type</p>
+      <p id="det-emp-type" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Status</p>
+      <p id="det-status" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Basic Salary</p>
+      <p id="det-salary" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Allowances</p>
+      <p id="det-allowances" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Tax Rate</p>
+      <p id="det-tax" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+  </div>
+</div>
+
+<!-- Emergency Contact -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+  <h3 class="text-lg font-bold text-on-surface mb-5">Emergency Contact</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Contact Name</p>
+      <p id="det-ec-name" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-1">Contact Phone</p>
+      <p id="det-ec-phone" class="text-sm font-medium text-on-surface">—</p>
+    </div>
+  </div>
+</div>
+
 <!-- Change Password -->
 <div class="bg-white border border-outline-variant rounded-xl p-6">
   <h3 class="text-lg font-bold text-on-surface mb-5">Change Password</h3>
-  <form id="password-form" class="grid grid-cols-2 gap-4">
-    <div class="col-span-2 md:col-span-1">
+  <form id="password-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
       <label class="block text-xs font-semibold text-secondary mb-1">New Password</label>
       <input id="pw-new" name="new_password" type="password" minlength="6" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
     </div>
-    <div class="col-span-2 md:col-span-1">
+    <div>
       <label class="block text-xs font-semibold text-secondary mb-1">Confirm Password</label>
       <input id="pw-confirm" name="confirm_password" type="password" minlength="6" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
     </div>
-    <div class="col-span-2">
+    <div class="md:col-span-2">
       <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Update Password</button>
     </div>
   </form>
@@ -91,7 +152,10 @@
 
 <!-- Recent Leave Requests -->
 <div class="bg-white border border-outline-variant rounded-xl p-6">
-  <h3 class="text-lg font-bold text-on-surface mb-4">Recent Leave Requests</h3>
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-lg font-bold text-on-surface">My Leave Requests</h3>
+    <a href="/my/leave" class="text-primary text-xs font-semibold hover:underline">View All</a>
+  </div>
   <div id="profile-leave-list" class="space-y-2">
     <p class="text-sm text-secondary text-center py-4">Loading…</p>
   </div>
@@ -107,8 +171,9 @@ let isEditing = false;
 
 function toggleEdit(force) {
     isEditing = force !== undefined ? force : !isEditing;
-    ['pf-first-name','pf-last-name','pf-phone'].forEach(id => {
-        document.getElementById(id).disabled = !isEditing;
+    ['pf-first-name', 'pf-last-name', 'pf-phone', 'pf-address'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !isEditing;
     });
     document.getElementById('save-row').classList.toggle('hidden', !isEditing);
     document.getElementById('edit-profile-btn').innerHTML = isEditing
@@ -118,109 +183,207 @@ function toggleEdit(force) {
 
 async function pageInit(user) {
     if (!user) return;
-    const me = user;
-    const name = me.employee ? `${me.employee.first_name} ${me.employee.last_name}` : me.email.split('@')[0];
-    const ini = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+
+    document.getElementById('pf-email').value = user.email || '';
+    document.getElementById('profile-role').textContent = (user.role || 'employee').charAt(0).toUpperCase() + (user.role || 'employee').slice(1);
+
+    const ini = (user.employee
+        ? `${user.employee.first_name} ${user.employee.last_name}`
+        : (user.email || '').split('@')[0]
+    ).split(' ').map(n => n[0] || '').join('').toUpperCase().slice(0, 2);
+
+    // Photo from basic user info
     const profileAv = document.getElementById('profile-avatar');
-    if (me.employee?.photo_url) {
-        const photoPath = me.employee.photo_url.replace(/^uploads\//, '');
-        if (profileAv) profileAv.innerHTML = `<img src="/uploads/${photoPath}" class="w-full h-full rounded-full object-cover" alt="${name}"/>`;
+    if (user.employee?.photo_url) {
+        const raw = user.employee.photo_url.replace(/^\/?(uploads\/)?/, '');
+        profileAv.innerHTML = `<img src="/uploads/${raw}" class="w-full h-full object-cover" alt="Profile" onerror="this.parentElement.textContent='${ini}'"/>`;
     } else {
-        if (profileAv) profileAv.textContent = ini;
+        profileAv.textContent = ini;
     }
 
-    document.getElementById('pf-email').value = me.email;
-    document.getElementById('profile-role').textContent = me.role.charAt(0).toUpperCase() + me.role.slice(1);
+    if (!user.employee) {
+        document.getElementById('profile-full-name').textContent = user.email || '—';
+        document.getElementById('profile-leave-list').innerHTML =
+            '<p class="text-sm text-secondary text-center py-4">No employee profile linked to this account.</p>';
+        return;
+    }
 
-    if (!me.employee) { document.getElementById('profile-full-name').textContent = me.email; return; }
+    const empId = user.employee.id;
+    currentEmpId = empId;
 
-    const emp = me.employee;
-    currentEmpId = emp.id;
-    document.getElementById('profile-full-name').textContent = `${emp.first_name} ${emp.last_name}`;
-    document.getElementById('profile-job-title').textContent = emp.job_title || '—';
-    document.getElementById('profile-emp-id').textContent = `EMP-${String(emp.id).padStart(4,'0')}`;
-    document.getElementById('pf-first-name').value = emp.first_name || '';
-    document.getElementById('pf-last-name').value = emp.last_name || '';
-    document.getElementById('pf-phone').value = emp.phone || '';
-    document.getElementById('pf-job-title').value = emp.job_title || '—';
-    document.getElementById('pf-emp-type').value = emp.employment_type || '—';
-    document.getElementById('profile-start').innerHTML = `<span class="material-symbols-outlined text-base">calendar_today</span> Started ${fmtDate(emp.start_date)}`;
+    // Fetch full employee record + salary + dept + manager in parallel
+    const [empRes, salaryRes, leaveRes] = await Promise.all([
+        apiFetch(`/employees/${empId}`),
+        apiFetch(`/payroll/salary?employee_id=${empId}`),
+        apiFetch(`/leave/requests?employee_id=${empId}`),
+    ]);
 
-    if (emp.department_id) {
-        const dRes = await apiFetch(`/departments/${emp.department_id}`);
-        if (dRes && dRes.ok) {
-            const d = await dRes.json();
-            document.getElementById('profile-dept').innerHTML = `<span class="material-symbols-outlined text-base">corporate_fare</span> ${d.name}`;
+    // ── Full employee data ─────────────────────────────────
+    if (empRes && empRes.ok) {
+        const emp = await empRes.json();
+
+        document.getElementById('profile-full-name').textContent = `${emp.first_name} ${emp.last_name}`;
+        document.getElementById('profile-job-title').textContent = emp.job_title || 'No title set';
+        document.getElementById('profile-emp-id').textContent = `EMP-${String(emp.id).padStart(4, '0')}`;
+
+        // Editable fields
+        document.getElementById('pf-first-name').value = emp.first_name || '';
+        document.getElementById('pf-last-name').value = emp.last_name || '';
+        document.getElementById('pf-phone').value = emp.phone || '';
+        document.getElementById('pf-address').value = emp.address || '';
+
+        // Employment details (read-only)
+        document.getElementById('det-job-title').textContent = emp.job_title || '—';
+        document.getElementById('det-start-date').textContent = fmtDate(emp.start_date);
+        document.getElementById('det-emp-type').textContent = (emp.employment_type || 'full-time').replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase());
+        document.getElementById('det-status').innerHTML = statusBadge(emp.status || 'active');
+
+        // Emergency contact
+        document.getElementById('det-ec-name').textContent = emp.emergency_contact_name || '—';
+        document.getElementById('det-ec-phone').textContent = emp.emergency_contact_phone || '—';
+
+        // Status badge in header
+        const sb = document.getElementById('profile-status-badge');
+        const s = (emp.status || 'active').toLowerCase();
+        sb.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+        sb.className = `px-2 py-0.5 rounded-full text-xs font-bold ${
+            s === 'active' ? 'bg-green-100 text-green-700' :
+            s === 'inactive' ? 'bg-gray-100 text-gray-600' : 'bg-orange-100 text-orange-700'}`;
+
+        // Header: start date
+        document.getElementById('profile-start').innerHTML =
+            `<span class="material-symbols-outlined text-base">calendar_today</span> ${emp.start_date ? 'Started ' + fmtDate(emp.start_date) : 'Start date not set'}`;
+
+        // Department
+        if (emp.department_id) {
+            const dRes = await apiFetch(`/departments/${emp.department_id}`);
+            if (dRes && dRes.ok) {
+                const d = await dRes.json();
+                document.getElementById('profile-dept').innerHTML =
+                    `<span class="material-symbols-outlined text-base">corporate_fare</span> ${d.name}`;
+                document.getElementById('det-department').textContent = d.name;
+            }
+        } else {
+            document.getElementById('det-department').textContent = 'Not assigned';
         }
+
+        // Manager
+        if (emp.manager_id) {
+            const mRes = await apiFetch(`/employees/${emp.manager_id}`);
+            if (mRes && mRes.ok) {
+                const m = await mRes.json();
+                document.getElementById('det-manager').textContent = `${m.first_name} ${m.last_name}`;
+            }
+        } else {
+            document.getElementById('det-manager').textContent = 'No manager assigned';
+        }
+    } else {
+        document.getElementById('profile-full-name').textContent = `${user.employee.first_name} ${user.employee.last_name}`;
     }
 
-    const leaveRes = await apiFetch(`/leave/requests?employee_id=${emp.id}`);
+    // ── Salary ────────────────────────────────────────────
+    if (salaryRes && salaryRes.ok) {
+        const salList = await salaryRes.json();
+        const sal = Array.isArray(salList) ? salList[0] : salList;
+        if (sal) {
+            document.getElementById('det-salary').textContent = fmtCurrency(sal.basic_salary || 0);
+            document.getElementById('det-allowances').textContent = fmtCurrency(sal.allowances || 0);
+            document.getElementById('det-tax').textContent = `${((sal.tax_rate || 0) * 100).toFixed(1)}%`;
+        } else {
+            document.getElementById('det-salary').textContent = 'Not set';
+            document.getElementById('det-allowances').textContent = 'Not set';
+            document.getElementById('det-tax').textContent = 'Not set';
+        }
+    } else {
+        document.getElementById('det-salary').textContent = 'Not set';
+        document.getElementById('det-allowances').textContent = 'Not set';
+        document.getElementById('det-tax').textContent = 'Not set';
+    }
+
+    // ── Leave history ─────────────────────────────────────
     const leaveEl = document.getElementById('profile-leave-list');
     if (leaveRes && leaveRes.ok) {
         const leaves = await leaveRes.json();
-        leaveEl.innerHTML = leaves.length ? leaves.slice(0,5).map(l => `
-            <div class="flex items-center justify-between py-2 border-b border-outline-variant/50 last:border-0">
+        leaveEl.innerHTML = leaves.length ? leaves.slice(0, 6).map(l => `
+            <div class="flex items-center justify-between py-2.5 border-b border-outline-variant/50 last:border-0">
                 <div>
                     <span class="text-sm font-medium text-on-surface">${fmtDate(l.start_date)} – ${fmtDate(l.end_date)}</span>
-                    <span class="text-xs text-secondary ml-2">(${l.days_count} days)</span>
+                    <span class="text-xs text-secondary ml-2">(${l.days_count || 1} day${(l.days_count || 1) !== 1 ? 's' : ''})</span>
+                    ${l.reason ? `<p class="text-xs text-secondary mt-0.5">${l.reason}</p>` : ''}
                 </div>
                 ${statusBadge(l.status)}
-            </div>`).join('') : '<p class="text-sm text-secondary text-center py-4">No leave requests yet.</p>';
+            </div>`).join('')
+            : '<p class="text-sm text-secondary text-center py-4">No leave requests yet.</p>';
+    } else {
+        leaveEl.innerHTML = '<p class="text-sm text-secondary text-center py-4">Could not load leave requests.</p>';
     }
 
+    // ── Photo upload ──────────────────────────────────────
     document.getElementById('photo-input').addEventListener('change', async e => {
         const file = e.target.files[0];
         if (!file) return;
-
-        // Show local preview immediately
         const localUrl = URL.createObjectURL(file);
-        const profileAv = document.getElementById('profile-avatar');
-        profileAv.innerHTML = `<img src="${localUrl}" class="w-full h-full rounded-full object-cover" alt="${name}"/>`;
-
+        profileAv.innerHTML = `<img src="${localUrl}" class="w-full h-full object-cover" alt="Profile"/>`;
         const form = new FormData();
         form.append('file', file);
-        const res = await fetch(`/employees/${emp.id}/photo`, {
+        const res = await fetch(`/employees/${empId}/photo`, {
             method: 'POST',
             headers: { Authorization: 'Bearer ' + getToken() },
             body: form,
         });
         if (res.ok) {
             const data = await res.json();
-            const photoUrl = data.photo_url; // "/uploads/photos/uuid.ext"
-            // Update header avatar too
+            const pUrl = data.photo_url;
+            profileAv.innerHTML = `<img src="${pUrl}" class="w-full h-full object-cover" alt="Profile"/>`;
             const headerAv = document.getElementById('header-avatar');
-            if (headerAv) {
-                headerAv.innerHTML = `<img src="${photoUrl}" class="w-full h-full rounded-full object-cover" alt="${name}"/>`;
-            }
-            // Replace blob URL with the permanent server URL
-            profileAv.innerHTML = `<img src="${photoUrl}" class="w-full h-full rounded-full object-cover" alt="${name}"/>`;
+            if (headerAv) headerAv.innerHTML = `<img src="${pUrl}" class="w-full h-full rounded-full object-cover" alt="Profile"/>`;
             showToast('Profile photo updated!');
         } else {
-            // Revert preview on failure
-            profileAv.innerHTML = ini;
+            profileAv.textContent = ini;
             showToast('Photo upload failed.', 'error');
         }
     });
 
+    // ── Edit profile form ─────────────────────────────────
     document.getElementById('profile-form').addEventListener('submit', async e => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const res = await apiFetch(`/employees/${currentEmpId}`, {
             method: 'PUT',
-            body: JSON.stringify({ first_name: fd.get('first_name'), last_name: fd.get('last_name'), phone: fd.get('phone') }),
+            body: JSON.stringify({
+                first_name: fd.get('first_name'),
+                last_name: fd.get('last_name'),
+                phone: fd.get('phone') || null,
+                address: fd.get('address') || null,
+            }),
         });
-        if (res && res.ok) { showToast('Profile updated!'); toggleEdit(false); location.reload(); }
-        else { const err = await res?.json(); showToast(err?.detail || 'Update failed.', 'error'); }
+        if (res && res.ok) {
+            showToast('Profile updated!');
+            toggleEdit(false);
+            location.reload();
+        } else {
+            const err = await res?.json();
+            showToast(err?.detail || 'Update failed.', 'error');
+        }
     });
 
+    // ── Password change ───────────────────────────────────
     document.getElementById('password-form').addEventListener('submit', async e => {
         e.preventDefault();
         const np = document.getElementById('pw-new').value;
         const cp = document.getElementById('pw-confirm').value;
         if (np !== cp) { showToast('Passwords do not match.', 'error'); return; }
-        const res = await apiFetch('/auth/me', { method: 'PUT', body: JSON.stringify({ password: np }) });
+        const res = await apiFetch('/auth/change-password', {
+            method: 'POST',
+            body: JSON.stringify({ new_password: np }),
+        });
         if (res && res.ok) { showToast('Password changed!'); e.target.reset(); }
-        else { const err = await res?.json(); showToast(err?.detail || 'Change failed.', 'error'); }
+        else {
+            // Fallback: try PUT /auth/me
+            const res2 = await apiFetch('/auth/me', { method: 'PUT', body: JSON.stringify({ password: np }) });
+            if (res2 && res2.ok) { showToast('Password changed!'); e.target.reset(); }
+            else { const err = await res2?.json(); showToast(err?.detail || 'Change failed.', 'error'); }
+        }
     });
 }
 </script>

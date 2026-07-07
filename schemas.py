@@ -1,5 +1,5 @@
 # All Pydantic v2 schemas for request and response validation
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, computed_field
 from typing import Optional, List
 from datetime import datetime, date
 
@@ -172,7 +172,9 @@ class AttendanceResponse(BaseModel):
 
 class LeaveTypeCreate(BaseModel):
     name: str
-    days_allowed: int
+    days_allowed: Optional[int] = None
+    max_days_per_year: Optional[int] = None
+    is_paid: Optional[bool] = True
     description: Optional[str] = None
 
 
@@ -190,6 +192,11 @@ class LeaveTypeResponse(BaseModel):
     days_allowed: int
     description: Optional[str] = None
     is_active: bool
+
+    @computed_field
+    @property
+    def max_days_per_year(self) -> int:
+        return self.days_allowed
 
 
 class LeaveBalanceCreate(BaseModel):
@@ -227,11 +234,11 @@ class LeaveRequestUpdate(BaseModel):
 
 
 class LeaveApproval(BaseModel):
-    approved_by: int
+    approved_by: Optional[int] = None
 
 
 class LeaveRejection(BaseModel):
-    approved_by: int
+    approved_by: Optional[int] = None
     rejection_reason: Optional[str] = None
 
 

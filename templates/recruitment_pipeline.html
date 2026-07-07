@@ -2,345 +2,412 @@
 {% block title %}Recruitment Pipeline - CloudHRM{% endblock %}
 {% block page_heading %}Recruitment Pipeline{% endblock %}
 
+{% block header_actions %}
+<button onclick="openModal('modal-new-job')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">
+  <span class="material-symbols-outlined text-base">add</span> Post Job
+</button>
+{% endblock %}
+
 {% block content %}
 <div class="p-6 space-y-6">
-<style>
-    .kanban-column {
-        min-width: 280px;
-        max-width: 320px;
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-        background: #e2e8f0;
-        border-radius: 10px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #cbd5e1;
-    }
-    .glass-card {
-        background: rgba(255, 255, 255, 0.8);
-        backdrop-filter: blur(8px);
-    }
-</style>
-<!-- Action Header -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 bg-surface-bright">
-  <div>
-    <nav class="flex items-center gap-2 text-label-sm text-secondary mb-2">
-      <span>Recruitment</span>
-      <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-      <span class="text-primary font-semibold">ATS Pipeline</span>
-    </nav>
-    <h2 class="font-headline-md text-headline-md text-on-surface">Applicant Tracking</h2>
+
+<!-- KPI cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Open Positions</p>
+    <p id="kpi-open" class="text-2xl font-bold text-primary">—</p>
   </div>
-  <div class="flex items-center gap-3">
-    <div class="flex bg-surface-container p-1 rounded-lg border border-outline-variant">
-      <button class="px-4 py-1.5 rounded-md bg-white shadow-sm text-label-md text-primary flex items-center gap-2">
-        <span class="material-symbols-outlined text-[18px]">view_kanban</span>
-        Pipeline View
-      </button>
-      <button class="px-4 py-1.5 rounded-md hover:bg-surface-container-high text-label-md text-secondary flex items-center gap-2 transition-colors">
-        <span class="material-symbols-outlined text-[18px]">list_alt</span>
-        Job Postings
-      </button>
-    </div>
-    <button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-md flex items-center gap-2 hover:bg-primary-container transition-all active:scale-95">
-      <span class="material-symbols-outlined text-[20px]">add</span>
-      Create Job Posting
-    </button>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Total Applicants</p>
+    <p id="kpi-applicants" class="text-2xl font-bold text-on-surface">—</p>
   </div>
-</div>
-<!-- Kanban Board Container -->
-<div class="overflow-x-auto overflow-y-hidden custom-scrollbar bg-surface">
-  <div class="flex h-[calc(100vh-280px)] gap-6 min-w-max pb-8">
-    <!-- Applied Column -->
-    <div class="kanban-column flex flex-col h-full">
-      <div class="flex items-center justify-between mb-4 px-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-          <h3 class="font-label-md text-secondary uppercase tracking-wider">Applied</h3>
-          <span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold">12</span>
-        </div>
-        <button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
-      </div>
-      <div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-2">
-        <!-- Card 1 -->
-        <div class="bg-white border border-outline-variant p-4 rounded-xl hover:border-primary/50 transition-all cursor-grab active:cursor-grabbing group shadow-sm">
-          <div class="flex justify-between items-start mb-3">
-            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[11px]">AB</div>
-            <span class="text-label-sm text-secondary">2h ago</span>
-          </div>
-          <h4 class="font-body-md font-semibold text-on-surface group-hover:text-primary transition-colors">Alex Bennett</h4>
-          <p class="text-body-sm text-secondary mb-3">Senior Dev</p>
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] bg-surface-container text-on-surface-variant px-2 py-1 rounded font-medium">Remote</span>
-            <span class="text-[10px] bg-surface-container text-on-surface-variant px-2 py-1 rounded font-medium">Node.js</span>
-          </div>
-        </div>
-        <!-- Card 2 -->
-        <div class="bg-white border border-outline-variant p-4 rounded-xl hover:border-primary/50 transition-all cursor-grab group shadow-sm">
-          <div class="flex justify-between items-start mb-3">
-            <div class="w-8 h-8 rounded-full bg-tertiary-container/10 flex items-center justify-center text-tertiary-container font-bold text-[11px]">SK</div>
-            <span class="text-label-sm text-secondary">5h ago</span>
-          </div>
-          <h4 class="font-body-md font-semibold text-on-surface group-hover:text-primary transition-colors">Sarah Kincaid</h4>
-          <p class="text-body-sm text-secondary mb-3">HR Lead</p>
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] bg-surface-container text-on-surface-variant px-2 py-1 rounded font-medium">Full-time</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Screening Column -->
-    <div class="kanban-column flex flex-col h-full">
-      <div class="flex items-center justify-between mb-4 px-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <h3 class="font-label-md text-secondary uppercase tracking-wider">Screening</h3>
-          <span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold">8</span>
-        </div>
-        <button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
-      </div>
-      <div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-2">
-        <div class="bg-white border border-outline-variant p-4 rounded-xl hover:border-primary/50 transition-all cursor-grab group shadow-sm">
-          <div class="flex justify-between items-start mb-3">
-            <div class="w-8 h-8 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary font-bold text-[11px]">JM</div>
-            <span class="text-label-sm text-secondary">Oct 12</span>
-          </div>
-          <h4 class="font-body-md font-semibold text-on-surface group-hover:text-primary transition-colors">James Miller</h4>
-          <p class="text-body-sm text-secondary mb-3">UX Designer</p>
-          <div class="flex items-center justify-between">
-            <div class="flex -space-x-2">
-              <div class="w-6 h-6 rounded-full border-2 border-white bg-blue-100 flex items-center justify-center text-[8px] font-bold">HR</div>
-            </div>
-            <span class="material-symbols-outlined text-secondary text-[16px]">chat_bubble</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Interview Column -->
-    <div class="kanban-column flex flex-col h-full">
-      <div class="flex items-center justify-between mb-4 px-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
-          <h3 class="font-label-md text-secondary uppercase tracking-wider">Interview</h3>
-          <span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold">4</span>
-        </div>
-        <button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
-      </div>
-      <div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-2">
-        <div class="bg-white border-2 border-primary p-4 rounded-xl relative shadow-md">
-          <div class="absolute -top-2 -right-2 bg-primary text-white p-1 rounded-full"><span class="material-symbols-outlined text-[14px]">videocam</span></div>
-          <div class="flex justify-between items-start mb-3">
-            <div class="w-8 h-8 rounded-full overflow-hidden">
-              <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-            </div>
-            <span class="text-label-sm text-primary font-bold">Today, 2:30 PM</span>
-          </div>
-          <h4 class="font-body-md font-semibold text-on-surface">Elena Rodriguez</h4>
-          <p class="text-body-sm text-secondary mb-3">Product Manager</p>
-          <div class="flex items-center gap-2 text-label-sm text-secondary">
-            <span class="material-symbols-outlined text-[14px]">person</span>
-            Round 2: Tech Assessment
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Offer Column -->
-    <div class="kanban-column flex flex-col h-full">
-      <div class="flex items-center justify-between mb-4 px-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h3 class="font-label-md text-secondary uppercase tracking-wider">Offer</h3>
-          <span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold">2</span>
-        </div>
-        <button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
-      </div>
-      <div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-2">
-        <div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm">
-          <div class="flex justify-between items-start mb-3">
-            <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-[11px]">TW</div>
-            <span class="text-label-sm text-secondary">Pending</span>
-          </div>
-          <h4 class="font-body-md font-semibold text-on-surface">Tom Wilson</h4>
-          <p class="text-body-sm text-secondary mb-3">Senior Dev</p>
-          <div class="p-2 bg-emerald-50 border border-emerald-100 rounded text-[11px] text-emerald-700 font-medium">
-            Waiting for candidate signature
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Hired Column -->
-    <div class="kanban-column flex flex-col h-full">
-      <div class="flex items-center justify-between mb-4 px-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
-          <h3 class="font-label-md text-secondary uppercase tracking-wider">Hired</h3>
-          <span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold">45</span>
-        </div>
-        <button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
-      </div>
-      <div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-2">
-        <div class="bg-surface-container-low border border-dashed border-outline-variant p-4 rounded-xl opacity-60">
-          <div class="flex justify-between items-start mb-3">
-            <div class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center text-white font-bold text-[11px]">MA</div>
-            <span class="text-label-sm text-secondary">Oct 05</span>
-          </div>
-          <h4 class="font-body-md font-semibold text-on-surface">Monica Adams</h4>
-          <p class="text-body-sm text-secondary">Operations Manager</p>
-        </div>
-      </div>
-    </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Interviews Scheduled</p>
+    <p id="kpi-interview" class="text-2xl font-bold text-orange-500">—</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5">
+    <p class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">Hired This Month</p>
+    <p id="kpi-hired" class="text-2xl font-bold text-green-600">—</p>
   </div>
 </div>
 
-<!-- Post Job Modal -->
-<div id="modal-post-job" class="modal-backdrop hidden fixed inset-0 bg-black/40 z-50 items-center justify-center p-4">
-  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+<!-- Job Postings -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Job Postings</h3>
+    <select id="job-status-filter" onchange="filterJobs()" class="border border-outline-variant rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+      <option value="">All Status</option>
+      <option value="open">Open</option>
+      <option value="closed">Closed</option>
+      <option value="draft">Draft</option>
+    </select>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-[11px] text-secondary uppercase tracking-wider border-b border-outline-variant">
+        <tr>
+          <th class="px-4 py-3">Title</th>
+          <th class="px-4 py-3">Department</th>
+          <th class="px-4 py-3">Type</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3">Applicants</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="jobs-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="6" class="px-4 py-10 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Applicants -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <h3 class="text-sm font-bold text-on-surface">Applicants</h3>
+    <div class="flex gap-2">
+      <select id="app-job-filter" onchange="filterApplicants()" class="border border-outline-variant rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+        <option value="">All Jobs</option>
+      </select>
+      <select id="app-status-filter" onchange="filterApplicants()" class="border border-outline-variant rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-primary outline-none">
+        <option value="">All Stages</option>
+        <option value="applied">Applied</option>
+        <option value="screening">Screening</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+        <option value="hired">Hired</option>
+        <option value="rejected">Rejected</option>
+      </select>
+      <button onclick="openModal('modal-new-applicant')" class="flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-xs font-semibold hover:bg-primary/20">
+        <span class="material-symbols-outlined text-[14px]">person_add</span> Add
+      </button>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low text-[11px] text-secondary uppercase tracking-wider border-b border-outline-variant">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Email</th>
+          <th class="px-4 py-3">Job</th>
+          <th class="px-4 py-3">Stage</th>
+          <th class="px-4 py-3">Applied</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="applicants-tbody" class="divide-y divide-outline-variant/50 text-sm">
+        <tr><td colspan="6" class="px-4 py-10 text-center text-secondary">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<!-- New Job Modal -->
+<div id="modal-new-job" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-new-job')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between mb-5">
       <h3 class="text-lg font-bold text-on-surface">Post New Job</h3>
-      <button onclick="closeModal('modal-post-job')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+      <button onclick="closeModal('modal-new-job')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
     </div>
-    <form id="post-job-form" class="space-y-4">
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="job-title-input">Job Title *</label>
-        <input id="job-title-input" name="title" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/></div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="job-type-input">Employment Type</label>
-        <select id="job-type-input" name="employment_type" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
-          <option value="full-time">Full-Time</option><option value="part-time">Part-Time</option><option value="contract">Contract</option><option value="intern">Intern</option>
-        </select></div>
-      <div><label class="block text-xs font-semibold text-secondary mb-1" for="job-desc-input">Description</label>
-        <textarea id="job-desc-input" name="description" rows="4" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"></textarea></div>
+    <form id="job-form" class="space-y-4">
+      <div>
+        <label for="job-title" class="block text-xs font-semibold text-secondary mb-1">Job Title *</label>
+        <input id="job-title" name="title" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      </div>
+      <div>
+        <label for="job-dept" class="block text-xs font-semibold text-secondary mb-1">Department</label>
+        <select id="job-dept" name="department_id" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">— No Department —</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="job-type" class="block text-xs font-semibold text-secondary mb-1">Employment Type</label>
+          <select id="job-type" name="employment_type" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+        <div>
+          <label for="job-status" class="block text-xs font-semibold text-secondary mb-1">Status</label>
+          <select id="job-status" name="status" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+            <option value="open">Open</option>
+            <option value="draft">Draft</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="job-desc" class="block text-xs font-semibold text-secondary mb-1">Description</label>
+        <textarea id="job-desc" name="description" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none resize-none"></textarea>
+      </div>
       <div class="flex gap-3 pt-1">
-        <button type="button" onclick="closeModal('modal-post-job')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="button" onclick="closeModal('modal-new-job')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
         <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Post Job</button>
       </div>
     </form>
   </div>
 </div>
+
+<!-- New Applicant Modal -->
+<div id="modal-new-applicant" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-new-applicant')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Add Applicant</h3>
+      <button onclick="closeModal('modal-new-applicant')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="applicant-form" class="space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="app-fname" class="block text-xs font-semibold text-secondary mb-1">Full Name *</label>
+          <input id="app-fname" name="name" required placeholder="e.g. Jane Smith" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <label for="app-phone" class="block text-xs font-semibold text-secondary mb-1">Phone</label>
+          <input id="app-phone" name="phone" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+      </div>
+      <div>
+        <label for="app-email" class="block text-xs font-semibold text-secondary mb-1">Email *</label>
+        <input id="app-email" name="email" type="email" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"/>
+      </div>
+      <div>
+        <label for="app-job" class="block text-xs font-semibold text-secondary mb-1">Applying for *</label>
+        <select id="app-job" name="job_id" required class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="">Select job…</option>
+        </select>
+      </div>
+      <div>
+        <label for="app-stage" class="block text-xs font-semibold text-secondary mb-1">Stage</label>
+        <select id="app-stage" name="status" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="hired">Hired</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-new-applicant')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Add Applicant</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Stage Update Modal -->
+<div id="modal-update-stage" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('modal-update-stage')">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-on-surface">Update Stage</h3>
+      <button onclick="closeModal('modal-update-stage')" class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="stage-form" class="space-y-4">
+      <input type="hidden" id="stage-app-id"/>
+      <p id="stage-app-name" class="text-sm font-medium text-on-surface mb-3"></p>
+      <div>
+        <label for="stage-select" class="block text-xs font-semibold text-secondary mb-1">New Stage</label>
+        <select id="stage-select" class="w-full border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="hired">Hired</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModal('modal-update-stage')" class="flex-1 py-2 border border-outline-variant rounded-lg text-sm font-semibold text-secondary">Cancel</button>
+        <button type="submit" class="flex-1 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90">Update</button>
+      </div>
+    </form>
+  </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-function pageInit(user) {
-    document.querySelectorAll('.kanban-column').forEach(column => {
-        column.addEventListener('dragover', e => {
-            e.preventDefault();
-            column.classList.add('bg-surface-container-low');
+let allJobs = [];
+let allApplicants = [];
+let jobMap = {};
+let deptMap = {};
+
+function filterJobs() {
+    const s = document.getElementById('job-status-filter').value;
+    renderJobs(s ? allJobs.filter(j => j.status === s) : allJobs);
+}
+
+function renderJobs(jobs) {
+    const tbody = document.getElementById('jobs-tbody');
+    if (!jobs.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary text-sm">No job postings yet.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = jobs.map(j => {
+        const appCount = allApplicants.filter(a => a.job_id === j.id).length;
+        return `<tr class="hover:bg-surface-container-low/40 transition-colors">
+            <td class="px-4 py-3 font-semibold text-on-surface text-sm">${j.title}</td>
+            <td class="px-4 py-3 text-secondary text-sm">${deptMap[j.department_id] || '—'}</td>
+            <td class="px-4 py-3 text-secondary text-sm capitalize">${(j.employment_type || 'full-time').replace('-', ' ')}</td>
+            <td class="px-4 py-3">${statusBadge(j.status || 'open')}</td>
+            <td class="px-4 py-3 text-sm font-medium text-primary">${appCount}</td>
+            <td class="px-4 py-3 text-right">
+                <button onclick="deleteJob(${j.id})" class="p-1 text-secondary hover:text-error rounded transition-colors" title="Delete">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function filterApplicants() {
+    const job = document.getElementById('app-job-filter').value;
+    const stage = document.getElementById('app-status-filter').value;
+    let list = allApplicants;
+    if (job) list = list.filter(a => String(a.job_id) === job);
+    if (stage) list = list.filter(a => a.status === stage);
+    renderApplicants(list);
+}
+
+function renderApplicants(list) {
+    const tbody = document.getElementById('applicants-tbody');
+    if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary text-sm">No applicants found.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = list.map(a => `<tr class="hover:bg-surface-container-low/40 transition-colors">
+        <td class="px-4 py-3 font-medium text-on-surface text-sm">${a.name || '—'}</td>
+        <td class="px-4 py-3 text-secondary text-sm">${a.email || '—'}</td>
+        <td class="px-4 py-3 text-secondary text-sm">${jobMap[a.job_id] || '—'}</td>
+        <td class="px-4 py-3">${statusBadge(a.status || 'applied')}</td>
+        <td class="px-4 py-3 text-secondary text-sm">${fmtDate(a.applied_at || a.created_at)}</td>
+        <td class="px-4 py-3 text-right flex justify-end gap-1">
+            <button onclick="openUpdateStage(${a.id},'${(a.name||'').replace(/'/g,'')}','${a.status}')" class="px-2 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-lg hover:bg-primary/20">Stage</button>
+            <button onclick="deleteApplicant(${a.id})" class="p-1 text-secondary hover:text-error rounded transition-colors" title="Delete">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+        </td>
+    </tr>`).join('');
+}
+
+function openUpdateStage(id, name, currentStage) {
+    document.getElementById('stage-app-id').value = id;
+    document.getElementById('stage-app-name').textContent = `Applicant: ${name}`;
+    document.getElementById('stage-select').value = currentStage;
+    openModal('modal-update-stage');
+}
+
+async function deleteJob(id) {
+    if (!confirm('Delete this job posting?')) return;
+    const res = await apiFetch(`/recruitment/jobs/${id}`, { method: 'DELETE' });
+    if (res && (res.ok || res.status === 204)) { showToast('Job deleted.'); await loadData(); }
+    else showToast('Delete failed.', 'error');
+}
+
+async function deleteApplicant(id) {
+    if (!confirm('Delete this applicant?')) return;
+    const res = await apiFetch(`/recruitment/applicants/${id}`, { method: 'DELETE' });
+    if (res && (res.ok || res.status === 204)) { showToast('Applicant removed.'); await loadData(); }
+    else showToast('Delete failed.', 'error');
+}
+
+async function loadData() {
+    const [jobRes, appRes, deptRes] = await Promise.all([
+        apiFetch('/recruitment/jobs'),
+        apiFetch('/recruitment/applicants'),
+        apiFetch('/departments/'),
+    ]);
+
+    if (deptRes && deptRes.ok) {
+        const depts = await deptRes.json();
+        deptMap = Object.fromEntries(depts.map(d => [d.id, d.name]));
+        const sel = document.getElementById('job-dept');
+        if (sel) {
+            sel.innerHTML = '<option value="">— No Department —</option>' +
+                depts.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+        }
+    }
+
+    if (jobRes && jobRes.ok) {
+        allJobs = await jobRes.json();
+        jobMap = Object.fromEntries(allJobs.map(j => [j.id, j.title]));
+        document.getElementById('kpi-open').textContent = allJobs.filter(j => j.status === 'open').length;
+
+        const jobSel = document.getElementById('app-job-filter');
+        jobSel.innerHTML = '<option value="">All Jobs</option>' + allJobs.map(j => `<option value="${j.id}">${j.title}</option>`).join('');
+
+        const jobModal = document.getElementById('app-job');
+        if (jobModal) jobModal.innerHTML = '<option value="">Select job…</option>' + allJobs.map(j => `<option value="${j.id}">${j.title}</option>`).join('');
+
+        filterJobs();
+    }
+
+    if (appRes && appRes.ok) {
+        allApplicants = await appRes.json();
+        document.getElementById('kpi-applicants').textContent = allApplicants.length;
+        document.getElementById('kpi-interview').textContent = allApplicants.filter(a => a.status === 'interview').length;
+        const now = new Date();
+        document.getElementById('kpi-hired').textContent = allApplicants.filter(a => {
+            if (a.status !== 'hired') return false;
+            const d = new Date(a.applied_at || a.created_at || '');
+            return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+        }).length;
+        filterApplicants();
+    }
+}
+
+async function pageInit(user) {
+    await loadData();
+
+    document.getElementById('job-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/recruitment/jobs', {
+            method: 'POST',
+            body: JSON.stringify({
+                title: fd.get('title'),
+                department_id: fd.get('department_id') ? Number(fd.get('department_id')) : null,
+                employment_type: fd.get('employment_type') || 'full-time',
+                description: fd.get('description') || null,
+            }),
         });
-        column.addEventListener('dragleave', () => {
-            column.classList.remove('bg-surface-container-low');
-        });
+        if (res && res.ok) { showToast('Job posted!'); closeModal('modal-new-job'); e.target.reset(); await loadData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed.', 'error'); }
     });
 
-    // Toggle handling (visual only)
-    const toggleButtons = document.querySelectorAll('[role="toggle-view"] button');
-    toggleButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            toggleButtons.forEach(b => {
-                b.classList.remove('bg-white', 'shadow-sm', 'text-primary');
-                b.classList.add('hover:bg-surface-container-high', 'text-secondary');
-            });
-            btn.classList.add('bg-white', 'shadow-sm', 'text-primary');
-            btn.classList.remove('hover:bg-surface-container-high', 'text-secondary');
+    document.getElementById('applicant-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await apiFetch('/recruitment/applicants', {
+            method: 'POST',
+            body: JSON.stringify({
+                name: fd.get('name'),
+                email: fd.get('email'),
+                phone: fd.get('phone') || null,
+                job_id: Number.parseInt(fd.get('job_id'), 10),
+                status: fd.get('status') || 'applied',
+            }),
         });
+        if (res && res.ok) { showToast('Applicant added!'); closeModal('modal-new-applicant'); e.target.reset(); await loadData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Failed.', 'error'); }
     });
 
-    (async () => {
-        const [jobRes, appRes, deptRes] = await Promise.all([
-            apiFetch('/recruitment/jobs'),
-            apiFetch('/recruitment/applicants'),
-            apiFetch('/departments/'),
-        ]);
-
-        const deptMap = {};
-        if (deptRes && deptRes.ok) { const d = await deptRes.json(); d.forEach(x => deptMap[x.id] = x.name); }
-
-        let jobMap = {};
-        if (jobRes && jobRes.ok) {
-            const jobs = await jobRes.json();
-            jobs.forEach(j => jobMap[j.id] = j.title);
-            const cards = jobs.slice(0, 12).map(j => `
-                <div class="bg-white border border-outline-variant rounded-xl p-4 hover:shadow-md transition-shadow">
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-semibold text-sm text-on-surface">${j.title}</h4>
-                        ${statusBadge(j.status)}
-                    </div>
-                    <p class="text-xs text-secondary mb-3">${j.employment_type || 'Full-time'} · ${deptMap[j.department_id] || 'No Department'}</p>
-                    <p class="text-xs text-secondary line-clamp-2">${j.description || 'No description.'}</p>
-                    <div class="mt-3 flex gap-2">
-                        <button onclick="viewApplicants(${j.id})" class="flex-1 py-1.5 text-xs font-semibold border border-outline-variant rounded hover:bg-surface-container-low">View Applicants</button>
-                        <button onclick="closeJob(${j.id})" class="px-3 py-1.5 text-xs font-semibold text-error border border-error/30 rounded hover:bg-error/5">Close</button>
-                    </div>
-                </div>`).join('') || '<p class="col-span-3 text-center text-secondary text-sm py-8">No job postings yet.</p>';
-            const existingCards = document.querySelectorAll('.bg-white.border.border-outline-variant.rounded-xl.p-4');
-            if (existingCards.length > 0) {
-                existingCards[0].parentElement.innerHTML = cards;
-            }
-        }
-
-        if (appRes && appRes.ok) {
-            const applicants = await appRes.json();
-            const tbody = document.querySelector('table tbody');
-            if (tbody) {
-                tbody.innerHTML = applicants.length ? applicants.map(a => `
-                    <tr class="hover:bg-surface-container-low transition-colors border-b border-outline-variant">
-                        <td class="px-4 py-3 font-medium text-sm text-on-surface">${a.name}</td>
-                        <td class="px-4 py-3 text-sm text-secondary">${a.email}</td>
-                        <td class="px-4 py-3 text-sm text-secondary">${jobMap[a.job_id] || `Job #${a.job_id}`}</td>
-                        <td class="px-4 py-3">${statusBadge(a.status)}</td>
-                        <td class="px-4 py-3 text-sm text-secondary">${fmtDate(a.created_at)}</td>
-                        <td class="px-4 py-3 text-right">
-                            <button onclick="updateApplicant(${a.id},'hired')" class="px-2 py-1 bg-green-600 text-white text-xs rounded mr-1 hover:opacity-90">Hire</button>
-                            <button onclick="updateApplicant(${a.id},'rejected')" class="px-2 py-1 border border-outline-variant text-secondary text-xs rounded hover:bg-surface-container">Reject</button>
-                        </td>
-                    </tr>`).join('')
-                    : '<tr><td colspan="6" class="py-8 text-center text-secondary text-sm">No applicants yet.</td></tr>';
-            }
-        }
-
-        document.querySelectorAll('button').forEach(btn => {
-            const t = btn.textContent.trim();
-            if (t.includes('Post Job') || t.includes('New Job') || t.includes('Create Job Posting')) {
-                btn.addEventListener('click', () => openModal('modal-post-job'));
-            }
+    document.getElementById('stage-form')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const appId = document.getElementById('stage-app-id').value;
+        const newStage = document.getElementById('stage-select').value;
+        const res = await apiFetch(`/recruitment/applicants/${appId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ status: newStage }),
         });
-
-        document.getElementById('post-job-form')?.addEventListener('submit', async e => {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            const res = await apiFetch('/recruitment/jobs', {
-                method: 'POST',
-                body: JSON.stringify({ title: fd.get('title'), description: fd.get('description'), employment_type: fd.get('employment_type') || 'full-time', status: 'open' }),
-            });
-            if (res && res.ok) { showToast('Job posted!'); closeModal('modal-post-job'); location.reload(); }
-            else showToast('Failed to post job.', 'error');
-        });
-    })();
-}
-
-async function viewApplicants(jobId) {
-    const res = await apiFetch(`/recruitment/applicants?job_id=${jobId}`);
-    if (!res || !res.ok) return;
-    const apps = await res.json();
-    alert(`Applicants for Job #${jobId}:\n${apps.map(a => `${a.name} (${a.status})`).join('\n') || 'None yet.'}`);
-}
-
-async function closeJob(id) {
-    if (!confirm('Close this job posting?')) return;
-    const res = await apiFetch(`/recruitment/jobs/${id}`, { method: 'PUT', body: JSON.stringify({ status: 'closed' }) });
-    if (res && res.ok) { showToast('Job closed.'); location.reload(); }
-}
-
-async function updateApplicant(id, status) {
-    const res = await apiFetch(`/recruitment/applicants/${id}`, { method: 'PUT', body: JSON.stringify({ status }) });
-    if (res && res.ok) { showToast(`Applicant ${status}.`); location.reload(); }
-    else showToast('Update failed.', 'error');
+        if (res && res.ok) { showToast('Stage updated!'); closeModal('modal-update-stage'); await loadData(); }
+        else { const err = await res?.json(); showToast(err?.detail || 'Update failed.', 'error'); }
+    });
 }
 </script>
 {% endblock %}

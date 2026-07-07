@@ -4,89 +4,34 @@
 
 {% block content %}
 <div class="p-6 space-y-6">
-<!-- Hero: Learning Progress Overview -->
-<section class="mb-10">
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <div class="lg:col-span-2 relative overflow-hidden bg-primary-container rounded-xl p-8 text-on-primary shadow-sm border border-primary/20">
-      <div class="relative z-10">
-        <h2 class="font-headline-lg text-headline-lg mb-2">Welcome back, John!</h2>
-        <p class="text-on-primary/80 mb-8 max-w-md">You've completed 75% of your quarterly learning goals. Your next required compliance training is due in 12 days.</p>
-        <div class="grid grid-cols-3 gap-4">
-          <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20">
-            <p class="text-label-sm font-label-sm uppercase tracking-widest opacity-70 mb-1">In Progress</p>
-            <p class="text-headline-md font-headline-md">04</p>
-          </div>
-          <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20">
-            <p class="text-label-sm font-label-sm uppercase tracking-widest opacity-70 mb-1">Completed</p>
-            <p class="text-headline-md font-headline-md">12</p>
-          </div>
-          <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20">
-            <p class="text-label-sm font-label-sm uppercase tracking-widest opacity-70 mb-1">Learning Hours</p>
-            <p class="text-headline-md font-headline-md">32.5</p>
-          </div>
-        </div>
-      </div>
-      <!-- Decorative background element -->
-      <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary rounded-full blur-3xl opacity-30"></div>
+<!-- Hero: Live Learning Progress -->
+<section class="mb-6">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-primary text-white rounded-xl p-5">
+      <p class="text-xs uppercase tracking-widest opacity-70 mb-1">In Progress</p>
+      <p class="text-3xl font-bold" id="kpi-in-progress">—</p>
     </div>
-    <!-- Circular Progress Card -->
-    <div class="bg-white border border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-center">
-      <div class="relative w-32 h-32 mb-4">
-        <svg class="w-full h-full transform -rotate-90">
-          <circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
-          <circle class="text-primary transition-all duration-1000 ease-out" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="91.1" stroke-width="8"></circle>
-        </svg>
-        <div class="absolute inset-0 flex items-center justify-center flex-col">
-          <span class="text-headline-sm font-bold text-primary">75%</span>
-        </div>
-      </div>
-      <h3 class="font-headline-sm text-primary mb-1">Monthly Goal</h3>
-      <p class="text-body-sm text-outline">15 of 20 hours logged this month</p>
-      <button class="mt-4 text-primary font-bold text-label-md hover:underline flex items-center gap-1 transition-all">
-        View Detailed Report <span class="material-symbols-outlined text-sm">arrow_forward</span>
-      </button>
+    <div class="bg-white border border-outline-variant rounded-xl p-5">
+      <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-1">Completed</p>
+      <p class="text-3xl font-bold text-green-600" id="kpi-completed">—</p>
+    </div>
+    <div class="bg-white border border-outline-variant rounded-xl p-5">
+      <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-1">Total Courses</p>
+      <p class="text-3xl font-bold text-on-surface" id="kpi-courses">—</p>
+    </div>
+    <div class="bg-white border border-outline-variant rounded-xl p-5">
+      <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-1">Learning Hours</p>
+      <p class="text-3xl font-bold text-primary" id="kpi-hours">—</p>
     </div>
   </div>
 </section>
-<!-- Filters & Category Navigation -->
-<section class="mb-8">
-  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-    <div class="flex gap-2">
-      <button class="px-6 py-2 bg-primary text-white rounded-full font-label-md text-label-md transition-all shadow-sm">All Courses</button>
-      <button class="px-6 py-2 bg-white border border-outline-variant text-secondary rounded-full font-label-md text-label-md hover:bg-surface-container-low transition-all">Technical</button>
-      <button class="px-6 py-2 bg-white border border-outline-variant text-secondary rounded-full font-label-md text-label-md hover:bg-surface-container-low transition-all">Leadership</button>
-      <button class="px-6 py-2 bg-white border border-outline-variant text-secondary rounded-full font-label-md text-label-md hover:bg-surface-container-low transition-all">Compliance</button>
-      <button class="px-6 py-2 bg-white border border-outline-variant text-secondary rounded-full font-label-md text-label-md hover:bg-surface-container-low transition-all">Soft Skills</button>
-    </div>
-    <div class="flex items-center gap-3">
-      <div class="flex items-center gap-2 px-3 py-2 bg-white border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-all">
-        <span class="material-symbols-outlined text-outline text-lg">filter_list</span>
-        <span class="text-label-md font-label-md text-secondary">Advanced Filters</span>
-      </div>
-      <select class="bg-white border border-outline-variant rounded-lg px-3 py-2 text-label-md font-label-md text-secondary focus:ring-1 focus:ring-primary focus:border-primary outline-none">
-        <option>Sort by: Newest</option>
-        <option>Sort by: Popular</option>
-        <option>Sort by: Duration</option>
-      </select>
-    </div>
-  </div>
-</section>
-<!-- Featured & Recommended Bento Grid -->
-<section class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-12">
-  <!-- Featured Course (Large) -->
-  <div class="lg:col-span-3 bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row group transition-shadow hover:shadow-md">
-    <div class="md:w-1/2 relative h-64 md:h-full overflow-hidden">
-      <div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-      <div class="absolute top-4 left-4">
-        <span class="bg-tertiary text-on-tertiary px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">Featured</span>
-      </div>
-    </div>
-    <div class="md:w-1/2 p-8 flex flex-col justify-center">
-      <div class="flex items-center gap-2 mb-4">
-        <div class="flex text-yellow-500">
-          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-        </div>
-      </div>
+<!-- Category filter -->
+<section class="mb-4">
+  <div class="flex flex-wrap items-center gap-2">
+    <button id="cat-all" onclick="filterCourses('')" class="px-5 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-sm">All</button>
+    <div id="cat-buttons" class="flex flex-wrap gap-2"></div>
+    <div class="ml-auto">
+      <input id="course-search" oninput="filterCourses()" placeholder="Search courses…" class="border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none w-48"/>
     </div>
   </div>
 </section>
@@ -94,7 +39,7 @@
 <!-- All Courses Section -->
 <section class="mb-12">
   <div class="flex items-center justify-between mb-6">
-    <h3 class="font-headline-sm text-headline-sm text-on-surface">All Courses</h3>
+    <h3 class="text-lg font-bold text-on-surface">All Courses</h3>
     <button onclick="openModal('modal-add-course')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90">
       <span class="material-symbols-outlined text-[16px]">add</span> Add Course
     </button>
@@ -106,7 +51,7 @@
 
 <!-- Enrollments Section -->
 <section class="mb-12">
-  <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">My Enrollments</h3>
+  <h3 class="text-lg font-bold text-on-surface mb-4">My Enrollments</h3>
   <div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
     <table class="w-full text-left">
       <thead class="bg-surface-container-low border-b border-outline-variant">
@@ -163,6 +108,68 @@
 
 {% block scripts %}
 <script>
+let allCourses = [];
+let activeCat = '';
+
+function filterCourses(cat) {
+    if (cat !== undefined) activeCat = cat;
+    const q = (document.getElementById('course-search')?.value || '').toLowerCase();
+    const filtered = allCourses.filter(c => {
+        const matchCat = !activeCat || c.category === activeCat;
+        const matchQ = !q || c.title.toLowerCase().includes(q) || (c.category||'').toLowerCase().includes(q);
+        return matchCat && matchQ;
+    });
+    renderCourseGrid(filtered);
+    // Update button styles
+    document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.cat === activeCat
+            ? 'cat-btn px-5 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-sm'
+            : 'cat-btn px-5 py-2 bg-white border border-outline-variant text-secondary rounded-full text-sm font-medium hover:bg-surface-container-low';
+    });
+    const allBtn = document.getElementById('cat-all');
+    if (allBtn) allBtn.className = activeCat
+        ? 'px-5 py-2 bg-white border border-outline-variant text-secondary rounded-full text-sm font-medium hover:bg-surface-container-low'
+        : 'px-5 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-sm';
+}
+
+function renderCourseGrid(courses) {
+    const container = document.getElementById('course-grid');
+    if (!container) return;
+    if (!courses.length) { container.innerHTML = '<p class="text-secondary text-sm col-span-full text-center py-10">No courses found.</p>'; return; }
+    container.innerHTML = courses.map(c => `
+        <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md transition-shadow flex flex-col gap-3">
+            <div class="flex justify-between items-start">
+                <div class="flex-1">
+                    <p class="font-semibold text-sm text-on-surface">${c.title}</p>
+                    <p class="text-xs text-secondary mt-0.5">${c.category || 'General'} · ${c.duration_hours || 0}h</p>
+                </div>
+                <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${c.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}">${c.is_active ? 'Active' : 'Inactive'}</span>
+            </div>
+            <p class="text-xs text-secondary flex-1 line-clamp-3">${c.description || 'No description.'}</p>
+            <div class="flex gap-2 mt-auto">
+                <button onclick="enrollCourse(${c.id})" class="flex-1 py-1.5 bg-primary text-white text-xs font-semibold rounded-lg hover:opacity-90">Enroll</button>
+                <button onclick="deleteCourse(${c.id})" class="px-3 py-1.5 border border-error/30 text-error text-xs font-semibold rounded-lg hover:bg-error/5">Delete</button>
+            </div>
+        </div>`).join('');
+}
+
+async function loadCourses() {
+    const res = await apiFetch('/training/courses');
+    if (!res || !res.ok) return;
+    allCourses = await res.json();
+    document.getElementById('kpi-courses').textContent = allCourses.length;
+    const totalHours = allCourses.reduce((s, c) => s + (c.duration_hours || 0), 0);
+    document.getElementById('kpi-hours').textContent = totalHours.toFixed(1);
+
+    // Build category buttons
+    const cats = [...new Set(allCourses.map(c => c.category).filter(Boolean))];
+    document.getElementById('cat-buttons').innerHTML = cats.map(cat =>
+        `<button class="cat-btn px-5 py-2 bg-white border border-outline-variant text-secondary rounded-full text-sm font-medium hover:bg-surface-container-low" data-cat="${cat}" onclick="filterCourses('${cat}')">${cat}</button>`
+    ).join('');
+
+    filterCourses();
+}
+
 function pageInit(user) {
     loadCourses();
     loadEnrollments();
@@ -185,30 +192,6 @@ function pageInit(user) {
     });
 }
 
-async function loadCourses() {
-    const res = await apiFetch('/training/courses');
-    if (!res || !res.ok) return;
-    const courses = await res.json();
-    const container = document.getElementById('course-grid');
-    if (!container) return;
-    if (!courses.length) { container.innerHTML = '<p class="text-secondary text-sm col-span-full text-center py-10">No courses yet. Add the first one!</p>'; return; }
-    container.innerHTML = courses.map(c => `
-        <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-md transition-shadow flex flex-col gap-3">
-            <div class="flex justify-between items-start">
-                <div>
-                    <p class="font-semibold text-sm text-on-surface">${c.title}</p>
-                    <p class="text-xs text-secondary mt-0.5">${c.category || 'General'} · ${c.duration_hours || 0}h</p>
-                </div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}">${c.is_active ? 'Active' : 'Inactive'}</span>
-            </div>
-            <p class="text-xs text-secondary flex-1 line-clamp-3">${c.description || 'No description.'}</p>
-            <div class="flex gap-2 mt-auto">
-                <button onclick="enrollCourse(${c.id})" class="flex-1 py-1.5 bg-primary text-white text-xs font-semibold rounded-lg hover:opacity-90">Enroll</button>
-                <button onclick="deleteCourse(${c.id})" class="px-3 py-1.5 border border-error/30 text-error text-xs font-semibold rounded-lg hover:bg-error/5">Delete</button>
-            </div>
-        </div>`).join('');
-}
-
 async function loadEnrollments() {
     const [enrRes, empRes, courseRes] = await Promise.all([
         apiFetch('/training/enrollments'),
@@ -223,6 +206,12 @@ async function loadEnrollments() {
     if (courseRes && courseRes.ok) { const c = await courseRes.json(); c.forEach(x => courseMap[x.id] = x.title); }
     if (!enrRes || !enrRes.ok) { tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-secondary text-sm">Failed to load.</td></tr>'; return; }
     const enrollments = await enrRes.json();
+    // Update KPI counters from enrollments
+    const inProgress = enrollments.filter(e => e.status === 'enrolled' || e.status === 'in_progress').length;
+    const completed = enrollments.filter(e => e.status === 'completed').length;
+    document.getElementById('kpi-in-progress').textContent = inProgress;
+    document.getElementById('kpi-completed').textContent = completed;
+
     if (!enrollments.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-secondary text-sm">No enrollments yet.</td></tr>'; return; }
     tbody.innerHTML = enrollments.map(e => `
         <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">

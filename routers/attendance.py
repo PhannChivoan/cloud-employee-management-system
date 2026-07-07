@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
 from typing import Optional
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from database import get_db
 from models import User, Attendance, Employee
 from schemas import AttendanceClockIn, AttendanceClockOut, AttendanceUpdate, AttendanceResponse
@@ -38,7 +38,7 @@ def clock_in(payload: AttendanceClockIn, db: Session = Depends(get_db), _: User 
     record = Attendance(
         employee_id=payload.employee_id,
         date=today,
-        clock_in=datetime.utcnow(),
+        clock_in=datetime.now(timezone.utc),
         work_type=payload.work_type,
         note=payload.note,
         status="present",
@@ -70,7 +70,7 @@ def clock_out(payload: AttendanceClockOut, db: Session = Depends(get_db), _: Use
     if not record:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No open clock-in found")
 
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     record.clock_out = now
     # clock_in may be timezone-aware (TIMESTAMPTZ); strip tz for arithmetic
     clock_in_naive = record.clock_in.replace(tzinfo=None) if record.clock_in.tzinfo else record.clock_in

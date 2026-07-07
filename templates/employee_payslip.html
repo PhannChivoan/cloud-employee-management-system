@@ -24,15 +24,15 @@
 <!-- Action Header -->
 <div class="w-full max-w-[850px] flex justify-between items-center mb-6 no-print">
 <div>
-<h2 class="font-headline-md text-headline-md text-primary">Employee Payslip</h2>
-<p class="text-secondary font-body-sm">Detailed breakdown for pay period ending Oct 31, 2023</p>
+<h2 class="text-xl font-bold text-primary">Employee Payslip</h2>
+<p id="ps-subtitle" class="text-secondary text-xs">Loading payslip…</p>
 </div>
 <div class="flex gap-3">
-<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md hover:bg-surface-container transition-all cursor-pointer" onclick="window.print()">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant text-primary text-sm font-medium hover:bg-surface-container transition-all cursor-pointer" onclick="window.print()">
 <span class="material-symbols-outlined text-[18px]">print</span>
                     Print Payslip
                 </button>
-<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-all cursor-pointer">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary text-sm font-medium hover:opacity-90 transition-all cursor-pointer">
 <span class="material-symbols-outlined text-[18px]">download</span>
                     Download PDF
                 </button>
@@ -43,50 +43,50 @@
 <!-- Payslip Header -->
 <div class="flex justify-between items-start border-b-2 border-primary pb-8 mb-8">
 <div>
-<h3 class="font-headline-sm text-headline-sm text-primary mb-1">CloudHRM</h3>
-<p class="text-secondary font-body-sm">Enterprise Financial Solutions Inc.</p>
-<p class="text-secondary font-body-sm">100 Innovation Way, Silicon Valley, CA</p>
+<h3 class="text-lg font-bold text-primary mb-1">CloudHRM</h3>
+<p class="text-secondary text-xs">Enterprise Financial Solutions Inc.</p>
+<p class="text-secondary text-xs">100 Innovation Way, Silicon Valley, CA</p>
 </div>
 <div class="text-right">
-<div class="bg-primary-container text-on-primary px-3 py-1 mb-4 inline-block font-bold text-label-md tracking-widest uppercase">
+<div class="bg-primary-container text-on-primary px-3 py-1 mb-4 inline-block font-bold text-sm tracking-widest uppercase">
                         Official Payslip
                     </div>
-<p class="text-secondary font-label-md text-label-md">PERIOD: <span id="ps-period" class="text-on-surface font-bold ml-2">—</span></p>
-<p class="text-secondary font-label-md text-label-md">DATE: <span id="ps-date" class="text-on-surface font-bold ml-2">—</span></p>
+<p class="text-secondary text-sm font-medium">PERIOD: <span id="ps-period" class="text-on-surface font-bold ml-2">—</span></p>
+<p class="text-secondary text-sm font-medium">DATE: <span id="ps-date" class="text-on-surface font-bold ml-2">—</span></p>
 </div>
 </div>
 <!-- Employee Info Grid -->
 <div class="grid grid-cols-2 gap-8 mb-10 bg-surface-container-low p-6 border border-outline-variant">
 <div>
-<p class="text-secondary text-label-sm font-label-sm uppercase tracking-wider mb-1">Employee Details</p>
-<p id="ps-emp-name" class="font-headline-sm text-headline-sm text-on-surface">—</p>
+<p class="text-secondary text-xs uppercase tracking-wider mb-1">Employee Details</p>
+<p id="ps-emp-name" class="text-lg font-bold text-on-surface">—</p>
 <p id="ps-emp-id" class="text-primary font-bold">—</p>
-<p id="ps-emp-title" class="text-secondary font-body-sm mt-1">—</p>
+<p id="ps-emp-title" class="text-secondary text-xs mt-1">—</p>
 </div>
 <div class="text-right">
-<p class="text-secondary text-label-sm font-label-sm uppercase tracking-wider mb-1">Tax Information</p>
-<p class="text-on-surface font-body-md">Tax Code: <span class="font-bold">1257L</span></p>
-<p class="text-on-surface font-body-md">NI Number: <span class="font-bold">QQ 12 34 56 C</span></p>
-<p class="text-on-surface font-body-md">SSN: <span class="font-bold">***-**-4921</span></p>
+<p class="text-secondary text-xs uppercase tracking-wider mb-1">Pay Information</p>
+<p class="text-on-surface font-normal">Status: <span id="ps-pay-status" class="font-bold">—</span></p>
+<p class="text-on-surface font-normal">Department: <span id="ps-dept" class="font-bold">—</span></p>
+<p class="text-on-surface font-normal">Employment: <span id="ps-emp-type" class="font-bold">—</span></p>
 </div>
 </div>
 <!-- Earnings & Deductions -->
 <div class="flex flex-col lg:flex-row gap-12 mb-10">
 <!-- Earnings Table -->
 <div class="flex-1">
-<h4 class="text-label-md font-label-md uppercase tracking-widest text-primary border-b border-outline-variant pb-2 mb-4">Earnings</h4>
-<table class="w-full text-body-sm">
+<h4 class="text-sm text-sm font-medium uppercase tracking-widest text-primary border-b border-outline-variant pb-2 mb-4">Earnings</h4>
+<table class="w-full text-xs">
 <tbody><tr class="border-b border-surface-container-high">
-<td class="py-cell-padding-y text-on-surface">Base Salary</td>
-<td id="ps-basic" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+<td class="py-3 text-on-surface">Base Salary</td>
+<td id="ps-basic" class="py-3 text-right font-bold text-on-surface">—</td>
 </tr>
 <tr class="border-b border-surface-container-high">
-<td class="py-cell-padding-y text-on-surface">Bonuses</td>
-<td id="ps-bonuses" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+<td class="py-3 text-on-surface">Bonuses</td>
+<td id="ps-bonuses" class="py-3 text-right font-bold text-on-surface">—</td>
 </tr>
 <tr class="border-b border-surface-container-high">
-<td class="py-cell-padding-y text-on-surface">Allowances</td>
-<td id="ps-allowances" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+<td class="py-3 text-on-surface">Allowances</td>
+<td id="ps-allowances" class="py-3 text-right font-bold text-on-surface">—</td>
 </tr>
 <tr class="bg-surface-container-low font-bold">
 <td class="px-3 py-3 text-primary">Total Earnings</td>
@@ -96,15 +96,15 @@
 </div>
 <!-- Deductions Table -->
 <div class="flex-1">
-<h4 class="text-label-md font-label-md uppercase tracking-widest text-error border-b border-outline-variant pb-2 mb-4">Deductions</h4>
-<table class="w-full text-body-sm">
+<h4 class="text-sm text-sm font-medium uppercase tracking-widest text-error border-b border-outline-variant pb-2 mb-4">Deductions</h4>
+<table class="w-full text-xs">
 <tbody><tr class="border-b border-surface-container-high">
-<td class="py-cell-padding-y text-on-surface">Income Tax (PAYE)</td>
-<td id="ps-tax" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+<td class="py-3 text-on-surface">Income Tax (PAYE)</td>
+<td id="ps-tax" class="py-3 text-right font-bold text-on-surface">—</td>
 </tr>
 <tr class="border-b border-surface-container-high">
-<td class="py-cell-padding-y text-on-surface">Other Deductions</td>
-<td id="ps-deductions" class="py-cell-padding-y text-right font-bold text-on-surface">—</td>
+<td class="py-3 text-on-surface">Other Deductions</td>
+<td id="ps-deductions" class="py-3 text-right font-bold text-on-surface">—</td>
 </tr>
 <tr class="bg-surface-container-low font-bold">
 <td class="px-3 py-3 text-error">Total Deductions</td>
@@ -116,30 +116,30 @@
 <!-- Net Pay Summary Box -->
 <div class="bg-primary text-on-primary p-8 flex flex-col md:flex-row justify-between items-center rounded-lg shadow-lg">
 <div class="mb-4 md:mb-0">
-<p class="text-on-primary-container font-label-md text-label-md uppercase tracking-widest mb-1">Take Home Pay</p>
-<h2 id="ps-net" class="font-headline-lg text-[48px] leading-tight">Net Pay: —</h2>
+<p class="text-on-primary-container text-sm font-medium uppercase tracking-widest mb-1">Take Home Pay</p>
+<h2 id="ps-net" class="font-bold text-[48px] leading-tight">Net Pay: —</h2>
 </div>
 <div class="text-center md:text-right border-t md:border-t-0 md:border-l border-on-primary/20 pt-4 md:pt-0 md:pl-8">
-<p class="text-body-sm opacity-80 italic mb-2">Seven Thousand, Seven Hundred and Ten Dollars Only</p>
+<p id="ps-net-words" class="text-xs opacity-80 italic mb-2">—</p>
 <div class="flex items-center justify-center md:justify-end gap-2 text-on-primary-container">
 <span class="material-symbols-outlined">verified</span>
-<span class="font-bold text-label-md uppercase">Transaction Validated</span>
+<span class="font-bold text-sm uppercase">Transaction Validated</span>
 </div>
 </div>
 </div>
 <!-- Footer / Payment Info -->
 <div class="mt-12 pt-8 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-8">
 <div>
-<h5 class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-3">Bank Details</h5>
+<h5 class="text-xs text-secondary uppercase tracking-widest mb-3">Bank Details</h5>
 <p class="font-bold text-on-surface">Direct Deposit</p>
-<p id="ps-bank-name" class="text-on-surface-variant font-body-sm">—</p>
-<p class="text-on-surface-variant font-body-sm">Method: Bank Transfer</p>
+<p id="ps-bank-name" class="text-on-surface-variant text-xs">—</p>
+<p class="text-on-surface-variant text-xs">Method: Bank Transfer</p>
 </div>
 <div>
-<h5 class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-3">YTD Summary</h5>
-<p class="text-on-surface font-body-sm">Gross YTD: <span id="ps-ytd-gross" class="font-bold">—</span></p>
-<p class="text-on-surface font-body-sm">Tax YTD: <span id="ps-ytd-tax" class="font-bold">—</span></p>
-<p class="text-on-surface font-body-sm">Net YTD: <span id="ps-ytd-net" class="font-bold">—</span></p>
+<h5 class="text-xs text-secondary uppercase tracking-widest mb-3">YTD Summary</h5>
+<p class="text-on-surface text-xs">Gross YTD: <span id="ps-ytd-gross" class="font-bold">—</span></p>
+<p class="text-on-surface text-xs">Tax YTD: <span id="ps-ytd-tax" class="font-bold">—</span></p>
+<p class="text-on-surface text-xs">Net YTD: <span id="ps-ytd-net" class="font-bold">—</span></p>
 </div>
 <div class="flex flex-col items-end justify-end">
 <div class="w-32 h-16 border-b border-secondary mb-1"></div>
@@ -148,7 +148,7 @@
 </div>
 <!-- Confidential Notice -->
 <div class="mt-12 text-center">
-<p class="text-[10px] text-outline uppercase tracking-widest">Confidential Document • Generated by CloudHRM Automation • Oct 2023</p>
+<p id="ps-footer-date" class="text-[10px] text-outline uppercase tracking-widest">Confidential Document • Generated by CloudHRM Automation</p>
 </div>
 </div>
 <!-- Supportive Info Section (Non-Printable) -->
@@ -160,10 +160,10 @@
 </div>
 <div>
 <p class="font-bold text-on-surface">Pay Comparison</p>
-<p class="text-body-sm text-secondary">vs. Previous Month (Sept)</p>
+<p class="text-xs text-secondary">vs. Previous Month (Sept)</p>
 </div>
 </div>
-<p class="text-body-md text-on-surface-variant">Your net pay has increased by <span class="text-on-tertiary-fixed-variant font-bold">4.2%</span> due to 12.5 additional overtime hours clocked this period.</p>
+<p class="text-sm text-on-surface-variant">Your net pay has increased by <span class="text-on-tertiary-fixed-variant font-bold">4.2%</span> due to 12.5 additional overtime hours clocked this period.</p>
 </div>
 <div class="bg-surface-container p-6 rounded-xl border border-outline-variant">
 <div class="flex items-center gap-3 mb-4">
@@ -172,12 +172,12 @@
 </div>
 <div>
 <p class="font-bold text-on-surface">Pension Health</p>
-<p class="text-body-sm text-secondary">Retirement Fund Balance</p>
+<p class="text-xs text-secondary">Retirement Fund Balance</p>
 </div>
 </div>
 <div class="flex justify-between items-end">
-<p id="ps-pension-total" class="text-headline-sm font-headline-sm text-primary">—</p>
-<p id="ps-pension-this" class="text-label-sm font-label-sm text-secondary">—</p>
+<p id="ps-pension-total" class="text-lg font-semibold text-primary">—</p>
+<p id="ps-pension-this" class="text-xs text-secondary">—</p>
 </div>
 </div>
 </div>
@@ -205,9 +205,10 @@ async function pageInit(user) {
     const year = now.getFullYear();
     const month = now.getMonth() + 1;
 
-    // Get employee ID: from URL param or current user
+    // Get employee ID: from path (e.g. /payslip/5), query (?emp=5), or current user
+    const pathMatch = location.pathname.match(/\/payslip\/(\d+)/);
     const params = new URLSearchParams(location.search);
-    let empId = params.get('emp');
+    let empId = pathMatch?.[1] || params.get('emp');
     if (!empId) {
         const meRes = await apiFetch('/auth/me');
         if (meRes && meRes.ok) {
@@ -232,11 +233,15 @@ async function pageInit(user) {
         document.getElementById('ps-emp-name').textContent = `${emp.first_name} ${emp.last_name}`;
         document.getElementById('ps-emp-id').textContent = `EMP-${String(emp.id).padStart(4,'0')}`;
         document.getElementById('ps-emp-title').textContent = emp.job_title || '—';
+        document.getElementById('ps-dept').textContent = emp.department_id ? `Dept #${emp.department_id}` : 'Unassigned';
+        document.getElementById('ps-emp-type').textContent = (emp.employment_type || 'Full-time').replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    // Period
+    // Period + subtitle
     document.getElementById('ps-period').textContent = `${MONTHS_LONG[month-1].toUpperCase()} ${year}`;
     document.getElementById('ps-date').textContent = now.toLocaleDateString('en-US', { month:'short', day:'2-digit', year:'numeric' }).toUpperCase();
+    document.getElementById('ps-subtitle').textContent = `Pay period: ${MONTHS_LONG[month-1]} ${year}`;
+    document.getElementById('ps-footer-date').textContent = `Confidential Document • Generated by CloudHRM Automation • ${MONTHS_LONG[month-1]} ${year}`;
 
     // YTD from all records
     if (allSlipsRes && allSlipsRes.ok) {
@@ -264,10 +269,15 @@ async function pageInit(user) {
     document.getElementById('ps-tax').textContent = `(${fmtCurrency(slip.tax || 0)})`;
     document.getElementById('ps-deductions').textContent = `(${fmtCurrency(slip.deductions || 0)})`;
     document.getElementById('ps-total-ded').textContent = `(${fmtCurrency((slip.tax||0) + (slip.deductions||0))})`;
-    document.getElementById('ps-net').textContent = `Net Pay: ${fmtCurrency(slip.net_salary || 0)}`;
+    const net = slip.net_salary || 0;
+    document.getElementById('ps-net').textContent = `Net Pay: ${fmtCurrency(net)}`;
+    document.getElementById('ps-pay-status').textContent = (slip.status || 'Draft').charAt(0).toUpperCase() + (slip.status || 'draft').slice(1);
     document.getElementById('ps-bank-name').textContent = slip.status === 'paid' ? 'Payment processed' : 'Pending payment';
     document.getElementById('ps-pension-this').textContent = `+ ${fmtCurrency(slip.deductions || 0)} this month`;
-    document.getElementById('ps-pension-total').textContent = fmtCurrency(slip.net_salary || 0);
+    document.getElementById('ps-pension-total').textContent = fmtCurrency(net);
+    // Convert net to words (simple)
+    document.getElementById('ps-net-words').textContent = `${fmtCurrency(net)} — ${slip.status === 'paid' ? 'Paid' : 'Pending'}`;
+    document.getElementById('ps-pay-status').textContent = (slip.status || 'draft').charAt(0).toUpperCase() + (slip.status || 'draft').slice(1);
 }
 </script>
 {% endblock %}

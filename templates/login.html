@@ -127,7 +127,14 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
             errBanner.classList.remove('hidden');
         } else {
             localStorage.setItem('ems_token', data.access_token);
-            location.href = '/dashboard';
+            // Fetch role to redirect to the correct dashboard
+            try {
+                const meRes = await fetch('/auth/me', { headers: { 'Authorization': 'Bearer ' + data.access_token } });
+                const me = meRes.ok ? await meRes.json() : null;
+                location.href = (me?.role === 'employee') ? '/my/dashboard' : '/dashboard';
+            } catch (_) {
+                location.href = '/dashboard';
+            }
         }
     } catch (err) {
         errBanner.textContent = 'Network error. Please try again.';

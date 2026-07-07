@@ -26,6 +26,11 @@ async function loadCurrentUser() {
     const res = await apiFetch('/auth/me');
     if (!res || !res.ok) return null;
     const user = await res.json();
+    // Fallback: if the JWT-embedded employee is missing, fetch it directly
+    if (!user.employee) {
+        const empRes = await apiFetch('/employees/me');
+        if (empRes && empRes.ok) user.employee = await empRes.json();
+    }
     const name = user.employee ? `${user.employee.first_name} ${user.employee.last_name}` : user.email.split('@')[0];
     const ini = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
     document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = name);

@@ -1,291 +1,147 @@
 {% extends "base.html" %}
 {% block title %}Org Chart - CloudHRM{% endblock %}
-{% block page_heading %}Org Chart{% endblock %}
+{% block page_heading %}Organizational Chart{% endblock %}
 
 {% block content %}
-<div class="p-6 space-y-6">
-<style>
-    .org-canvas {
-        background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-        background-size: 32px 32px;
-        cursor: grab;
-    }
-    .org-canvas:active { cursor: grabbing; }
+<div class="p-6 space-y-5">
 
-    .connector-v { width: 1px; background-color: #cbd5e1; height: 24px; margin: 0 auto; }
-    .connector-h-wrapper { display: flex; width: 100%; position: relative; }
-    .connector-h-line { height: 1px; background-color: #cbd5e1; flex-grow: 1; }
+<!-- Controls -->
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center gap-2">
+    <select id="dept-filter-sel" onchange="renderChart()" class="border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+      <option value="">All Departments</option>
+    </select>
+  </div>
+  <div class="flex items-center gap-2 text-xs text-secondary">
+    <span class="w-3 h-3 rounded-full bg-primary inline-block"></span><span>Manager</span>
+    <span class="w-3 h-3 rounded-full bg-green-500 inline-block ml-2"></span><span>Employee</span>
+  </div>
+</div>
 
-    .tree-node { transition: all 0.3s ease-in-out; }
-    .node-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .node-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,35,111,0.08); }
-</style>
-<!-- Controls Overlay -->
-<div class="fixed bottom-8 right-8 flex flex-col space-y-3 z-30">
-<div class="bg-white rounded-xl shadow-lg border border-outline-variant p-1.5 flex flex-col space-y-1">
-<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-secondary hover:text-primary transition-all" title="Zoom In">
-<span class="material-symbols-outlined">add</span>
-</button>
-<div class="h-px bg-outline-variant mx-2"></div>
-<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-secondary hover:text-primary transition-all" title="Zoom Out">
-<span class="material-symbols-outlined">remove</span>
-</button>
+<!-- Stats -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-primary" id="stat-total">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Total Staff</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-on-surface" id="stat-depts">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Departments</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-green-600" id="stat-active">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Active</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-4 text-center">
+    <p class="text-2xl font-bold text-orange-500" id="stat-managers">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Managers</p>
+  </div>
 </div>
-<button class="bg-white rounded-xl shadow-lg border border-outline-variant px-4 py-2.5 flex items-center justify-center space-x-2 text-secondary hover:text-primary transition-all font-label-md text-label-md">
-<span class="material-symbols-outlined">center_focus_strong</span>
-<span>Recenter</span>
-</button>
-<button class="bg-primary text-white rounded-xl shadow-lg px-4 py-2.5 flex items-center justify-center space-x-2 hover:bg-primary-container transition-all font-label-md text-label-md">
-<span class="material-symbols-outlined">download</span>
-<span>Export Chart</span>
-</button>
+
+<!-- Chart -->
+<div id="org-chart-root" class="overflow-x-auto pb-6">
+  <p class="text-secondary text-sm text-center py-12">Loading chart…</p>
 </div>
-<!-- Scrollable Canvas Area -->
-<div class="w-full overflow-auto org-canvas flex items-start justify-center p-20" id="canvas-container" style="height: calc(100vh - 160px);">
-<div class="inline-flex flex-col items-center" id="org-tree">
-<!-- LEVEL 1: CEO -->
-<div class="tree-node flex flex-col items-center">
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-primary text-body-md">Sarah Jenkins</h3>
-<p class="text-xs text-secondary font-medium">Chief Executive Officer</p>
-<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-primary/5 text-primary text-[9px] font-bold tracking-wider uppercase">Executive Office</span>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">remove</span>
-</div>
-</div>
-<div class="connector-v"></div>
-<!-- LEVEL 2: VPs -->
-<div class="flex space-x-12 relative">
-<!-- Horizontal line across top of VPs -->
-<div class="absolute top-0 left-[128px] right-[128px] h-px bg-slate-300"></div>
-<!-- VP of Operations -->
-<div class="tree-node flex flex-col items-center">
-<div class="connector-v"></div>
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-on-surface text-body-md">Marcus Rivera</h3>
-<p class="text-xs text-secondary font-medium">VP, Operations</p>
-<div class="mt-2 flex items-center justify-between">
-<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant text-[9px] font-bold">OPERATIONS</span>
-<span class="text-[9px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">128</span>
-</div>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</div>
-</div>
-</div>
-<!-- VP of Engineering -->
-<div class="tree-node flex flex-col items-center">
-<div class="connector-v"></div>
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm ring-2 ring-primary/10">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-on-surface text-body-md">Elena Chen</h3>
-<p class="text-xs text-secondary font-medium">VP, Engineering</p>
-<div class="mt-2 flex items-center justify-between">
-<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant text-[9px] font-bold">TECH</span>
-<span class="text-[9px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">245</span>
-</div>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">remove</span>
-</div>
-</div>
-<div class="connector-v"></div>
-<!-- LEVEL 3: Directors under Engineering -->
-<div class="flex space-x-12 relative">
-<div class="absolute top-0 left-[128px] right-[128px] h-px bg-slate-300"></div>
-<!-- Director of Cloud Ops -->
-<div class="tree-node flex flex-col items-center">
-<div class="connector-v"></div>
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-on-surface text-body-md">David Miller</h3>
-<p class="text-xs text-secondary font-medium">Director, Cloud Ops</p>
-<div class="mt-2 flex items-center justify-between">
-<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant text-[9px] font-bold">INFRA</span>
-<span class="text-[9px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">42</span>
-</div>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</div>
-</div>
-</div>
-<!-- Director of Product -->
-<div class="tree-node flex flex-col items-center">
-<div class="connector-v"></div>
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm border-l-4 border-l-primary">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-on-surface text-body-md">Aria Sterling</h3>
-<p class="text-xs text-secondary font-medium">Director, Product</p>
-<div class="mt-2 flex items-center justify-between">
-<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant text-[9px] font-bold">PRODUCT</span>
-<span class="text-[9px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">18</span>
-</div>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">remove</span>
-</div>
-</div>
-<div class="connector-v"></div>
-<!-- LEVEL 4: Manager under Product -->
-<div class="tree-node flex flex-col items-center">
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-on-surface text-body-md">Rahul Gupta</h3>
-<p class="text-xs text-secondary font-medium">Sr. Product Manager</p>
-<div class="mt-2 flex items-center justify-between">
-<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant text-[9px] font-bold">HR MODULE</span>
-<span class="text-[9px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">6</span>
-</div>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- VP of Sales -->
-<div class="tree-node flex flex-col items-center">
-<div class="connector-v"></div>
-<div class="node-card relative bg-white border border-outline-variant p-4 rounded-xl w-64 shadow-sm">
-<div class="flex items-center space-x-4">
-<div class="w-full h-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm rounded-full">?</div>
-<div>
-<h3 class="font-bold text-on-surface text-body-md">Jameson Wolfe</h3>
-<p class="text-xs text-secondary font-medium">VP, Global Sales</p>
-<div class="mt-2 flex items-center justify-between">
-<span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant text-[9px] font-bold">SALES</span>
-<span class="text-[9px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">312</span>
-</div>
-</div>
-</div>
-<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border border-outline-variant rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Mini-Map (Atmospheric Effect) -->
-<div class="fixed bottom-8 left-72 w-48 h-32 bg-white/80 backdrop-blur-md rounded-xl border border-outline-variant shadow-lg p-2 z-30 pointer-events-none">
-<p class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1.5">Navigator</p>
-<div class="w-full h-20 bg-surface-container rounded border border-outline-variant/30 relative overflow-hidden">
-<div class="absolute top-4 left-1/2 -translate-x-1/2 w-4 h-2 bg-primary/20 rounded-sm"></div>
-<div class="absolute top-8 left-1/4 w-8 h-4 bg-primary/40 border border-primary/60 rounded-sm"></div>
-<div class="absolute top-8 left-1/2 translate-x-2 w-8 h-4 bg-primary/20 rounded-sm"></div>
-<!-- Current Viewport Indicator -->
-<div class="absolute top-0 left-0 w-full h-full border-2 border-primary/30 ring-inset ring-2 ring-primary/10"></div>
-</div>
-</div>
+
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-// Simple Canvas Interaction Logic
-const container = document.getElementById('canvas-container');
-let isDragging = false;
-let startX, startY, scrollLeft, scrollTop;
+let allEmps = [];
+let allDepts = [];
+let deptMap = {};
 
-container.addEventListener('mousedown', (e) => {
-    isDragging = true;
-    container.classList.add('cursor-grabbing');
-    startX = e.pageX - container.offsetLeft;
-    startY = e.pageY - container.offsetTop;
-    scrollLeft = container.scrollLeft;
-    scrollTop = container.scrollTop;
-});
+function empCard(emp, isManager) {
+    const name = `${emp.first_name} ${emp.last_name}`;
+    const ini = initials(name);
+    const borderCls = isManager ? 'border-primary shadow-md' : 'border-outline-variant';
+    const avatarCls = isManager ? 'bg-primary text-white border-primary' : 'bg-green-50 text-green-700 border-green-400';
+    const photo = emp.photo_url
+        ? `<img src="/uploads/${emp.photo_url.replace(/^uploads\//,'')}" class="w-12 h-12 rounded-full object-cover border-2 ${isManager ? 'border-primary' : 'border-green-400'}" alt="${name}">`
+        : `<div class="w-12 h-12 rounded-full ${avatarCls} border-2 flex items-center justify-center text-sm font-bold">${ini}</div>`;
+    return `<div class="bg-white border-2 ${borderCls} rounded-xl p-3 w-44 flex flex-col items-center gap-2 hover:shadow-lg transition-shadow">
+        ${photo}
+        <div class="text-center">
+            <p class="text-sm font-bold text-on-surface leading-tight">${name}</p>
+            <p class="text-xs text-secondary mt-0.5">${emp.job_title || '—'}</p>
+            ${isManager ? '<span class="mt-1 inline-block text-[9px] font-bold uppercase tracking-wider bg-primary/10 text-primary px-2 py-0.5 rounded-full">Manager</span>' : ''}
+        </div>
+    </div>`;
+}
 
-container.addEventListener('mouseleave', () => {
-    isDragging = false;
-    container.classList.remove('cursor-grabbing');
-});
+function renderChart() {
+    const filterDept = document.getElementById('dept-filter-sel').value;
+    const root = document.getElementById('org-chart-root');
+    let depts = filterDept ? allDepts.filter(d => String(d.id) === filterDept) : allDepts;
+    let emps = filterDept ? allEmps.filter(e => String(e.department_id) === filterDept) : allEmps;
 
-container.addEventListener('mouseup', () => {
-    isDragging = false;
-    container.classList.remove('cursor-grabbing');
-});
+    if (!emps.length) {
+        root.innerHTML = '<p class="text-secondary text-sm text-center py-12">No employees to display.</p>';
+        return;
+    }
 
-container.addEventListener('mousemove', (e) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    const x = e.pageX - container.offsetLeft;
-    const y = e.pageY - container.offsetTop;
-    const walkX = (x - startX) * 1.5;
-    const walkY = (y - startY) * 1.5;
-    container.scrollLeft = scrollLeft - walkX;
-});
+    let html = '<div class="space-y-10 py-4">';
+    const managerIds = new Set(emps.map(e => e.manager_id).filter(Boolean));
 
-async function pageInit(user) {
-    const [deptRes, empRes] = await Promise.all([
-        apiFetch('/departments/'),
-        apiFetch('/employees/?limit=200'),
-    ]);
-    if (!deptRes || !deptRes.ok || !empRes || !empRes.ok) return;
+    depts.forEach(dept => {
+        const deptEmps = emps.filter(e => e.department_id === dept.id);
+        if (!deptEmps.length) return;
+        const mgrs = deptEmps.filter(e => managerIds.has(e.id) || !e.manager_id);
+        const reps = deptEmps.filter(e => !mgrs.find(m => m.id === e.id));
 
-    const depts = await deptRes.json();
-    const employees = await empRes.json();
-    const empByDept = {};
-    employees.forEach(e => {
-        const key = e.department_id || 'none';
-        if (!empByDept[key]) empByDept[key] = [];
-        empByDept[key].push(e);
+        html += `<div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px flex-1 bg-outline-variant"></div>
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary px-3 py-1 bg-surface-container rounded-full">${dept.name} &middot; ${deptEmps.length} people</span>
+            <div class="h-px flex-1 bg-outline-variant"></div>
+          </div>
+          <div class="flex flex-col items-center gap-4">
+            ${mgrs.length ? `<div class="flex gap-4 justify-center flex-wrap">${mgrs.map(m => empCard(m, true)).join('')}</div>` : ''}
+            ${mgrs.length && reps.length ? '<div class="w-px h-5 bg-outline-variant"></div>' : ''}
+            ${reps.length ? `<div class="flex gap-4 justify-center flex-wrap">${reps.map(e => empCard(e, false)).join('')}</div>` : ''}
+          </div>
+        </div>`;
     });
 
-    const chartContainer = document.getElementById('org-chart-container') || document.querySelector('[class*="overflow-x-auto"]');
-    if (!chartContainer) return;
+    const noDept = emps.filter(e => !e.department_id);
+    if (noDept.length && !filterDept) {
+        html += `<div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px flex-1 bg-outline-variant"></div>
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary px-3 py-1 bg-surface-container rounded-full">Unassigned &middot; ${noDept.length} people</span>
+            <div class="h-px flex-1 bg-outline-variant"></div>
+          </div>
+          <div class="flex gap-4 justify-center flex-wrap">${noDept.map(e => empCard(e, false)).join('')}</div>
+        </div>`;
+    }
 
-    const deptCards = depts.map(d => {
-        const members = empByDept[d.id] || [];
-        const memberHtml = members.slice(0, 4).map(e => `
-            <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-surface-container-low">
-                <div class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold flex-shrink-0">${initials(e.first_name + ' ' + e.last_name)}</div>
-                <div class="min-w-0">
-                    <p class="text-xs font-medium text-on-surface truncate">${e.first_name} ${e.last_name}</p>
-                    <p class="text-[10px] text-secondary truncate">${e.job_title || 'Employee'}</p>
-                </div>
-            </div>`).join('');
-        return `
-            <div class="bg-white border border-outline-variant rounded-xl p-4 min-w-[220px] max-w-[260px] flex-shrink-0 shadow-sm">
-                <div class="flex items-center gap-3 mb-3 pb-3 border-b border-outline-variant">
-                    <div class="p-2 bg-primary/10 rounded-lg"><span class="material-symbols-outlined text-primary text-[20px]">corporate_fare</span></div>
-                    <div>
-                        <p class="font-semibold text-sm text-on-surface">${d.name}</p>
-                        <p class="text-xs text-secondary">${members.length} member${members.length !== 1 ? 's' : ''}</p>
-                    </div>
-                </div>
-                <div class="space-y-1">${memberHtml}</div>
-                ${members.length > 4 ? `<p class="text-xs text-secondary mt-2 text-center">+${members.length - 4} more</p>` : ''}
-            </div>`;
-    }).join('');
+    html += '</div>';
+    root.innerHTML = html;
+}
 
-    chartContainer.innerHTML = `<div class="flex gap-6 p-6 min-w-max">${deptCards}</div>`;
+async function pageInit(user) {
+    const [empRes, deptRes] = await Promise.all([
+        apiFetch('/employees/?limit=500'),
+        apiFetch('/departments/'),
+    ]);
+
+    if (deptRes && deptRes.ok) {
+        allDepts = await deptRes.json();
+        allDepts.forEach(d => { deptMap[d.id] = d.name; });
+        document.getElementById('stat-depts').textContent = allDepts.length;
+        const sel = document.getElementById('dept-filter-sel');
+        sel.innerHTML = '<option value="">All Departments</option>' +
+            allDepts.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+    }
+    if (empRes && empRes.ok) {
+        allEmps = await empRes.json();
+        document.getElementById('stat-total').textContent = allEmps.length;
+        document.getElementById('stat-active').textContent = allEmps.filter(e => e.status === 'active').length;
+        const managerIds = new Set(allEmps.map(e => e.manager_id).filter(Boolean));
+        document.getElementById('stat-managers').textContent = managerIds.size;
+    }
+    renderChart();
 }
 </script>
 {% endblock %}

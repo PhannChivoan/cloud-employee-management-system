@@ -18,7 +18,8 @@ def list_leave_types(db: Session = Depends(get_db), _: User = Depends(get_curren
 
 @router.post("/types", response_model=LeaveTypeResponse, status_code=status.HTTP_201_CREATED)
 def create_leave_type(payload: LeaveTypeCreate, db: Session = Depends(get_db), _: User = Depends(require_hr_or_admin)):
-    leave_type = LeaveType(**payload.model_dump())
+    days = payload.days_allowed or payload.max_days_per_year or 0
+    leave_type = LeaveType(name=payload.name, days_allowed=days, description=payload.description)
     db.add(leave_type)
     db.commit()
     db.refresh(leave_type)
@@ -66,12 +67,13 @@ def create_balance(payload: LeaveBalanceCreate, db: Session = Depends(get_db), _
 
 
 @router.get("/requests", response_model=list[LeaveRequestResponse])
-def list_leave_requests(employee_id: Optional[int] = None, status_filter: Optional[str] = None, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+def list_leave_requests(employee_id: Optional[int] = None, status: Optional[str] = None, status_filter: Optional[str] = None, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
     query = db.query(LeaveRequest)
     if employee_id:
         query = query.filter(LeaveRequest.employee_id == employee_id)
-    if status_filter:
-        query = query.filter(LeaveRequest.status == status_filter)
+    effective_status = status or status_filter
+    if effective_status:
+        query = query.filter(LeaveRequest.status == effective_status)
     return query.order_by(LeaveRequest.created_at.desc()).all()
 
 

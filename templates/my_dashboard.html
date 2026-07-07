@@ -352,44 +352,50 @@ function showClockWidget(state, todayRecord) {
 
 // ── Clock actions ──────────────────────────────────────────
 async function clockIn() {
-    if (!myEmpId) return;
+    if (!myEmpId) { showToast('No employee profile linked to your account.', 'error'); return; }
     const btn = document.querySelector('#clock-idle button');
     if (btn) { btn.disabled = true; btn.textContent = 'Clocking in…'; }
-
-    // Capture current time BEFORE the API call so the timer starts at 00:00:00
     const localNow = Date.now();
-
-    const res = await apiFetch('/attendance/clock-in', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
-    if (res && res.ok) {
-        const record = await res.json();
-        isClockedIn = true;
-        // Use localNow so timer starts from 0 (any API latency is negligible)
-        const fakeRecord = { ...record, _localStart: localNow };
-        showClockWidget('running', fakeRecord);
-        showToast('Clocked in! Timer started.');
-        refreshAttendanceTable();
-    } else {
-        const e = await res?.json();
-        showToast(e?.detail || 'Clock-in failed.', 'error');
+    try {
+        const res = await apiFetch('/attendance/clock-in', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
+        if (res && res.ok) {
+            const record = await res.json();
+            isClockedIn = true;
+            showClockWidget('running', { ...record, _localStart: localNow });
+            showToast('Clocked in! Timer started.');
+            refreshAttendanceTable();
+        } else {
+            let msg = 'Clock-in failed.';
+            try { const e = await res.json(); msg = e?.detail || msg; } catch(_) {}
+            showToast(msg, 'error');
+            if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-base">login</span> Clock In'; }
+        }
+    } catch(err) {
+        showToast('Network error: ' + err.message, 'error');
         if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-base">login</span> Clock In'; }
     }
 }
 
 async function clockOut() {
-    if (!myEmpId) return;
+    if (!myEmpId) { showToast('No employee profile linked to your account.', 'error'); return; }
     const btn = document.querySelector('#clock-running button');
     if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
-    const res = await apiFetch('/attendance/clock-out', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
-    if (res && res.ok) {
-        const record = await res.json();
-        isClockedIn = false;
-        isClockedOut = true;
-        showToast('Clocked out! Attendance saved.');
-        showClockWidget('done', record);
-        refreshAttendanceTable();
-    } else {
-        const e = await res?.json();
-        showToast(e?.detail || 'Clock-out failed.', 'error');
+    try {
+        const res = await apiFetch('/attendance/clock-out', { method: 'POST', body: JSON.stringify({ employee_id: myEmpId }) });
+        if (res && res.ok) {
+            const record = await res.json();
+            isClockedIn = false; isClockedOut = true;
+            showToast('Clocked out! Attendance saved.');
+            showClockWidget('done', record);
+            refreshAttendanceTable();
+        } else {
+            let msg = 'Clock-out failed.';
+            try { const e = await res.json(); msg = e?.detail || msg; } catch(_) {}
+            showToast(msg, 'error');
+            if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-base">logout</span> Clock Out'; }
+        }
+    } catch(err) {
+        showToast('Network error: ' + err.message, 'error');
         if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-base">logout</span> Clock Out'; }
     }
 }
@@ -432,77 +438,104 @@ async function loadDashboard() {
     if (!myEmpId) return;
     const now = new Date();
     const yr = now.getFullYear(), mo = now.getMonth() + 1;
-    // Use the LOCAL date, not toISOString() (which is UTC and can land on a
-    // different day/month than the user's actual local day, causing today's
-    // record to be missed entirely and the table/widget to look empty).
     const todayStr = localDateStr(now);
 
-    const [attRes, leaveReqRes, leaveTypeRes, payRes] = await Promise.all([
+    // Fetch all sections in parallel; failures are isolated below
+    const [attRes, leaveReqRes, leaveTypeRes, leaveBalRes, payRes] = await Promise.all([
         apiFetch(`/attendance/?employee_id=${myEmpId}&start_date=${yr}-${String(mo).padStart(2,'0')}-01&end_date=${lastDayOfMonth(yr, mo)}`),
         apiFetch(`/leave/requests?employee_id=${myEmpId}`),
         apiFetch('/leave/types'),
+        apiFetch(`/leave/balances?employee_id=${myEmpId}`),
         apiFetch(`/payroll/records?employee_id=${myEmpId}`),
     ]);
 
-    // Attendance + clock widget
-    if (attRes && attRes.ok) {
-        const att = await attRes.json();
-        const presentDays = att.filter(a => a.status === 'present' || a.clock_in).length;
-        document.getElementById('kpi-present').textContent = presentDays;
-        renderAttTable(att);
-
-        // Match today's row by LOCAL date string (a.date is the plain
-        // YYYY-MM-DD the server stored; comparing it to the browser's UTC
-        // date was the bug that made a completed/active session look idle).
-        const today = att.find(a => a.date?.slice(0,10) === todayStr);
-        if (today && today.clock_in && today.clock_out) {
-            showClockWidget('done', today);
-        } else if (today && today.clock_in && !today.clock_out) {
-            isClockedIn = true;
-            showClockWidget('running', today);
+    // ── Attendance + clock widget ──────────────────────────
+    try {
+        if (attRes && attRes.ok) {
+            const att = await attRes.json();
+            const presentDays = att.filter(a => a.status === 'present' || a.clock_in).length;
+            document.getElementById('kpi-present').textContent = presentDays;
+            renderAttTable(att);
+            const today = att.find(a => a.date?.slice(0,10) === todayStr);
+            if (today && today.clock_in && today.clock_out) {
+                showClockWidget('done', today);
+            } else if (today && today.clock_in && !today.clock_out) {
+                isClockedIn = true;
+                showClockWidget('running', today);
+            } else {
+                showClockWidget('idle');
+            }
         } else {
             showClockWidget('idle');
+            document.getElementById('att-tbody').innerHTML =
+                '<tr><td colspan="5" class="px-5 py-6 text-center text-secondary text-sm">No attendance data.</td></tr>';
         }
-    } else {
+    } catch(err) {
+        console.error('Attendance section error:', err);
         showClockWidget('idle');
+        document.getElementById('att-tbody').innerHTML =
+            '<tr><td colspan="5" class="px-5 py-6 text-center text-error text-sm">Failed to load attendance.</td></tr>';
     }
 
-    // Leave
-    if (leaveReqRes && leaveReqRes.ok) {
-        const leaves = await leaveReqRes.json();
+    // ── Leave requests ─────────────────────────────────────
+    try {
         const leaveEl = document.getElementById('leave-list');
-        leaveEl.innerHTML = leaves.length ? leaves.slice(0,5).map(l => `
-            <div class="px-5 py-3 flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-medium text-on-surface">${fmtDate(l.start_date)} – ${fmtDate(l.end_date)}</p>
-                    <p class="text-xs text-secondary">${l.days_count || 1} day(s) · ${l.reason || 'No reason given'}</p>
-                </div>
-                ${statusBadge(l.status)}
-            </div>`).join('')
-            : '<p class="px-5 py-6 text-sm text-secondary text-center">No leave requests yet.</p>';
-
-        const approved = leaves.filter(l => l.status === 'approved').length;
-        document.getElementById('kpi-leave-balance').textContent = Math.max(0, 21 - approved);
-    }
-
-    // Leave types for modal
-    if (leaveTypeRes && leaveTypeRes.ok) {
-        const types = await leaveTypeRes.json();
-        const sel = document.getElementById('lf-type');
-        if (sel) sel.innerHTML = '<option value="">Select type…</option>' +
-            types.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-    }
-
-    // Payroll — show last net pay (only appears after HR runs payroll)
-    if (payRes && payRes.ok) {
-        const pays = await payRes.json();
-        if (pays.length) {
-            const sorted = [...pays].sort((a, b) => b.year !== a.year ? b.year - a.year : b.month - a.month);
-            document.getElementById('kpi-last-pay').textContent = fmtCurrency(sorted[0].net_salary || 0);
+        if (leaveReqRes && leaveReqRes.ok) {
+            const leaves = await leaveReqRes.json();
+            leaveEl.innerHTML = leaves.length ? leaves.slice(0,5).map(l => `
+                <div class="px-5 py-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-on-surface">${fmtDate(l.start_date)} – ${fmtDate(l.end_date)}</p>
+                        <p class="text-xs text-secondary">${l.days_count || 1} day(s) · ${l.reason || 'No reason given'}</p>
+                    </div>
+                    ${statusBadge(l.status)}
+                </div>`).join('')
+                : '<p class="px-5 py-6 text-sm text-secondary text-center">No leave requests yet.</p>';
         } else {
-            document.getElementById('kpi-last-pay').textContent = 'Pending';
+            leaveEl.innerHTML = '<p class="px-5 py-6 text-sm text-secondary text-center">No leave requests yet.</p>';
         }
+    } catch(err) {
+        console.error('Leave section error:', err);
+        document.getElementById('leave-list').innerHTML =
+            '<p class="px-5 py-6 text-sm text-error text-center">Failed to load leave data.</p>';
     }
+
+    // ── Leave balance KPI ──────────────────────────────────
+    try {
+        if (leaveBalRes && leaveBalRes.ok) {
+            const balances = await leaveBalRes.json();
+            const totalRemaining = balances.reduce((s, b) => s + (b.remaining_days ?? 0), 0);
+            document.getElementById('kpi-leave-balance').textContent = totalRemaining;
+        } else {
+            document.getElementById('kpi-leave-balance').textContent = '—';
+        }
+    } catch(err) {
+        console.error('Leave balance error:', err);
+        document.getElementById('kpi-leave-balance').textContent = '—';
+    }
+
+    // ── Leave types for modal ──────────────────────────────
+    try {
+        if (leaveTypeRes && leaveTypeRes.ok) {
+            const types = await leaveTypeRes.json();
+            const sel = document.getElementById('lf-type');
+            if (sel) sel.innerHTML = '<option value="">Select type…</option>' +
+                types.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+        }
+    } catch(err) { console.error('Leave types error:', err); }
+
+    // ── Payroll ────────────────────────────────────────────
+    try {
+        if (payRes && payRes.ok) {
+            const pays = await payRes.json();
+            if (pays.length) {
+                const sorted = [...pays].sort((a, b) => b.year !== a.year ? b.year - a.year : b.month - a.month);
+                document.getElementById('kpi-last-pay').textContent = fmtCurrency(sorted[0].net_salary || 0);
+            } else {
+                document.getElementById('kpi-last-pay').textContent = 'Pending';
+            }
+        }
+    } catch(err) { console.error('Payroll section error:', err); }
 }
 
 // ── Leave request submit ───────────────────────────────────

@@ -1,134 +1,137 @@
 {% extends "base.html" %}
-{% block title %}Analytics Dashboard - CloudHRM{% endblock %}
-{% block page_heading %}Analytics Dashboard{% endblock %}
+{% block title %}Dashboard - CloudHRM{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block header_actions %}
+<a href="/reports" class="flex items-center gap-2 px-4 py-2 border border-outline-variant text-secondary text-sm font-semibold rounded-lg hover:bg-surface-container-low transition-all">
+  <span class="material-symbols-outlined text-base">assessment</span> Reports
+</a>
+{% endblock %}
 
 {% block content %}
-<div class="p-6 space-y-6">
-<!-- Page Header -->
-<div class="flex items-end justify-between">
+<div class="p-6 space-y-5">
+
+<!-- Welcome Row -->
+<div class="flex items-center justify-between">
   <div>
-    <h2 class="font-headline-lg text-headline-lg text-primary">Analytics Dashboard</h2>
-    <p class="text-secondary font-body-md">Real-time overview of your enterprise workforce metrics.</p>
+    <h2 class="text-xl font-bold text-on-surface" id="dash-greeting">Good morning</h2>
+    <p class="text-sm text-secondary mt-0.5">Here's what's happening across your organization today.</p>
   </div>
-  <div class="flex gap-3">
-    <button class="bg-surface border border-outline-variant text-secondary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-all">
-      <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-      Last 30 Days
-    </button>
-    <button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md flex items-center gap-2 shadow-md hover:opacity-90 transition-all">
-      <span class="material-symbols-outlined text-[18px]">download</span>
-      Export Report
-    </button>
+  <p class="text-sm text-secondary" id="dash-date-label">—</p>
+</div>
+
+<!-- KPI Cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-sm transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+      </div>
+      <span class="text-xs font-bold text-green-600 flex items-center gap-0.5">
+        <span class="material-symbols-outlined text-[14px]">trending_up</span>Active
+      </span>
+    </div>
+    <p class="text-2xl font-bold text-on-surface" id="kpi-headcount">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Total Headcount</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-sm transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center">
+        <span class="material-symbols-outlined text-green-600 text-[20px]">check_circle</span>
+      </div>
+      <span class="text-xs font-bold text-secondary">Today</span>
+    </div>
+    <p class="text-2xl font-bold text-on-surface" id="kpi-attendance">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Present Today</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-sm transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center">
+        <span class="material-symbols-outlined text-purple-600 text-[20px]">payments</span>
+      </div>
+      <span class="text-xs font-bold text-secondary">This month</span>
+    </div>
+    <p class="text-2xl font-bold text-on-surface" id="kpi-payroll">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Monthly Payroll</p>
+  </div>
+  <div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-sm transition-shadow">
+    <div class="flex items-center justify-between mb-3">
+      <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center">
+        <span class="material-symbols-outlined text-orange-500 text-[20px]">event_busy</span>
+      </div>
+      <span class="text-xs font-bold text-secondary">Pending</span>
+    </div>
+    <p class="text-2xl font-bold text-on-surface" id="kpi-pending-leave">—</p>
+    <p class="text-xs text-secondary mt-1 font-semibold uppercase tracking-wider">Leave Requests</p>
   </div>
 </div>
-<!-- KPI Bento Grid -->
-<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-  <!-- KPI Card 1 -->
-  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-    <div class="flex justify-between items-start mb-4">
-      <div class="p-3 bg-primary-container/10 rounded-lg text-primary">
-        <span class="material-symbols-outlined">groups</span>
-      </div>
-      <span class="text-success text-[12px] font-bold text-emerald-600 flex items-center">
-        <span class="material-symbols-outlined text-[16px]">trending_up</span> +2.4%
-      </span>
+
+<!-- Main Content Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+  <!-- Recent Hires Table -->
+  <div class="lg:col-span-2 bg-white border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+      <h3 class="text-sm font-bold text-on-surface">Recent Hires</h3>
+      <a href="/directory" class="text-primary text-xs font-semibold hover:underline">View All →</a>
     </div>
-    <div>
-      <p class="text-secondary font-label-sm uppercase tracking-wider">Total Headcount</p>
-      <h3 id="kpi-headcount" class="font-headline-md text-headline-md text-on-surface">—</h3>
-    </div>
-    <div class="mt-4 pt-4 border-t border-outline-variant/50">
-      <p class="text-[11px] text-secondary">Active employees across 12 departments</p>
-    </div>
-  </div>
-  <!-- KPI Card 2 -->
-  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-    <div class="flex justify-between items-start mb-4">
-      <div class="p-3 bg-error-container/10 rounded-lg text-error">
-        <span class="material-symbols-outlined">cycle</span>
-      </div>
-      <span class="text-error text-[12px] font-bold flex items-center">
-        <span class="material-symbols-outlined text-[16px]">trending_down</span> -0.8%
-      </span>
-    </div>
-    <div>
-      <p class="text-secondary font-label-sm uppercase tracking-wider">Turnover Rate</p>
-      <h3 id="kpi-turnover" class="font-headline-md text-headline-md text-on-surface">—</h3>
-    </div>
-    <div class="mt-4 pt-4 border-t border-outline-variant/50">
-      <p class="text-[11px] text-secondary">Averaging 1.2% lower than industry bench</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
+          <tr>
+            <th class="px-5 py-3">Employee</th>
+            <th class="px-5 py-3">Department</th>
+            <th class="px-5 py-3">Start Date</th>
+            <th class="px-5 py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody id="recent-emp-tbody" class="divide-y divide-outline-variant/50">
+          <tr><td colspan="4" class="px-5 py-8 text-center text-secondary text-sm">Loading…</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-  <!-- KPI Card 3 -->
-  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-    <div class="flex justify-between items-start mb-4">
-      <div class="p-3 bg-secondary-container/30 rounded-lg text-primary">
-        <span class="material-symbols-outlined">payments</span>
-      </div>
-      <span class="text-emerald-600 text-[12px] font-bold flex items-center">
-        <span class="material-symbols-outlined text-[16px]">trending_up</span> +5.1%
-      </span>
-    </div>
-    <div>
-      <p class="text-secondary font-label-sm uppercase tracking-wider">Monthly Payroll</p>
-      <h3 id="kpi-payroll" class="font-headline-md text-headline-md text-on-surface">—</h3>
-    </div>
-    <div class="mt-4 pt-4 border-t border-outline-variant/50">
-      <p class="text-[11px] text-secondary">Projected for June cycle disbursement</p>
-    </div>
-  </div>
-  <!-- KPI Card 4 -->
-  <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col justify-between hover:border-primary/30 transition-all group">
-    <div class="flex justify-between items-start mb-4">
-      <div class="p-3 bg-tertiary-fixed-dim/20 rounded-lg text-tertiary-container">
-        <span class="material-symbols-outlined">check_circle</span>
-      </div>
-      <span class="text-secondary text-[12px] font-bold flex items-center">
-        Stable
-      </span>
-    </div>
-    <div>
-      <p class="text-secondary font-label-sm uppercase tracking-wider">Attendance Rate</p>
-      <h3 id="kpi-attendance" class="font-headline-md text-headline-md text-on-surface">—</h3>
-    </div>
-    <div class="mt-4 pt-4 border-t border-outline-variant/50">
-      <p class="text-[11px] text-secondary">Based on daily check-ins (Last 7 days)</p>
-    </div>
-  </div>
-</section>
-<!-- Data Section -->
-<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-  <!-- Recent Employees -->
-  <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
-      <h4 class="font-headline-sm text-headline-sm text-on-surface">Recent Hires</h4>
-      <a href="/directory" class="text-primary text-sm font-semibold hover:underline">View All</a>
-    </div>
-    <table class="w-full text-left">
-      <thead class="bg-surface-container-low text-secondary text-[11px] uppercase tracking-wider">
-        <tr>
-          <th class="px-6 py-3">Employee</th>
-          <th class="px-6 py-3">Department</th>
-          <th class="px-6 py-3">Start Date</th>
-          <th class="px-6 py-3">Status</th>
-        </tr>
-      </thead>
-      <tbody id="recent-emp-tbody" class="divide-y divide-outline-variant/50">
-        <tr><td colspan="4" class="px-6 py-6 text-center text-secondary text-sm">Loading…</td></tr>
-      </tbody>
-    </table>
-  </div>
+
   <!-- Department Breakdown -->
-  <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
-      <h4 class="font-headline-sm text-headline-sm text-on-surface">By Department</h4>
-      <a href="/departments" class="text-primary text-sm font-semibold hover:underline">Manage</a>
+  <div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+      <h3 class="text-sm font-bold text-on-surface">By Department</h3>
+      <a href="/departments" class="text-primary text-xs font-semibold hover:underline">Manage →</a>
     </div>
     <div id="dept-breakdown" class="p-4 space-y-3">
-      <p class="text-secondary text-sm text-center py-4">Loading…</p>
+      <p class="text-sm text-secondary text-center py-4">Loading…</p>
     </div>
   </div>
-</section>
+</div>
+
+<!-- Quick Links Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <a href="/attendance" class="bg-white border border-outline-variant rounded-xl p-4 flex items-center gap-3 hover:border-primary/40 hover:shadow-sm transition-all group">
+    <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center group-hover:bg-blue-100 transition-colors">
+      <span class="material-symbols-outlined text-blue-600 text-[20px]">calendar_today</span>
+    </div>
+    <div><p class="text-sm font-semibold text-on-surface">Attendance</p><p class="text-xs text-secondary">Manage check-ins</p></div>
+  </a>
+  <a href="/payroll" class="bg-white border border-outline-variant rounded-xl p-4 flex items-center gap-3 hover:border-primary/40 hover:shadow-sm transition-all group">
+    <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center group-hover:bg-purple-100 transition-colors">
+      <span class="material-symbols-outlined text-purple-600 text-[20px]">payments</span>
+    </div>
+    <div><p class="text-sm font-semibold text-on-surface">Payroll</p><p class="text-xs text-secondary">Run & review payslips</p></div>
+  </a>
+  <a href="/leave" class="bg-white border border-outline-variant rounded-xl p-4 flex items-center gap-3 hover:border-primary/40 hover:shadow-sm transition-all group">
+    <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center group-hover:bg-orange-100 transition-colors">
+      <span class="material-symbols-outlined text-orange-500 text-[20px]">event_busy</span>
+    </div>
+    <div><p class="text-sm font-semibold text-on-surface">Leave</p><p class="text-xs text-secondary">Approve requests</p></div>
+  </a>
+  <a href="/performance" class="bg-white border border-outline-variant rounded-xl p-4 flex items-center gap-3 hover:border-primary/40 hover:shadow-sm transition-all group">
+    <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center group-hover:bg-green-100 transition-colors">
+      <span class="material-symbols-outlined text-green-600 text-[20px]">trending_up</span>
+    </div>
+    <div><p class="text-sm font-semibold text-on-surface">Performance</p><p class="text-xs text-secondary">Reviews & scores</p></div>
+  </a>
+</div>
+
 </div>
 {% endblock %}
 
@@ -136,81 +139,87 @@
 <script>
 async function pageInit(user) {
     const now = new Date();
+    const hour = now.getHours();
+    const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('dash-greeting').textContent = user?.employee
+        ? `${greeting}, ${user.employee.first_name}!`
+        : `${greeting}!`;
+    document.getElementById('dash-date-label').textContent = now.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 
-    const [dashRes, prRes, tvRes, empRes, deptRes] = await Promise.all([
+    const [dashRes, prRes, leaveRes, empRes, deptRes] = await Promise.all([
         apiFetch('/reports/dashboard'),
         apiFetch(`/reports/payroll-summary?year=${now.getFullYear()}&month=${now.getMonth()+1}`),
-        apiFetch(`/reports/turnover?year=${now.getFullYear()}`),
+        apiFetch('/leave/requests?status=pending'),
         apiFetch('/employees/?limit=500'),
         apiFetch('/departments/'),
     ]);
 
     if (dashRes && dashRes.ok) {
         const d = await dashRes.json();
-        document.getElementById('kpi-headcount').textContent = fmtNum(d.active_employees);
-        document.getElementById('kpi-attendance').textContent = fmtNum(d.present_today) + ' today';
+        document.getElementById('kpi-headcount').textContent = fmtNum(d.active_employees ?? '—');
+        document.getElementById('kpi-attendance').textContent = fmtNum(d.present_today ?? '—');
     }
     if (prRes && prRes.ok) {
         const pr = await prRes.json();
         document.getElementById('kpi-payroll').textContent = fmtCurrency(pr.total_gross_salary || 0);
     }
-    if (tvRes && tvRes.ok) {
-        const tv = await tvRes.json();
-        document.getElementById('kpi-turnover').textContent = (tv.turnover_rate_percent || 0) + '%';
+    if (leaveRes && leaveRes.ok) {
+        const pending = await leaveRes.json();
+        document.getElementById('kpi-pending-leave').textContent = pending.length;
     }
 
-    // Recent hires table
-    if (empRes && empRes.ok) {
-        let emps = await empRes.json();
-        let deptMap = {};
-        if (deptRes && deptRes.ok) {
-            const depts = await deptRes.json();
-            depts.forEach(d => { deptMap[d.id] = d.name; });
+    let deptMap = {};
+    if (deptRes && deptRes.ok) {
+        const depts = await deptRes.json();
+        depts.forEach(d => { deptMap[d.id] = d.name; });
 
-            // Department breakdown sidebar
+        if (empRes && empRes.ok) {
+            const emps = await empRes.json();
             const total = emps.length || 1;
             const byDept = {};
             emps.forEach(e => { if (e.department_id) byDept[e.department_id] = (byDept[e.department_id] || 0) + 1; });
-            const breakdown = document.getElementById('dept-breakdown');
-            breakdown.innerHTML = depts.map(d => {
-                const count = byDept[d.id] || 0;
-                const pct = Math.round(count / total * 100);
-                return `<div>
-                    <div class="flex justify-between text-sm mb-1">
-                        <span class="font-medium text-on-surface">${d.name}</span>
-                        <span class="text-secondary">${count} (${pct}%)</span>
-                    </div>
-                    <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
-                        <div class="bg-primary h-full rounded-full transition-all" style="width:${pct}%"></div>
-                    </div>
-                </div>`;
-            }).join('') || '<p class="text-secondary text-sm text-center py-4">No departments.</p>';
-        }
 
-        // Sort by start_date desc, take 8
-        emps = emps
-            .filter(e => e.start_date)
-            .sort((a,b) => new Date(b.start_date) - new Date(a.start_date))
-            .slice(0, 8);
-        const tbody = document.getElementById('recent-emp-tbody');
-        tbody.innerHTML = emps.length ? emps.map(e => {
-            const name = `${e.first_name} ${e.last_name}`;
-            const ini = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-            return `<tr class="hover:bg-surface-container-low/30 transition-colors">
-                <td class="px-6 py-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">${ini}</div>
-                        <div>
-                            <p class="font-medium text-sm text-on-surface">${name}</p>
-                            <p class="text-xs text-secondary">${e.job_title || '—'}</p>
+            document.getElementById('dept-breakdown').innerHTML = depts.length
+                ? depts.map(d => {
+                    const count = byDept[d.id] || 0;
+                    const pct = Math.round(count / total * 100);
+                    return `<div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-on-surface">${d.name}</span>
+                            <span class="text-secondary text-xs">${count} (${pct}%)</span>
                         </div>
-                    </div>
-                </td>
-                <td class="px-6 py-3 text-sm text-secondary">${deptMap[e.department_id] || '—'}</td>
-                <td class="px-6 py-3 text-sm text-secondary">${fmtDate(e.start_date)}</td>
-                <td class="px-6 py-3">${statusBadge(e.status)}</td>
-            </tr>`;
-        }).join('') : '<tr><td colspan="4" class="px-6 py-6 text-center text-secondary text-sm">No employees yet.</td></tr>';
+                        <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full rounded-full transition-all" style="width:${pct}%"></div>
+                        </div>
+                    </div>`;
+                }).join('')
+                : '<p class="text-sm text-secondary text-center py-4">No departments yet.</p>';
+
+            // Recent hires
+            const recent = emps
+                .filter(e => e.start_date)
+                .sort((a, b) => new Date(b.start_date) - new Date(a.start_date))
+                .slice(0, 8);
+            const tbody = document.getElementById('recent-emp-tbody');
+            tbody.innerHTML = recent.length ? recent.map(e => {
+                const name = `${e.first_name} ${e.last_name}`;
+                const ini = initials(name);
+                const photo = e.photo_url
+                    ? `<img src="/uploads/${e.photo_url.replace(/^uploads\//,'')}" class="w-8 h-8 rounded-full object-cover" alt="${name}">`
+                    : `<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">${ini}</div>`;
+                return `<tr class="hover:bg-surface-container-low/30 transition-colors">
+                    <td class="px-5 py-3">
+                        <div class="flex items-center gap-3">${photo}
+                            <div><p class="font-medium text-sm text-on-surface">${name}</p><p class="text-xs text-secondary">${e.job_title || '—'}</p></div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3 text-sm text-secondary">${deptMap[e.department_id] || '—'}</td>
+                    <td class="px-5 py-3 text-sm text-secondary">${fmtDate(e.start_date)}</td>
+                    <td class="px-5 py-3">${statusBadge(e.status)}</td>
+                </tr>`;
+            }).join('')
+            : '<tr><td colspan="4" class="px-5 py-8 text-center text-secondary text-sm">No employees yet.</td></tr>';
+        }
     }
 }
 </script>

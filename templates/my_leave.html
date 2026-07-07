@@ -94,27 +94,41 @@ let myEmpId = null;
 let allLeaves = [];
 const COLORS = ['blue','green','purple','orange','pink'];
 
+let typeMap = {};
+
 async function loadLeaves() {
     if (!myEmpId) return;
-    const [leaveRes, typeRes] = await Promise.all([
+    const [leaveRes, typeRes, balRes] = await Promise.all([
         apiFetch(`/leave/requests?employee_id=${myEmpId}`),
         apiFetch('/leave/types'),
+        apiFetch(`/leave/balances?employee_id=${myEmpId}`),
     ]);
 
     if (typeRes && typeRes.ok) {
         const types = await typeRes.json();
+        typeMap = Object.fromEntries(types.map(t => [t.id, t]));
         const sel = document.getElementById('lf-type');
         if (sel) sel.innerHTML = '<option value="">Select type…</option>' +
             types.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
 
-        // Balance cards
+        // Balance cards — merge with actual balance records
+        const balances = (balRes && balRes.ok) ? await balRes.json() : [];
+        const balMap = Object.fromEntries(balances.map(b => [b.leave_type_id, b]));
+        const colorClasses = ['text-blue-600','text-green-600','text-purple-600','text-orange-500','text-pink-600'];
         const cards = document.getElementById('balance-cards');
         cards.innerHTML = types.map((t, i) => {
-            const color = COLORS[i % COLORS.length];
+            const bal = balMap[t.id];
+            const total = bal?.total_days ?? t.max_days_per_year ?? '∞';
+            const used = bal?.used_days ?? 0;
+            const remaining = bal?.remaining_days ?? (typeof total === 'number' ? total - used : '∞');
+            const pct = typeof total === 'number' && total > 0 ? Math.round((used / total) * 100) : 0;
             return `<div class="bg-white border border-outline-variant rounded-xl p-5">
                 <p class="text-xs text-secondary uppercase tracking-wider font-semibold mb-2">${t.name}</p>
-                <p class="text-3xl font-bold text-${color}-600">${t.max_days_per_year || '∞'}</p>
-                <p class="text-xs text-secondary mt-1">days/year allowed</p>
+                <p class="text-3xl font-bold ${colorClasses[i % colorClasses.length]}">${remaining}</p>
+                <p class="text-xs text-secondary mt-1">days remaining of ${total}</p>
+                <div class="mt-2 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+                    <div class="h-full bg-current rounded-full ${colorClasses[i % colorClasses.length]}" style="width:${pct}%"></div>
+                </div>
             </div>`;
         }).join('') || '<p class="text-sm text-secondary col-span-4 text-center py-4">No leave types configured.</p>';
     }
@@ -129,7 +143,7 @@ function renderLeaves(list) {
     const tbody = document.getElementById('leave-tbody');
     tbody.innerHTML = list.length ? list.map(l => `
         <tr class="hover:bg-surface-container-low/30">
-            <td class="px-5 py-3 font-medium text-on-surface">${l.leave_type?.name || '—'}</td>
+            <td class="px-5 py-3 font-medium text-on-surface">${typeMap[l.leave_type_id]?.name || '—'}</td>
             <td class="px-5 py-3 text-secondary">${fmtDate(l.start_date)}</td>
             <td class="px-5 py-3 text-secondary">${fmtDate(l.end_date)}</td>
             <td class="px-5 py-3">${l.days_count || '—'}</td>
@@ -152,10 +166,11 @@ document.getElementById('leave-form')?.addEventListener('submit', async e => {
         method: 'POST',
         body: JSON.stringify({
             employee_id: myEmpId,
-            leave_type_id: parseInt(fd.get('leave_type_id')),
+            leave_type_id: Number.parseInt(fd.get('leave_type_id'), 10),
             start_date: fd.get('start_date'),
             end_date: fd.get('end_date'),
-            reason: fd.get('reason'),
+            days_count: Math.ceil((new Date(fd.get('end_date')) - new Date(fd.get('start_date'))) / 86400000) + 1,
+            reason: fd.get('reason') || null,
         }),
     });
     if (res && res.ok) {
