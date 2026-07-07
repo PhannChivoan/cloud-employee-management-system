@@ -72,9 +72,10 @@ def clock_out(payload: AttendanceClockOut, db: Session = Depends(get_db), _: Use
 
     now = datetime.now(timezone.utc)
     record.clock_out = now
-    # clock_in may be timezone-aware (TIMESTAMPTZ); strip tz for arithmetic
+    # Strip tz from both sides so arithmetic works regardless of DB driver behavior
     clock_in_naive = record.clock_in.replace(tzinfo=None) if record.clock_in.tzinfo else record.clock_in
-    hours = (now - clock_in_naive).total_seconds() / 3600
+    now_naive = now.replace(tzinfo=None)
+    hours = (now_naive - clock_in_naive).total_seconds() / 3600
     record.hours_worked = round(hours, 2)
     record.overtime_hours = round(max(0, hours - 8), 2)
     db.commit()
